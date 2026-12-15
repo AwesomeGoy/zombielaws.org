@@ -1,52 +1,90 @@
 #!/usr/bin/env python3
-"""Build the ZombieLaws static site from ../cases.csv (single source of truth).
+"""Build the ZombieLaws static site from the state CSV files (single source of truth):
+../cases.csv (Arizona) and ../nevada-cases.csv (Nevada).
 Run: python3 build.py   (no network, no dependencies)"""
 import csv, json, os, html, shutil
-from collections import Counter
+from collections import Counter, OrderedDict
 from urllib.parse import urlparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "..", "cases.csv")
+SOURCES = [("Arizona", os.path.join(HERE, "..", "cases.csv")), ("Nevada", os.path.join(HERE, "..", "nevada-cases.csv"))]
 UPDATED = "December 15, 2026"
 SITE = "https://zombielaws.org/"
 OG_ALT = "ZombieLaws.org. Dead laws. Live consequences. Arizona pilot: 24 court rulings, checked against primary sources"
-with open(SRC, newline="", encoding="utf-8") as f:
-    rows = list(csv.DictReader(f))
+rows = []
+for st, path in SOURCES:
+    with open(path, newline="", encoding="utf-8") as f:
+        rows += list(csv.DictReader(f))
+COLS = list(rows[0].keys())
 N = len(rows)
 e = lambda s: html.escape(s or "", quote=True)
+by_state = OrderedDict((st, [r for r in rows if r["state"] == st]) for st, _ in SOURCES)
 
-# ---- data outputs
+# ---- data outputs (all states in one file)
 os.makedirs(os.path.join(HERE, "data"), exist_ok=True)
 open(os.path.join(HERE, "data", "cases.json"), "w", encoding="utf-8").write(json.dumps(rows, ensure_ascii=False, indent=1) + "\n")
-shutil.copyfile(SRC, os.path.join(HERE, "data", "cases.csv"))
+with open(os.path.join(HERE, "data", "cases.csv"), "w", newline="", encoding="utf-8") as f:
+    w = csv.DictWriter(f, COLS); w.writeheader(); w.writerows(rows)
 old = os.path.join(HERE, "data", "cases.js")
 if os.path.exists(old): os.remove(old)
 
-# ---- figures that the verified data supports
+# ---- classification
+ENF = ["Unenforceable (verified)", "Partly unenforceable", "Revived (later overturned)", "Removed from code", "Under review"]
+for r in rows:
+    assert r["enforcement_status"] in ENF, (r["record_id"], r["enforcement_status"])
+    assert r["last_verified"][:4].isdigit() and len(r["last_verified"]) == 10, r["record_id"]
+def printed(r):
+    s = r["statutory_status"]
+    return "yes" if s.startswith("Yes") else "no" if s.startswith("No") else "unconfirmed"
+GCLASSES = [
+ ("Zombie", "zombie", "The court's ruling is final and verified, and the invalidated wording is still published in the official text."),
+ ("Partial zombie", "partial", "Part of the law is verified unenforceable, and that wording is still published."),
+ ("Under review", "review", "Later history, appeals, overruled precedent or the current printed wording are not yet confirmed. Most records start here."),
+ ("Buried", "buried", "The invalidated wording has been removed or replaced, or was never printed in the code."),
+ ("Revived", "revived", "A ruling against the law was later reversed or vacated, so the law can be enforced again."),
+]
+def gclass(r):
+    enf = r["enforcement_status"]
+    if enf == "Revived (later overturned)": return "Revived"
+    if enf == "Removed from code" or printed(r) == "no": return "Buried"
+    if printed(r) == "yes" and enf == "Unenforceable (verified)": return "Zombie"
+    if printed(r) == "yes" and enf == "Partly unenforceable": return "Partial zombie"
+    return "Under review"
+for r in rows: r["_g"] = gclass(r)
+GCSS = {k: c for k, c, _ in GCLASSES}
 cat = Counter(r["outcome_category"] for r in rows)
-printed = Counter("yes" if r["still_printed_in_ars"].startswith("Yes") else "no" if r["still_printed_in_ars"].startswith("No") else "unconfirmed" for r in rows)
-INVALID = ("Struck down", "Partly struck down", "Blocked")
-grave = [r for r in rows if r["outcome_category"] in INVALID and r["still_printed_in_ars"].startswith("Yes")]
-invalid_not_grave = [r for r in rows if r["outcome_category"] in INVALID and not r["still_printed_in_ars"].startswith("Yes")]
-n_official = sum(1 for r in rows if r["ars_link"])
+gcount = Counter(r["_g"] for r in rows)
 CLS = {"Struck down": "struck", "Partly struck down": "partly", "Blocked": "blocked", "Later reversed": "reversed"}
 
 NOTE = ('<p class="note"><strong>Not legal advice.</strong> This site is general information compiled from court opinions and official sources. '
         'Laws and rulings change; check the official text and a qualified attorney before relying on anything here.</p>')
 
-OFFICIAL = [
- ("Arizona Revised Statutes", "Arizona Legislature", "https://www.azleg.gov/arstitle/"),
- ("Arizona Administrative Code", "Arizona Secretary of State", "https://azsos.gov/rules/arizona-administrative-code"),
- ("Arizona Constitution", "Arizona Legislature", "https://www.azleg.gov/constitution/"),
- ("Mesa City Code", "Municode, linked from mesaaz.gov", "https://library.municode.com/az/mesa/codes/code_of_ordinances"),
- ("Maricopa County Ordinances", "Maricopa County", "https://www.maricopa.gov/733/Ordinances"),
-]
-def official_list():
-    return '<ul class="sources">' + "".join('<li><a href="%s">%s<small>%s</small></a></li>' % (e(u), e(t), e(s)) for t, s, u in OFFICIAL) + "</ul>"
+STATE_INFO = OrderedDict([
+ ("Arizona", dict(slug="arizona", code="A.R.S.", site="azleg.gov", kicker="Pilot investigation",
+   h1="Arizona Laws: What's on the Books and What Courts Struck Down",
+   official=[("Arizona Revised Statutes", "Arizona Legislature", "https://www.azleg.gov/arstitle/"),
+             ("Arizona Administrative Code", "Arizona Secretary of State", "https://azsos.gov/rules/arizona-administrative-code"),
+             ("Arizona Constitution", "Arizona Legislature", "https://www.azleg.gov/constitution/"),
+             ("Mesa City Code", "Municode, linked from mesaaz.gov", "https://library.municode.com/az/mesa/codes/code_of_ordinances"),
+             ("Maricopa County Ordinances", "Maricopa County", "https://www.maricopa.gov/733/Ordinances")],
+   law_word="Arizona statutes and ballot-measure laws",
+   explain="There is no official count of Arizona laws. The Arizona Revised Statutes are organized into titles, chapters and sections that are added, amended, renumbered and repealed every session, and much law also sits in the state constitution, agency rules, and city and county codes.")),
+ ("Nevada", dict(slug="nevada", code="NRS", site="leg.state.nv.us", kicker="Initial state investigation",
+   h1="Nevada Laws: What's on the Books and What Courts Struck Down",
+   official=[("Nevada Revised Statutes (NRS)", "Nevada Legislature", "https://www.leg.state.nv.us/NRS/"),
+             ("Nevada Constitution", "Nevada Legislature", "https://www.leg.state.nv.us/Const/NvConst.html"),
+             ("Nevada Administrative Code (NAC)", "Nevada Legislature", "https://www.leg.state.nv.us/NAC/"),
+                         ("Nevada Reports (court opinions)", "Nevada Appellate Courts", "https://nvcourts.gov/supreme/decisions/nevada_reports")],
+   law_word="Nevada statutes, constitutional provisions and session laws",
+   explain="There is no official count of Nevada laws. The Nevada Revised Statutes are organized into titles, chapters and sections that change every legislative session, and some law sits only in the Nevada Constitution or in uncodified session laws (the Statutes of Nevada).")),
+])
+def official_list(st):
+    return '<ul class="sources">' + "".join('<li><a href="%s">%s<small>%s</small></a></li>' % (e(u), e(t), e(s)) for t, s, u in STATE_INFO[st]["official"]) + "</ul>"
 
 NAV = [
- ("Investigate", [("home", "index.html", "Home"), ("states", "states/index.html", "States"), ("arizona", "states/arizona/index.html", "Arizona")] +
-                 ([("graveyard", "graveyard/index.html", "Graveyard")] if grave else [])),
+ ("Investigate", [("home", "index.html", "Home"), ("states", "states/index.html", "States")] +
+                 [(i["slug"], "states/%s/index.html" % i["slug"], st) for st, i in STATE_INFO.items()] +
+                 [("graveyard", "graveyard/index.html", "Graveyard")]),
  ("Research", [("methodology", "methodology/index.html", "Methodology"), ("sources", "sources/index.html", "Sources"), ("corrections", "corrections/index.html", "Corrections")]),
  ("Project", [("about", "about/index.html", "About")]),
 ]
@@ -110,39 +148,44 @@ def page(path, key, title, desc, body, js=False):
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, "w", encoding="utf-8").write(doc)
 
-def card(r):
+
+def card(r, show_state=False):
     cls = CLS.get(r["outcome_category"], "other")
     dl = []
     def row(k, v, raw=False):
         if v: dl.append("<dt>%s</dt><dd>%s</dd>" % (k, v if raw else e(v)))
     link = lambda u: '<a href="%s">%s</a>' % (e(u), e(u))
-    row("Record ID", r["record_id"]); row("Enacted", r["law_year"]); row("Case", r["case_name"]); row("Court", r["court"])
-    row("Decided", r["decision_date"]); row("Outcome", r["outcome"]); row("Still printed", r["still_printed_in_ars"])
-    if r["ars_link"]: row("Official text", link(r["ars_link"]), True)
+    row("Record ID", r["record_id"])
+    if show_state: row("State", r["state"])
+    row("Enacted", r["law_year"]); row("Case", r["case_name"]); row("Court", r["court"]); row("Decided", r["decision_date"])
+    row("Judicial outcome", r["judicial_outcome"]); row("Statutory status", r["statutory_status"]); row("Enforcement status", r["enforcement_status"])
+    row("Graveyard class", r["_g"]); row("Last verified", r["last_verified"])
+    if r["official_text_link"]: row("Official text", link(r["official_text_link"]), True)
     row("Source", link(r["source_url"]), True); row("Notes", r["notes"])
-    text = " ".join(r.values()).lower()
+    text = " ".join(v for k, v in r.items() if not k.startswith("_")).lower()
     return ('<li class="card" id="%s" data-court="%s" data-outcome="%s" data-year="%s" data-text="%s">'
             '<span class="stamp %s">%s</span><h3>%s</h3><p>%s</p><dl>%s</dl></li>') % (
         e(r["record_id"].lower()), e(r["court"]), e(r["outcome_category"]), e(r["decision_year"]), e(text),
         cls, e(r["outcome_category"]), e(r["law"]), e(r["summary"]), "".join(dl))
 
 def cards(rs): return '<ul id="list" class="cards">' + "".join(card(r) for r in rs) + "</ul>"
-
-AZ = "states/arizona/index.html"
+AZ = "states/arizona/index.html"; NVP = "states/nevada/index.html"
+n_live = len(STATE_INFO)
 
 # ================= HOME
 phases = '''<ul class="phases">
-<li><b>Phase 1: Arizona</b><span class="tag live">In progress</span><br>Set up the site, the research method, the outcome categories and the data structure.</li>
-<li><b>Phase 2: Southwest</b><span class="tag">Planned</span><br>New Mexico, Nevada, Utah, Colorado and California, to test the method against different state legal systems.</li>
+<li><b>Phase 1: Initial states</b><span class="tag live">In progress</span><br>Arizona (the pilot) and Nevada: set up the site, the research method, the outcome categories and the data structure.</li>
+<li><b>Phase 2: Southwest</b><span class="tag">Planned</span><br>New Mexico, Utah, Colorado and California, to test the method against different state legal systems.</li>
 <li><b>Phase 3: National</b><span class="tag">Planned</span><br>The remaining states, using the same research framework.</li>
 <li><b>Phase 4: Continuous monitoring</b><span class="tag">Planned</span><br>Tracking amendments, repeals, court decisions and appeals that affect existing records.</li>
 </ul>
 <p class="meta">This rollout is a proposal, not a commitment. Source quality and research access may change the order.</p>
 <h3>Coming</h3>
 <ul>
-<li><strong>Database</strong>: a searchable, nationwide record set. Not built yet; it opens when there is data beyond Arizona.</li>
+<li><strong>Database</strong>: a searchable, nationwide record set. Not built yet; for now each state page has its own search and filters.</li>
 <li><strong>Watch</strong>: pending appeals and legal changes. Not built yet.</li>
 </ul>'''
+nA, nN = len(by_state["Arizona"]), len(by_state["Nevada"])
 home = f'''<div class="hero">
 <div class="wrap">
 <p class="brandline">ZombieLaws.org</p>
@@ -151,22 +194,23 @@ home = f'''<div class="hero">
 <p class="lede">Investigating the difference between written law and enforceable law across all 50 states.</p>
 <div class="actions">
 <a class="btn primary" href="{AZ}">Explore Arizona</a>
+<a class="btn primary" href="{NVP}">Explore Nevada</a>
 <a class="btn ghost" href="methodology/index.html">How we verify</a>
 </div>
 <ul class="counters" aria-label="Project coverage">
 <li><span class="n">50</span><span class="l">Target states</span></li>
-<li><span class="n">01</span><span class="l">Initial state</span></li>
-<li><span class="n">49</span><span class="l">Future states</span></li>
+<li><span class="n">{n_live:02d}</span><span class="l">Initial states</span></li>
+<li><span class="n">{50 - n_live}</span><span class="l">Future states</span></li>
 </ul>
 </div>
 </div>
 <section aria-labelledby="h-pilot">
 <div class="wrap">
 <div class="pilot">
-<p class="kicker">Pilot investigation</p>
-<h2 id="h-pilot">Arizona</h2>
-<p>Our first investigation into the relationship between statutory text, judicial rulings and enforceability. {N} records so far, each tied to a court opinion or order that was opened and checked.</p>
-<p class="actions"><a class="btn primary" href="{AZ}">Explore Arizona</a></p>
+<p class="kicker">Initial investigations</p>
+<h2 id="h-pilot">Arizona and Nevada</h2>
+<p>Our first investigations into the relationship between statutory text, judicial rulings and enforceability: {nA} Arizona records (the pilot) and {nN} Nevada records, each tied to a court opinion or order that was opened and checked.</p>
+<p class="actions"><a class="btn primary" href="{AZ}">Explore Arizona</a> <a class="btn primary" href="{NVP}">Explore Nevada</a></p>
 </div>
 <p class="slogan2" style="margin-top:22px">50 states. One public record at a time.</p>
 </div>
@@ -175,7 +219,7 @@ home = f'''<div class="hero">
 <div class="wrap cols">
 <div>
 <h2 id="h-what">Written law is not always enforceable law</h2>
-<p>A law can stay printed in the statutes after a court has struck it down or blocked it. This project records which laws courts have ruled on, what the court decided, and whether the text is still printed, using primary sources. The mission: making the difference between written law and enforceable law visible to every American.</p>
+<p>A law can stay printed in the statutes after a court has struck it down or blocked it. This project records which laws courts have ruled on, what the court decided, whether the wording is still published, and whether the restriction applies today, using primary sources. The mission: making the difference between written law and enforceable law visible to every American.</p>
 </div>
 <div>
 <h2>Not a "weird laws" site</h2>
@@ -192,117 +236,139 @@ home = f'''<div class="hero">
 <section>
 <div class="wrap">{NOTE}</div>
 </section>'''
-page("index.html", "home", "ZombieLaws.org | The National Legal Transparency Project", "Dead laws. Live consequences. Investigating the difference between written law and enforceable law across all 50 states. Pilot investigation: Arizona.", home)
+page("index.html", "home", "ZombieLaws.org | The National Legal Transparency Project", "Dead laws. Live consequences. Investigating the difference between written law and enforceable law across all 50 states. Initial investigations: Arizona and Nevada.", home)
 
 # ================= STATES
 STATES = "Alabama Alaska Arizona Arkansas California Colorado Connecticut Delaware Florida Georgia Hawaii Idaho Illinois Indiana Iowa Kansas Kentucky Louisiana Maine Maryland Massachusetts Michigan Minnesota Mississippi Missouri Montana Nebraska Nevada New-Hampshire New-Jersey New-Mexico New-York North-Carolina North-Dakota Ohio Oklahoma Oregon Pennsylvania Rhode-Island South-Carolina South-Dakota Tennessee Texas Utah Vermont Virginia Washington West-Virginia Wisconsin Wyoming".split()
 assert len(STATES) == 50
-SW = {"New-Mexico", "Nevada", "Utah", "Colorado", "California"}
+SW = {"New-Mexico", "Utah", "Colorado", "California"}
+LIVE_NOTE = {"Arizona": "Live. Pilot investigation. %d records." % nA, "Nevada": "Live. Initial state investigation. %d records." % nN}
 lis = ""
 for s in STATES:
     nm = s.replace("-", " ")
-    if s == "Arizona":
-        lis += '<li class="live"><span class="nm"><a href="arizona/index.html">Arizona</a></span><span class="s">Live. Pilot investigation. %d records.</span></li>' % N
+    if nm in STATE_INFO:
+        lis += '<li class="live"><span class="nm"><a href="%s/index.html">%s</a></span><span class="s">%s</span></li>' % (STATE_INFO[nm]["slug"], nm, LIVE_NOTE[nm])
     else:
         lis += '<li><span class="nm">%s</span><span class="s">Not yet started%s</span></li>' % (nm, ". Proposed phase 2" if s in SW else "")
 body = f'''<div class="hero"><div class="wrap">
 <p class="kicker">State directory</p>
 <h1>States</h1>
-<p class="lede">One investigation per state, built the same way. Arizona is the pilot. The other 49 states have not been started.</p>
+<p class="lede">One investigation per state, built the same way. Arizona (the pilot) and Nevada are live. The other {50 - n_live} states have not been started.</p>
 </div></div>
 <section><div class="wrap">
 <ul class="states" aria-label="All 50 states">{lis}</ul>
 <p class="meta" style="margin-top:16px">Statutes are organized differently in every state, so raw totals will not be compared across states until differences in organization and research coverage can be accounted for. Proposed phase 2 states are a suggestion only.</p>
 </div></section>
 <section><div class="wrap">{NOTE}</div></section>'''
-page("states/index.html", "states", "States | ZombieLaws.org", "Directory of the 50 states. Arizona is the live pilot investigation; the other states have not been started.", body)
+page("states/index.html", "states", "States | ZombieLaws.org", "Directory of the 50 states. Arizona and Nevada are live; the other states have not been started.", body)
 
-# ================= ARIZONA
+# ================= STATE PAGES
 def stat(n, label, detail):
     nn = '<span class="n">%s</span>' % n if n != "\u2014" else '<span class="n none" aria-hidden="true">\u2014</span><span class="sr">No verified figure yet.</span>'
     return '<li class="stat">%s<span class="l">%s</span><span class="d">%s</span></li>' % (nn, label, detail)
-dash = "".join([
- stat("\u2014", "Statutory sections reviewed", "Not measured. No section-by-section review of the statutes has been done."),
- stat(str(cat["Struck down"]), "Documented invalidated provisions", "Records in this list classed Struck down."),
- stat("\u2014", "Active enforcement restrictions", "%d records are classed Blocked as of their decision date. Whether each block still applies is not confirmed." % cat["Blocked"]),
- stat(str(cat["Partly struck down"]), "Partially invalidated provisions", "Records in this list classed Partly struck down."),
- stat("\u2014", "Pending legal challenges", "Appeal status is not yet tracked for every record."),
- stat("\u2014", "Subsequent repeals or amendments", "Not yet tracked."),
-])
-legend = "".join('<li><span class="lg %s">%s</span><span class="n">%d</span></li>' % (CLS.get(k, "other"), e(k), v) for k, v in cat.most_common())
-az = f'''<div class="hero"><div class="wrap">
-<p class="kicker">Pilot investigation</p>
-<h1>Arizona Laws: What's on the Books and What Courts Struck Down</h1>
-<p class="lede">A sourced list of {N} Arizona statutes and ballot-measure laws that courts struck down, blocked or held unconstitutional, in whole or in part, with links to the court opinions and the official text.</p>
+for st, info in STATE_INFO.items():
+    rs = by_state[st]; n = len(rs); c = Counter(r["outcome_category"] for r in rs)
+    pr = Counter(printed(r) for r in rs); en = Counter(r["enforcement_status"] for r in rs); gc = Counter(r["_g"] for r in rs)
+    n_rev = en["Revived (later overturned)"]
+    dash = "".join([
+     stat("\u2014", "Statutory sections reviewed", "Not measured. No section-by-section review of the statutes has been done."),
+     stat(str(c["Struck down"]), "Documented invalidated provisions", "Records in this list classed Struck down."),
+     stat("\u2014", "Active enforcement restrictions", "%d records are classed Blocked as of their decision date. Whether each block still applies is not confirmed." % c["Blocked"] if c["Blocked"] else "No records classed Blocked. Not measured beyond this list."),
+     stat(str(c["Partly struck down"]), "Partially invalidated provisions", "Records in this list classed Partly struck down."),
+     stat("\u2014", "Pending legal challenges", "Appeal status is not yet tracked for every record."),
+     stat(str(en["Removed from code"]), "Invalidated wording removed or replaced", "Records whose enforcement status is Removed from code, checked against the official text on %s." % info["site"]),
+    ])
+    legend = "".join('<li><span class="lg %s">%s</span><span class="n">%d</span></li>' % (CLS.get(k, "other"), e(k), v) for k, v in c.most_common())
+    enf_list = "".join('<li><span class="lg other">%s</span><span class="n">%d</span></li>' % (e(k), en[k]) for k in ENF if en[k])
+    gl = "".join('<li><span class="lg g-%s">%s</span><span class="n">%d</span></li>' % (css, e(k), gc[k]) for k, css, _ in GCLASSES)
+    slug = info["slug"]; code = info["code"]
+    body = f'''<div class="hero"><div class="wrap">
+<p class="kicker">{info["kicker"]}</p>
+<h1>{info["h1"]}</h1>
+<p class="lede">A sourced list of {n} {info["law_word"]} that courts struck down, blocked or held unconstitutional, in whole or in part, with links to the court opinions and the official text.</p>
 <p class="meta">Last updated: {UPDATED}</p>
 {NOTE}
 </div></div>
 <section aria-labelledby="h-dash"><div class="wrap">
 <p class="kicker">State dashboard</p>
-<h2 id="h-dash">Arizona research dashboard</h2>
+<h2 id="h-dash">{st} research dashboard</h2>
 <ul class="dash">{dash}</ul>
 <p><strong>Figures populated only after verification.</strong> A dash means there is no verified figure yet. The counts above are records in this list, not statutory sections: one record can cover several sections.</p>
 <div class="box" style="max-width:720px"><h3>Other counts from the verified data</h3>
-<ul class="legend" aria-label="Records by outcome">{legend}</ul>
-<p class="meta" style="margin:8px 0 0">Still printed in the A.R.S. at the {UPDATED} check: {printed["yes"]} yes, {printed["no"]} no, {printed["unconfirmed"]} unconfirmed.</p></div>
+<ul class="legend" aria-label="Records by judicial outcome">{legend}</ul>
+<p class="meta" style="margin:8px 0 0">Statutory status at the {UPDATED} check on {info["site"]}: {pr["yes"]} still published, {pr["no"]} not published or replaced, {pr["unconfirmed"]} unconfirmed.</p>
+<h3 style="margin-top:14px">Enforcement status</h3>
+<ul class="legend" aria-label="Records by enforcement status">{enf_list}</ul>
+<h3 style="margin-top:14px">Graveyard class</h3>
+<ul class="legend" aria-label="Records by graveyard class">{gl}</ul>
+<p class="meta" style="margin:8px 0 0">See <a href="../../methodology/index.html#zombie">what counts as a zombie law</a>.</p></div>
 </div></section>
 <section id="sources" aria-labelledby="h-sources"><div class="wrap">
 <p class="kicker">Start with the official text</p>
 <h2 id="h-sources">Official sources</h2>
-{official_list()}
+{official_list(st)}
 </div></section>
 <section id="explain" aria-labelledby="h-explain"><div class="wrap">
 <p class="kicker">Explainer</p>
 <h2 id="h-explain">How this works</h2>
-<p>There is no official count of Arizona laws. The Arizona Revised Statutes are organized into titles, chapters and sections that are added, amended, renumbered and repealed every session, and much law also sits in the state constitution, agency rules, and city and county codes.</p>
-<p>When a court strikes down or blocks a law, the text usually stays printed in the statutes until the Legislature or voters repeal or change it. A struck-down law can't be enforced against the people the ruling covers, even though it may still appear in the official text. Some rulings block only part of a law, or only as applied to certain people, and some are later reversed on appeal.</p>
+<p>{info["explain"]}</p>
+<p>When a court strikes down or blocks a law, the text usually stays printed until the Legislature or voters repeal or change it. A struck-down law can't be enforced against the people the ruling covers, even though it may still appear in the official text. Some rulings block only part of a law, or only as applied to certain people, and some are later reversed on appeal.</p>
 <p>Each entry links to a court opinion or order that was opened and checked. Details that could not be confirmed are marked "Unconfirmed" or left blank. See the <a href="../../methodology/index.html">methodology</a>.</p>
 </div></section>
 <section id="cases" aria-labelledby="h-cases"><div class="wrap">
 <p class="kicker">Case files</p>
 <h2 id="h-cases">Laws courts struck down, blocked or held unconstitutional</h2>
-<p>Each entry links to its court opinion or order. Download the data: <a href="../../data/cases.csv">CSV</a> or <a href="../../data/cases.json">JSON</a>.</p>
+<p>Each entry links to its court opinion or order. Download the data for all states: <a href="../../data/cases.csv">CSV</a> or <a href="../../data/cases.json">JSON</a>.</p>
 <div id="filters" class="filters" role="search" hidden>
-<div><label for="q">Search</label><input id="q" type="search" placeholder="Law, case, topic, A.R.S. section"></div>
+<div><label for="q">Search</label><input id="q" type="search" placeholder="Law, case, topic, {code} section"></div>
 <div><label for="court">Court</label><select id="court"><option value="">All courts</option></select></div>
 <div><label for="outcome">Outcome</label><select id="outcome"><option value="">All outcomes</option></select></div>
 <div><label for="year">Decision year</label><select id="year"><option value="">All years</option></select></div>
 <div><button id="reset" type="button">Clear</button></div>
 </div>
 <p id="count" aria-live="polite"></p>
-{cards(rows)}
+{cards(rs)}
 </div></section>'''
-page(AZ, "arizona", "Arizona | ZombieLaws.org: Arizona Laws: What's on the Books and What Courts Struck Down", "Pilot investigation: Arizona statutes and ballot measures that courts struck down, blocked or held unconstitutional, with court opinions and official sources.", az, js=True)
+    page("states/%s/index.html" % slug, slug, "%s | ZombieLaws.org: %s" % (st, info["h1"]),
+         "%s statutes and constitutional provisions that courts struck down, blocked or held unconstitutional, with court opinions and official sources." % st, body, js=True)
 
-# ================= GRAVEYARD (only because the data records printed status)
-if grave:
-    gbody = f'''<div class="hero"><div class="wrap">
-<p class="kicker">Arizona</p>
+# ================= GRAVEYARD (every record, by class)
+secs = ""
+for k, css, d in GCLASSES:
+    rs = [r for r in rows if r["_g"] == k]
+    inner = '<ul class="cards">%s</ul>' % "".join(card(r, True) for r in rs) if rs else '<p class="meta">No records in this class yet.</p>'
+    secs += f'''<section aria-labelledby="g-{css}"><div class="wrap">
+<h2 id="g-{css}"><span class="lg g-{css}">{e(k)}</span> <span class="meta">({len(rs)})</span></h2>
+<p>{e(d)}</p>
+{inner}
+</div></section>'''
+gsum = ", ".join("%s %d" % (k, gcount[k]) for k, _, _ in GCLASSES)
+gbody = f'''<div class="hero"><div class="wrap">
+<p class="kicker">Arizona and Nevada</p>
 <h1>Graveyard</h1>
-<p class="lede">{len(grave)} Arizona records where a court struck down, partly struck down or blocked a law, and the section was found printed on azleg.gov at the {UPDATED} check.</p>
-<p class="meta">Printed does not mean enforceable. A ruling may cover only part of a section, or only certain people, and the law may have changed since the decision. Read each record's outcome and notes.</p>
+<p class="lede">All {N} records, sorted by what is known about the law today: {gsum}.</p>
+<p class="meta">Most records are Under review because their later history has not been fully confirmed. A record moves only after the sources are checked. Read each record's statuses and notes, and see <a href="../methodology/index.html#zombie">what counts as a zombie law</a>.</p>
 </div></div>
-<section><div class="wrap">
-<p>Not listed here: records classed Later reversed or Held inapplicable (the law was not held invalid), and {len(invalid_not_grave)} struck-down, partly struck-down or blocked records whose printed status is No or Unconfirmed. All {N} records are on the <a href="../states/arizona/index.html#cases">Arizona page</a>.</p>
-<ul class="cards" id="list">{"".join(card(r) for r in grave)}</ul>
-</div></section>
+{secs}
 <section><div class="wrap">{NOTE}</div></section>'''
-    page("graveyard/index.html", "graveyard", "Graveyard | ZombieLaws.org", "Arizona laws that courts struck down, partly struck down or blocked and that are still printed in the statutes.", gbody)
+page("graveyard/index.html", "graveyard", "Graveyard | ZombieLaws.org", "Arizona and Nevada laws sorted into Zombie, Partial zombie, Under review, Buried and Revived, based on court rulings and the official text.", gbody)
 
 # ================= METHODOLOGY
-n_off = n_official
+def per_state(fn):
+    return " ".join("%s: %s." % (st, fn(rs)) for st, rs in by_state.items())
 fields = [
- ("Unique ID", "A permanent identifier for each record.", "Present for all %d records (for example ZL-AZ-001)." % N),
- ("Jurisdiction", "The state or other body whose law is recorded.", "Arizona for all %d records. The ID prefix shows the state." % N),
+ ("Unique ID", "A permanent identifier for each record.", per_state(lambda rs: "%d records (%s to %s)" % (len(rs), rs[0]["record_id"], rs[-1]["record_id"]))),
+ ("Jurisdiction", "The state whose law is recorded.", "Present for all %d records; the ID prefix also shows the state." % N),
  ("Statute text or citation", "What the law is, by citation or text.", "A citation or description is given for every record. The statute text itself is not reproduced; the official text is linked where found."),
- ("Official source", "A link to the official printed text.", "%d of %d records link to the official text. The others are blank." % (n_off, N)),
+ ("Official source", "A link to the official printed text.", per_state(lambda rs: "%d of %d records link to the official text" % (sum(1 for r in rs if r["official_text_link"]), len(rs)))),
  ("Court decisions", "The court, case name, decision date and a link to the opinion or order.", "Present for all %d records." % N),
- ("Scope of enforceability", "What the ruling covers: the whole law, part of it, certain people, or a temporary block.", "Partly recorded, in the outcome and category fields."),
- ("Appeal status", "Whether the ruling was appealed, reversed or is still pending.", "Partly recorded. Later history is marked unconfirmed where it was not checked."),
- ("Legislative history", "Amendments, repeals and renumbering of the law.", "Not yet recorded."),
- ("Last verification date", "The date the sources for the record were last opened and checked.", "%s for all %d records." % (UPDATED, N)),
+ ("Judicial outcome", "What the court decided, in plain words, plus an outcome category.", "Present for all %d records." % N),
+ ("Statutory status", "Whether the affected wording is still published in the official text. Where possible the invalidated wording is compared with the current wording, not just the section number.", per_state(lambda rs: "%d still published, %d not published or replaced, %d unconfirmed" % tuple(Counter(printed(r) for r in rs)[k] for k in ("yes", "no", "unconfirmed")))),
+ ("Enforcement status", "Whether the restriction applies today: Unenforceable (verified), Partly unenforceable, Revived (later overturned), Removed from code, or Under review.", per_state(lambda rs: ", ".join("%s %d" % (k, v) for k, v in Counter(r["enforcement_status"] for r in rs).most_common()))),
+ ("Last verified", "The ISO date the record's sources were last opened and checked.", per_state(lambda rs: ", ".join(sorted(set(r["last_verified"] for r in rs))))),
 ]
-fl = "".join('<li><h3>%s</h3>%s<span class="st">Arizona data: %s</span></li>' % (e(a), e(b), e(c)) for a, b, c in fields)
+fl = "".join('<li><h3>%s</h3>%s<span class="st">Data so far: %s</span></li>' % (e(a), e(b), e(c)) for a, b, c in fields)
+glist = "".join("<li><strong>%s:</strong> %s</li>" % (e(k), e(d)) for k, _, d in GCLASSES)
 meth = f'''<div class="hero"><div class="wrap">
 <p class="kicker">Research standard</p>
 <h1>Methodology</h1>
@@ -311,18 +377,25 @@ meth = f'''<div class="hero"><div class="wrap">
 <section><div class="wrap">
 <h2>What this site measures</h2>
 <p>The difference between written law and enforceable law: laws that are printed in the statutes, and what courts have decided about whether they can be enforced. It is not a collection of odd or funny laws, and it takes no side on whether a law or ruling was good or bad. Every topic is treated the same way, with neutral wording.</p>
-<h2 style="margin-top:28px">How records are chosen and checked</h2>
+</div></section>
+<section id="zombie" aria-labelledby="h-zombie"><div class="wrap">
+<h2 id="h-zombie">What counts as a zombie law</h2>
+<p>A <strong>zombie law</strong> is wording that is still published in the official statutes or constitution after a court has held it invalid or unenforceable, where that ruling is final and has been checked: no later reversal, no pending appeal that could revive it, and no reliance on precedent that has since been overruled. If only part of the law is affected, it is a <strong>partial zombie</strong>. A law is not called a zombie just because a court once ruled against it; until the later history and the current wording are both confirmed, it stays <strong>Under review</strong>.</p>
+<ul>{glist}</ul>
+</div></section>
+<section><div class="wrap">
+<h2>How records are chosen and checked</h2>
 <ul>
-<li>A record is a state statute or ballot-measure law that a court struck down, blocked or held unconstitutional, in whole or in part.</li>
+<li>A record is a state statute, constitutional provision or ballot-measure law that a court struck down, blocked or held unconstitutional, in whole or in part. Cases where no law was held invalid are left out.</li>
 <li>Each record is tied to a court opinion or order that was opened and read. Court opinions are preferred; official government pages are used for the printed text.</li>
 <li>If a detail could not be confirmed from a source that was opened, it is left blank or marked "Unconfirmed". A record that could not be verified from an opened source is not published.</li>
 <li>Plain-English summaries were drafted with AI assistance, then checked against the court opinions and corrected. No fact is taken from an AI tool without a source.</li>
-<li>There is no official count of Arizona laws, so this list is not a complete count of invalidated laws. It is the set of records that have been verified so far.</li>
+<li>There is no official count of any state's laws, so these lists are not complete counts of invalidated laws. They are the records verified so far.</li>
 </ul>
 </div></section>
 <section><div class="wrap">
 <h2>Record standard</h2>
-<p>Every record is meant to carry the nine fields below. The data is built once and filled in gradually, so this list also shows what the Arizona data has so far.</p>
+<p>Every record is meant to carry the fields below. The data is built once and filled in gradually, so this list also shows what the data has so far.</p>
 <ul class="fields">{fl}</ul>
 </div></section>
 <section><div class="wrap">
@@ -334,48 +407,55 @@ meth = f'''<div class="hero"><div class="wrap">
 <li><strong>Later reversed:</strong> a ruling that blocked or invalidated the law was later reversed, vacated or dismissed as moot by a higher court.</li>
 <li><strong>Held inapplicable:</strong> a court held the law did not apply to a particular party.</li>
 </ul>
+<h2 style="margin-top:28px">Enforcement status</h2>
+<ul>
+<li><strong>Unenforceable (verified):</strong> the ruling is final and the later history, appeals and precedent were checked.</li>
+<li><strong>Partly unenforceable:</strong> as above, for part of the law.</li>
+<li><strong>Revived (later overturned):</strong> the ruling against the law was reversed or vacated.</li>
+<li><strong>Removed from code:</strong> the invalidated wording is no longer in the official text.</li>
+<li><strong>Under review:</strong> the default until the later history, appeals and any overruled precedent are confirmed.</li>
+</ul>
 <h2 style="margin-top:28px">Printed is not the same as enforceable</h2>
-<p>A struck-down law can stay printed in the official statutes until it is repealed or amended, even though it can't be enforced against the people the ruling covers. "Still printed" in the data records whether the section was found on the official legislature site at the {UPDATED} check. It says nothing about whether the law can be enforced.</p>
+<p>A struck-down law can stay printed in the official statutes until it is repealed or amended, even though it can't be enforced against the people the ruling covers. "Statutory status" records what was found on the official legislature site at the {UPDATED} check. "Enforcement status" records what is known about whether the restriction applies today.</p>
 <p>Raw totals will not be compared across states until differences in how statutes are organized, and in research coverage, can be accounted for.</p>
 </div></section>
 <section><div class="wrap">{NOTE}</div></section>'''
-page("methodology/index.html", "methodology", "Methodology | ZombieLaws.org", "How ZombieLaws.org chooses, checks and classifies records, and the record standard each entry follows.", meth)
+page("methodology/index.html", "methodology", "Methodology | ZombieLaws.org", "How ZombieLaws.org chooses, checks and classifies records, what counts as a zombie law, and the record standard each entry follows.", meth)
 
 # ================= SOURCES
 def host(u): return urlparse(u).netloc.lower()
 KIND = {"azleg.gov": "Official government site", "supremecourt.gov": "Official government site", "cdn.ca9.uscourts.gov": "Official government site", "azcourts.gov": "Official government site",
+        "govinfo.gov": "Official government site", "ag.nv.gov": "Court opinion hosted by a government office", "leg.state.nv.us": "Official government site",
         "supreme.justia.com": "Court-opinion publisher", "law.justia.com": "Court-opinion publisher", "docs.justia.com": "Court-opinion publisher", "cases.justia.com": "Court-opinion publisher",
-        "openjurist.org": "Court-opinion publisher", "law.resource.org": "Court-opinion publisher", "courtlistener.com": "Court-opinion publisher", "district-cases.net": "Court-opinion publisher",
+        "openjurist.org": "Court-opinion publisher", "law.resource.org": "Court-opinion publisher", "courtlistener.com": "Court-opinion publisher", "storage.courtlistener.com": "Court-opinion publisher", "district-cases.net": "Court-opinion publisher",
         "www.aclu.org": "Court document hosted by another organization", "media.azpm.org": "Court document hosted by another organization"}
-hc = Counter(); 
-for r in rows:
-    hc[host(r["source_url"])] += 1
-hrows = ""
-for h, c in sorted(hc.items(), key=lambda x: (-x[1], x[0])):
-    k = KIND.get(h) or KIND.get(h.replace("www.", "")) or "Other"
-    hrows += "<li><strong>%s</strong>: %d record%s. <span class=\"meta\">%s</span></li>" % (e(h), c, "" if c == 1 else "s", e(k))
+srcsec = ""
+for st, rs in by_state.items():
+    hc = Counter(host(r["source_url"]) for r in rs)
+    hrows = "".join("<li><strong>%s</strong>: %d record%s. <span class=\"meta\">%s</span></li>" % (e(h), c, "" if c == 1 else "s", e(KIND.get(h) or KIND.get(h.replace("www.", "")) or "Other")) for h, c in sorted(hc.items(), key=lambda x: (-x[1], x[0])))
+    info = STATE_INFO[st]; n_off = sum(1 for r in rs if r["official_text_link"])
+    srcsec += f'''<section><div class="wrap">
+<h2>{st}: official sources</h2>
+{official_list(st)}
+<h3 style="margin-top:18px">Where the {len(rs)} {st} court sources are hosted</h3>
+<ul>{hrows}</ul>
+<p>The official printed text is linked on {n_off} of the {len(rs)} {st} records, from {info["site"]}.</p>
+</div></section>'''
 src = f'''<div class="hero"><div class="wrap">
 <p class="kicker">Primary source directory</p>
 <h1>Sources</h1>
 <p class="lede">Where the law is printed, and where the court decisions come from.</p>
 </div></div>
 <section><div class="wrap">
-<h2>Official sources for Arizona law</h2>
-{official_list()}
-<p class="meta" style="margin-top:12px">Links were opened on {UPDATED}. Mesa publishes its code through Municode, linked from mesaaz.gov.</p>
+<p>Each record links to the court opinion or order that was opened. Some official court sites are hard to link to directly, so many links go to publishers of court opinions; a few court documents are hosted by other organizations or government offices, and the document itself is the court's. Links were opened on {UPDATED}. Mesa publishes its code through Municode, linked from mesaaz.gov.</p>
 </div></section>
-<section><div class="wrap">
-<h2>Where the {N} court sources are hosted</h2>
-<p>Each record links to the court opinion or order that was opened. Some official court sites are hard to link to directly, so many links go to publishers of court opinions. Two records use court documents hosted by other organizations; the document itself is the court's order.</p>
-<ul>{hrows}</ul>
-<p>The official printed text is linked on {n_official} of the {N} records, from azleg.gov.</p>
-</div></section>
+{srcsec}
 <section><div class="wrap">
 <h2>Data</h2>
 <p>All records are in one file: <a href="../data/cases.csv">cases.csv</a> or <a href="../data/cases.json">cases.json</a>.</p>
 {NOTE}
 </div></section>'''
-page("sources/index.html", "sources", "Sources | ZombieLaws.org", "Official sources for Arizona law and the court sources behind each ZombieLaws.org record.", src)
+page("sources/index.html", "sources", "Sources | ZombieLaws.org", "Official sources for Arizona and Nevada law and the court sources behind each ZombieLaws.org record.", src)
 
 # ================= CORRECTIONS
 corr = f'''<div class="hero"><div class="wrap">
@@ -387,7 +467,7 @@ corr = f'''<div class="hero"><div class="wrap">
 <h2>Report a correction</h2>
 <p>If you think a record is wrong or out of date, email <a href="mailto:hello@azbotsmith.com">hello@azbotsmith.com</a> with:</p>
 <ul>
-<li>the record ID (for example ZL-AZ-001),</li>
+<li>the record ID (for example ZL-AZ-001 or ZL-NV-001),</li>
 <li>what you think is wrong,</li>
 <li>a link to a primary source, such as a court opinion or an official page.</li>
 </ul>
@@ -408,9 +488,9 @@ about = f'''<div class="hero"><div class="wrap">
 <h2 style="margin-top:28px">Data provenance</h2>
 <ul>
 <li>Court decisions come from opinions and orders listed on the <a href="../sources/index.html">sources page</a>, each opened and checked on {UPDATED}.</li>
-<li>Statute text is checked on the official Arizona Legislature site, azleg.gov.</li>
+<li>Statute text is checked on the official legislature sites: azleg.gov for Arizona and leg.state.nv.us for Nevada.</li>
 <li>Plain-English summaries were drafted with AI assistance and checked against the opinions.</li>
-<li>All records are in one file, <a href="../data/cases.csv">cases.csv</a>, and the site pages are generated from it.</li>
+<li>Records are kept in one file per state (cases.csv for Arizona, nevada-cases.csv for Nevada), and the site pages and the combined <a href="../data/cases.csv">data download</a> are generated from them.</li>
 <li>Corrections are published on the <a href="../corrections/index.html">corrections page</a>.</li>
 </ul>
 <h2 style="margin-top:28px">Legal entity status</h2>
@@ -418,4 +498,4 @@ about = f'''<div class="hero"><div class="wrap">
 {NOTE}
 </div></section>'''
 page("about/index.html", "about", "About | ZombieLaws.org", "Methodology, data provenance and legal entity status for ZombieLaws.org, published by D.A. Williams.", about)
-print("built", N, "records;", len(grave), "graveyard;", dict(cat), dict(printed))
+print("built", N, "records;", dict(Counter(r["state"] for r in rows)), dict(cat), "graveyard:", dict(gcount), "enforcement:", dict(Counter(r["enforcement_status"] for r in rows)), "printed:", dict(Counter(printed(r) for r in rows)))

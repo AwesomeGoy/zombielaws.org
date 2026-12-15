@@ -117,3 +117,8 @@ dl{display:grid;grid-template-columns:1fr;gap:2px 12px;margin:8px 0 0;border-top
 dt{font-weight:600;color:var(--gray)}dd{margin:0 0 6px;overflow-wrap:anywhere}
 footer{padding:26px 0 34px}
 .foot-tag{font-family:var(--head);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:1.3rem;color:var(--green);margin:0 0 6px}
+.lg.g-zombie,.stamp.g-zombie{color:#e38b80}
+.lg.g-partial,.stamp.g-partial{color:#dbba77}
+.lg.g-review,.stamp.g-review{color:#b7b9b2}
+.lg.g-buried,.stamp.g-buried{color:#c9b89a}
+.lg.g-revived,.stamp.g-revived{color:#A5D66A}
