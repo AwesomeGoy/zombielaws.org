@@ -3,61 +3,154 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arizona Laws: What's on the Books and What Courts Struck Down</title>
-<meta name="description" content="Official sources for Arizona law, and a sourced table of Arizona statutes and ballot measures that courts struck down, blocked or held unconstitutional.">
+<meta name="color-scheme" content="dark">
+<title>ZombieLaws.org | Arizona Laws: What's on the Books and What Courts Struck Down</title>
+<meta name="description" content="ZombieLaws.org: official sources for Arizona law, and a sourced table of Arizona statutes and ballot measures that courts struck down, blocked or held unconstitutional.">
 <style>
-:root{--bg:#fff;--fg:#1a1a1a;--muted:#4a4a4a;--line:#c9c9c9;--link:#0b4f9c;--focus:#b35900;--alt:#f4f4f4}
-@media (prefers-color-scheme:dark){:root{--bg:#121212;--fg:#ededed;--muted:#c4c4c4;--line:#555;--link:#8ec5ff;--focus:#ffb366;--alt:#1d1d1d}}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/BarlowCondensed-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/BarlowCondensed-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/BarlowCondensed-ExtraBold.woff2") format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/Inter-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+ --grave:#111512;--panel:#171c18;--bone:#EAE7DA;--green:#A5D66A;--red:#B8443C;--gray:#9aa096;
+ --line:#3a423b;--struck:#e38b80;--partly:#dbba77;--blocked:#b7b9b2;--reversed:#A5D66A;
+ --head:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:var(--link)}
-a:focus,button:focus,input:focus,select:focus,summary:focus{outline:3px solid var(--focus);outline-offset:2px}
-.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--bg);padding:8px;z-index:9}
-header,main,footer{max-width:1100px;margin:0 auto;padding:16px}
-h1{font-size:1.6rem;line-height:1.25;margin:.4em 0}
-h2{font-size:1.25rem;margin-top:1.6em}
-.meta{color:var(--muted);font-size:.95rem}
-.note{border-left:4px solid var(--line);padding:8px 12px;background:var(--alt)}
-.filters{display:grid;grid-template-columns:1fr;gap:12px;margin:12px 0}
-@media (min-width:700px){.filters{grid-template-columns:2fr 1fr 1fr 1fr auto;align-items:end}}
-label{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}
-input,select,button{font:inherit;width:100%;padding:8px;border:1px solid var(--muted);border-radius:4px;background:var(--bg);color:var(--fg);min-height:44px}
-button{cursor:pointer;width:auto}
-.cards{list-style:none;padding:0;margin:0}
-.card{border:1px solid var(--line);border-radius:6px;padding:12px;margin:0 0 12px}
-.card h3{font-size:1.05rem;margin:0 0 6px}
-dl{display:grid;grid-template-columns:1fr;gap:2px 12px;margin:8px 0 0}
-@media (min-width:600px){dl{grid-template-columns:11em 1fr}}
-dt{font-weight:600;color:var(--muted)}dd{margin:0 0 6px;overflow-wrap:anywhere}
-#count{font-weight:600}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--grave);color:var(--bone);font:16px/1.6 var(--body);
+ background-image:repeating-linear-gradient(0deg,rgba(234,231,218,.018) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(234,231,218,.014) 0 1px,transparent 1px 5px)}
+a{color:var(--green);text-underline-offset:3px}
+a:hover{color:var(--bone)}
+a:focus,button:focus,input:focus,select:focus,summary:focus{outline:3px solid var(--green);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--grave);color:var(--bone);padding:8px 12px;z-index:9;border:1px solid var(--green)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding-top:14px;padding-bottom:14px}
+.brand{font-family:var(--head);font-weight:800;font-size:1.9rem;letter-spacing:.06em;color:var(--bone);text-decoration:none;text-transform:uppercase;line-height:1}
+.brand span{color:var(--green)}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0}
+nav a{font-family:var(--head);font-weight:600;font-size:1.1rem;letter-spacing:.08em;text-transform:uppercase;color:var(--bone);text-decoration:none}
+nav a:hover{color:var(--green);text-decoration:underline}
+.hero{border-bottom:1px solid var(--line);padding:40px 0 36px}
+.kicker{font-family:var(--head);font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--green);font-size:1.05rem;margin:0 0 10px}
+h1{font-family:var(--head);font-weight:800;text-transform:uppercase;font-size:clamp(2.2rem,7vw,4.4rem);line-height:.98;letter-spacing:.01em;margin:0 0 16px;max-width:18ch}
+.lede{font-size:1.1rem;max-width:62ch;margin:0 0 22px;color:var(--bone)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 22px}
+.btn{display:inline-block;font-family:var(--head);font-weight:700;font-size:1.15rem;letter-spacing:.08em;text-transform:uppercase;padding:10px 20px;border-radius:3px;text-decoration:none;border:2px solid var(--green);min-height:44px}
+.btn.primary{background:var(--green);color:var(--grave)}
+.btn.primary:hover{background:var(--bone);border-color:var(--bone);color:var(--grave)}
+.btn.ghost{color:var(--green)}
+.btn.ghost:hover{color:var(--bone);border-color:var(--bone)}
+.meta{color:var(--gray);font-size:.95rem}
+.note{border-left:4px solid var(--red);padding:10px 14px;background:var(--panel);max-width:72ch;margin:0}
+h2{font-family:var(--head);font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(1.7rem,4vw,2.3rem);margin:0 0 12px;line-height:1.05}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.sources{list-style:none;padding:0;margin:0;display:grid;gap:10px;grid-template-columns:1fr}
+@media (min-width:640px){.sources{grid-template-columns:1fr 1fr}}
+@media (min-width:980px){.sources{grid-template-columns:repeat(3,1fr)}}
+.sources a{display:block;height:100%;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:3px;color:var(--bone);text-decoration:none;font-weight:600}
+.sources a:hover{border-color:var(--green);color:var(--green)}
+.sources small{display:block;font-weight:400;color:var(--gray)}
+.two{display:grid;gap:20px}
+@media (min-width:860px){.two{grid-template-columns:3fr 2fr}}
+.two p{max-width:70ch}
+.legendbox{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:14px}
+.legendbox h3{margin:0 0 8px;font-family:var(--head);font-size:1.3rem;text-transform:uppercase;letter-spacing:.06em;color:var(--green)}
+.legend{list-style:none;padding:0;margin:0}
+.legend li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.legend li:last-child{border-bottom:0}
+.legend .n{font-family:var(--head);font-weight:700;font-size:1.5rem}
+.filters{display:grid;grid-template-columns:1fr;gap:12px;margin:16px 0 12px;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:3px}
+@media (min-width:760px){.filters{grid-template-columns:2fr 1.2fr 1.2fr .9fr auto;align-items:end}}
+label{display:block;font-family:var(--head);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:1rem;margin-bottom:4px;color:var(--bone)}
+input,select{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--gray);border-radius:3px;background:var(--grave);color:var(--bone);min-height:44px}
+input::placeholder{color:var(--gray);opacity:1}
+button{font-family:var(--head);font-weight:700;font-size:1.1rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:8px 16px;min-height:44px;border:2px solid var(--green);border-radius:3px;background:transparent;color:var(--green)}
+button:hover{color:var(--bone);border-color:var(--bone)}
+#count{font-family:var(--head);font-weight:600;font-size:1.25rem;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+.cards{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+@media (min-width:900px){.cards{grid-template-columns:1fr 1fr}}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:16px 16px 14px}
+.card h3{font-family:var(--head);font-weight:700;font-size:1.45rem;line-height:1.1;margin:0 125px 8px 0;color:var(--bone)}
+.card p{margin:0 0 10px}
+.stamp{position:absolute;top:14px;right:12px;transform:rotate(-6deg);font-family:var(--head);font-weight:800;font-size:.95rem;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border:2px solid currentColor;border-radius:3px}
+.stamp.struck,.lg.struck{color:var(--struck)}
+.stamp.partly,.lg.partly{color:var(--partly)}
+.stamp.blocked,.lg.blocked{color:var(--blocked)}
+.stamp.reversed,.lg.reversed{color:var(--reversed)}
+.stamp.other,.lg.other{color:var(--bone)}
+.lg{font-family:var(--head);font-weight:700;font-size:1.1rem;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:420px){.card h3{margin-right:0;margin-top:32px}}
+dl{display:grid;grid-template-columns:1fr;gap:2px 12px;margin:8px 0 0;border-top:1px dashed var(--line);padding-top:8px;font-size:.95rem}
+@media (min-width:520px){dl{grid-template-columns:8.5em 1fr}}
+dt{font-weight:600;color:var(--gray)}dd{margin:0 0 6px;overflow-wrap:anywhere}
+footer{padding:26px 0 34px}
+.foot-tag{font-family:var(--head);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:1.3rem;color:var(--green);margin:0 0 6px}
 </style>
 </head>
 <body>
 <a class="skip" href="#cases">Skip to the cases</a>
-<header>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="#top">Zombie<span>Laws</span>.org</a>
+<nav aria-label="Site sections">
+<ul>
+<li><a href="#sources">Official sources</a></li>
+<li><a href="#explain">How this works</a></li>
+<li><a href="#cases">The cases</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<div id="top" class="hero">
+<div class="wrap">
+<p class="kicker">Arizona laws and court rulings</p>
 <h1>Arizona Laws: What's on the Books and What Courts Struck Down</h1>
+<p class="lede">A sourced list of 23 Arizona statutes and ballot-measure laws that courts struck down, blocked or held unconstitutional, in whole or in part, with links to the court opinions and the official text.</p>
+<div class="actions">
+<a class="btn primary" href="#cases">Explore the laws</a>
+<a class="btn ghost" href="#explain">How this works</a>
+</div>
 <p class="meta">Last updated: December 15, 2026</p>
 <p class="note"><strong>Not legal advice.</strong> This page is general information compiled from court opinions and official sources. Laws and rulings change; check the official text and a qualified attorney before relying on anything here.</p>
-</header>
+</div>
+</div>
 <main>
-<section aria-labelledby="h-sources">
+<section id="sources" aria-labelledby="h-sources">
+<div class="wrap">
+<p class="kicker">Start with the official text</p>
 <h2 id="h-sources">Official sources</h2>
-<ul>
-<li><a href="https://www.azleg.gov/arstitle/">Arizona Revised Statutes (Arizona Legislature)</a></li>
-<li><a href="https://azsos.gov/rules/arizona-administrative-code">Arizona Administrative Code (Arizona Secretary of State)</a></li>
-<li><a href="https://www.azleg.gov/constitution/">Arizona Constitution (Arizona Legislature)</a></li>
-<li><a href="https://library.municode.com/az/mesa/codes/code_of_ordinances">Mesa City Code (linked from mesaaz.gov)</a></li>
-<li><a href="https://www.maricopa.gov/733/Ordinances">Maricopa County Ordinances (Maricopa County)</a></li>
+<ul class="sources">
+<li><a href="https://www.azleg.gov/arstitle/">Arizona Revised Statutes<small>Arizona Legislature</small></a></li>
+<li><a href="https://azsos.gov/rules/arizona-administrative-code">Arizona Administrative Code<small>Arizona Secretary of State</small></a></li>
+<li><a href="https://www.azleg.gov/constitution/">Arizona Constitution<small>Arizona Legislature</small></a></li>
+<li><a href="https://library.municode.com/az/mesa/codes/code_of_ordinances">Mesa City Code<small>Municode, linked from mesaaz.gov</small></a></li>
+<li><a href="https://www.maricopa.gov/733/Ordinances">Maricopa County Ordinances<small>Maricopa County</small></a></li>
 </ul>
+</div>
 </section>
-<section aria-labelledby="h-explain">
+<section id="explain" aria-labelledby="h-explain">
+<div class="wrap two">
+<div>
+<p class="kicker">Methodology</p>
 <h2 id="h-explain">How this works</h2>
 <p>There is no official count of Arizona laws. The Arizona Revised Statutes are organized into titles, chapters and sections that are added, amended, renumbered and repealed every session, and much law also sits in the state constitution, agency rules, and city and county codes.</p>
 <p>When a court strikes down or blocks a law, the text usually stays printed in the statutes until the Legislature or voters repeal or change it. A struck-down law can't be enforced against the people the ruling covers, even though it may still appear in the official text. Some rulings block only part of a law, or only as applied to certain people, and some are later reversed on appeal.</p>
+<p>Each entry links to a court opinion or order that was opened and checked. Details that could not be confirmed are marked "Unconfirmed" or left blank.</p>
+</div>
+<div class="legendbox">
+<h3 id="h-legend">Outcomes in this list</h3>
+<ul class="legend" id="legend" aria-labelledby="h-legend"></ul>
+</div>
+</div>
 </section>
 <section id="cases" aria-labelledby="h-cases">
+<div class="wrap">
+<p class="kicker">Case files</p>
 <h2 id="h-cases">Laws courts struck down, blocked or held unconstitutional</h2>
-<p>Each row links to a court opinion or order that was opened and checked. Details that could not be confirmed are marked "Unconfirmed". <a href="data/cases.csv">Download the data (CSV)</a>.</p>
+<p>Each entry links to its court opinion or order. <a href="data/cases.csv">Download the data (CSV)</a>.</p>
 <div class="filters" role="search">
 <div><label for="q">Search</label><input id="q" type="search" placeholder="Law, case, topic, A.R.S. section"></div>
 <div><label for="court">Court</label><select id="court"><option value="">All courts</option></select></div>
@@ -68,9 +161,15 @@ dt{font-weight:600;color:var(--muted)}dd{margin:0 0 6px;overflow-wrap:anywhere}
 <p id="count" aria-live="polite"></p>
 <ul id="list" class="cards"></ul>
 <noscript><p>Turn on JavaScript to search, or <a href="data/cases.csv">download the CSV</a>.</p></noscript>
+</div>
 </section>
 </main>
-<footer><p class="meta">Last updated December 15, 2026. Not legal advice. No tracking or analytics on this site.</p></footer>
+<footer>
+<div class="wrap">
+<p class="foot-tag">ZombieLaws.org</p>
+<p class="meta">Last updated December 15, 2026. Not legal advice. No tracking or analytics on this site.</p>
+</div>
+</footer>
 <script src="data/cases.js"></script>
 <script>
 (function(){
@@ -78,14 +177,20 @@ var C=window.CASES||[],$=function(i){return document.getElementById(i)};
 function uniq(k){return Array.from(new Set(C.map(function(r){return r[k]}))).filter(Boolean).sort()}
 function fill(id,vals){var s=$(id);vals.forEach(function(v){var o=document.createElement("option");o.value=v;o.textContent=v;s.appendChild(o)})}
 fill("court",uniq("court"));fill("outcome",uniq("outcome_category"));fill("year",uniq("decision_year").reverse());
+var cls={"Struck down":"struck","Partly struck down":"partly","Blocked":"blocked","Later reversed":"reversed"};
 function el(t,txt){var e=document.createElement(t);if(txt!=null)e.textContent=txt;return e}
 function link(href,txt){var a=el("a",txt);a.href=href;return a}
 function row(dl,k,v){if(v==null||v==="")return;dl.appendChild(el("dt",k));var d=el("dd");if(typeof v==="string")d.textContent=v;else d.appendChild(v);dl.appendChild(d)}
+var LG=$("legend");
+uniq("outcome_category").map(function(k){return [k,C.filter(function(r){return r.outcome_category===k}).length]}).sort(function(a,b){return b[1]-a[1]}).forEach(function(p){
+ var li=el("li");var st=el("span",p[0]);st.className="lg "+(cls[p[0]]||"other");li.appendChild(st);var n=el("span",String(p[1]));n.className="n";li.appendChild(n);LG.appendChild(li)});
 function render(){
  var q=$("q").value.trim().toLowerCase(),c=$("court").value,o=$("outcome").value,y=$("year").value;
  var rs=C.filter(function(r){return(!c||r.court===c)&&(!o||r.outcome_category===o)&&(!y||r.decision_year===y)&&(!q||Object.values(r).join(" ").toLowerCase().indexOf(q)>-1)});
  var L=$("list");L.textContent="";
- rs.forEach(function(r){var li=el("li");li.className="card";li.appendChild(el("h3",r.law));li.appendChild(el("p",r.summary));
+ rs.forEach(function(r){var li=el("li");li.className="card";
+  var st=el("span",r.outcome_category);st.className="stamp "+(cls[r.outcome_category]||"other");li.appendChild(st);
+  li.appendChild(el("h3",r.law));li.appendChild(el("p",r.summary));
   var dl=el("dl");row(dl,"Enacted",r.law_year);row(dl,"Case",r.case_name);row(dl,"Court",r.court);row(dl,"Decided",r.decision_date);row(dl,"Outcome",r.outcome);row(dl,"Still printed",r.still_printed_in_ars);
   if(r.ars_link)row(dl,"Official text",link(r.ars_link,r.ars_link));row(dl,"Source",link(r.source_url,r.source_url));row(dl,"Notes",r.notes);li.appendChild(dl);L.appendChild(li)});
  $("count").textContent=rs.length+" of "+C.length+" laws shown";
