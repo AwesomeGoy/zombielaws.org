@@ -7,3 +7,7 @@ Static site: "ZombieLaws.org: The National Legal Transparency Project". Arizona 
 - Pages: home, states, states/arizona, states/nevada, states/florida, states/california, states/washington, states/idaho, states/montana, states/wyoming, states/alaska, states/hawaii, states/texas, states/oklahoma, states/kansas, states/south-dakota, states/nebraska, states/north-dakota, states/minnesota, graveyard, methodology, sources, corrections, about. All links are relative and end in index.html, so they work under a GitHub Pages subpath, at a custom-domain root, and from file://.
 - Self-hosted fonts (Barlow Condensed, Inter) in `fonts/`. No external scripts or trackers.
 - Published with the owner's OK on December 15, 2026 to GitHub Pages (repo AwesomeGoy/zombielaws.org), custom domain zombielaws.org.
+
+## Data fields and internal notes
+
+Each per-state CSV (outside this folder) now carries these extra columns: legal_topic, scope_of_ruling, date_invalidated (equal to decision_date), date_corrected, verification_status (full or partial), revision_history (entries separated by " | "), exact_invalidated_wording, and research_notes. build.py drops research_notes before writing data/cases.csv, data/cases.json and the HTML, so internal working notes are never published. A dash means no verified value yet. Every record has a permanent page at records/<id-lowercase>/index.html; the Graveyard (graveyard/index.html) is a searchable directory of all records.

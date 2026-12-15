@@ -15,14 +15,26 @@ rows = []
 for st, path in SOURCES:
     with open(path, newline="", encoding="utf-8") as f:
         rows += list(csv.DictReader(f))
+RESEARCH = {r["record_id"]: r.pop("research_notes") for r in rows}   # internal working notes: never published
 COLS = list(rows[0].keys())
+assert "research_notes" not in COLS
+NEWF = ["legal_topic", "scope_of_ruling", "date_invalidated", "date_corrected", "verification_status", "revision_history", "exact_invalidated_wording"]
+TOPICS = ["Voting and elections", "Speech and press", "Criminal law", "Abortion and reproduction", "Marriage and family", "Taxation", "Commerce and regulation",
+          "Religion", "Guns", "Immigration", "Labor", "Property and land", "Courts and procedure", "Education", "Other"]
+SCOPES = [("Entire provision", "The court held the whole challenged provision invalid."),
+          ("Subsection or clause", "The court held a subsection, clause or listed part of the law invalid and left the rest."),
+          ("Specific application or words", "The court held the law invalid in a particular application or class of cases, or struck particular words.")]
+for r in rows:
+    assert all(r.get(c) for c in NEWF), r["record_id"]
+    assert r["date_invalidated"] == r["decision_date"], r["record_id"]
+    assert r["legal_topic"] in TOPICS and r["scope_of_ruling"] in [x for x, _ in SCOPES] and r["verification_status"] in ("full", "partial"), r["record_id"]
 N = len(rows)
 e = lambda s: html.escape(s or "", quote=True)
 by_state = OrderedDict((st, [r for r in rows if r["state"] == st]) for st, _ in SOURCES)
 
 # ---- data outputs (all states in one file)
 os.makedirs(os.path.join(HERE, "data"), exist_ok=True)
-open(os.path.join(HERE, "data", "cases.json"), "w", encoding="utf-8").write(json.dumps(rows, ensure_ascii=False, indent=1) + "\n")
+open(os.path.join(HERE, "data", "cases.json"), "w", encoding="utf-8").write(json.dumps([dict(r, revision_history=r["revision_history"].split(" | ")) for r in rows], ensure_ascii=False, indent=1) + "\n")
 with open(os.path.join(HERE, "data", "cases.csv"), "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, COLS); w.writeheader(); w.writerows(rows)
 old = os.path.join(HERE, "data", "cases.js")
@@ -238,6 +250,7 @@ def page(path, key, title, desc, body, js=False):
 </footer>
 {('<script src="' + root + 'assets/zl.js"></script>') if js else ''}
 {('<script src="' + root + 'assets/zl-filter.js"></script>') if path in ("index.html", "states/index.html") else ''}
+{('<script src="' + root + 'assets/zl-graveyard.js"></script>') if path == "graveyard/index.html" else ''}
 </body>
 </html>
 '''
@@ -256,14 +269,16 @@ def card(r, show_state=False):
     if show_state: row("State", r["state"])
     row("Enacted", r["law_year"]); row("Case", r["case_name"]); row("Court", r["court"]); row("Decided", r["decision_date"])
     row("Judicial outcome", r["judicial_outcome"]); row("Statutory status", r["statutory_status"]); row("Enforcement status", r["enforcement_status"])
+    row("Legal topic", r["legal_topic"]); row("Scope of ruling", r["scope_of_ruling"])
     row("Graveyard class", r["_g"]); row("Last verified", r["last_verified"])
     if r["official_text_link"]: row("Official text", link(r["official_text_link"]), True)
     row("Source", link(r["source_url"]), True); row("Notes", r["notes"])
+    permalink = '<p class="more"><a href="../../records/%s/index.html">Permanent record page<span class="sr"> for %s</span></a></p>' % (e(r["record_id"].lower()), e(r["record_id"]))
     text = " ".join(v for k, v in r.items() if not k.startswith("_")).lower()
     return ('<li class="card" id="%s" data-court="%s" data-outcome="%s" data-year="%s" data-text="%s">'
-            '<span class="stamp %s">%s</span><h3>%s</h3><p>%s</p><dl>%s</dl></li>') % (
+            '<span class="stamp %s">%s</span><h3>%s</h3><p>%s</p><dl>%s</li>') % (
         e(r["record_id"].lower()), e(r["court"]), e(r["outcome_category"]), e(r["decision_year"]), e(text),
-        cls, e(r["outcome_category"]), e(r["law"]), e(r["summary"]), "".join(dl))
+        cls, e(r["outcome_category"]), e(r["law"]), e(r["summary"]), "".join(dl) + "</dl>" + permalink)
 
 def cards(rs): return '<ul id="list" class="cards">' + "".join(card(r) for r in rs) + "</ul>"
 AZ = "states/arizona/index.html"; NVP = "states/nevada/index.html"; FLP = "states/florida/index.html"; CAP = "states/california/index.html"; WAP = "states/washington/index.html"; IDP = "states/idaho/index.html"; MTP = "states/montana/index.html"; WYP = "states/wyoming/index.html"; AKP = "states/alaska/index.html"; HIP = "states/hawaii/index.html"; TXP = "states/texas/index.html"; OKP = "states/oklahoma/index.html"; KSP = "states/kansas/index.html"; SDP = "states/south-dakota/index.html"; NEP = "states/nebraska/index.html"; NDP = "states/north-dakota/index.html"; MNP = "states/minnesota/index.html"
@@ -500,26 +515,121 @@ for st, info in STATE_INFO.items():
     page("states/%s/index.html" % slug, slug, "%s | ZombieLaws.org: %s" % (st, info["h1"]),
          "%s statutes and constitutional provisions that courts struck down, blocked or held unconstitutional, with court opinions and official sources." % st, body, js=True)
 
-# ================= GRAVEYARD (every record, by class)
-secs = ""
-for k, css, d in GCLASSES:
-    rs = [r for r in rows if r["_g"] == k]
-    inner = '<ul class="cards">%s</ul>' % "".join(card(r, True) for r in rs) if rs else '<p class="meta">No records in this class yet.</p>'
-    secs += f'''<section aria-labelledby="g-{css}"><div class="wrap">
-<h2 id="g-{css}"><span class="lg g-{css}">{e(k)}</span> <span class="meta">({len(rs)})</span></h2>
-<p>{e(d)}</p>
-{inner}
-</div></section>'''
-gsum = ", ".join("%s %d" % (k, gcount[k]) for k, _, _ in GCLASSES)
+# ================= GRAVEYARD DIRECTORY (searchable, every record) AND PERMANENT RECORD PAGES
+GRANK = {k: i for i, (k, _, _) in enumerate(GCLASSES)}
+SORDER = {st: i for i, st in enumerate(STATE_INFO)}
+DASH = "\u2014"
+def host(u): return urlparse(u).netloc.lower()
+def dd_text(v):
+    return e(v) if v and v != DASH else '\u2014<span class="sr"> not recorded</span>'
+def search_blob(r):
+    return " ".join([r["record_id"], r["state"], r["law"], r["summary"], r["case_name"], r["court"], r["outcome_category"], r["judicial_outcome"],
+                     r["_g"], r["legal_topic"], r["scope_of_ruling"], r["exact_invalidated_wording"], r["decision_year"]]).lower()
+def rec_item(r):
+    css = GCSS[r["_g"]]; ocls = CLS.get(r["outcome_category"], "other")
+    facts = [("Court", r["court"]), ("Case", r["case_name"]), ("Decided", r["decision_date"]), ("Judicial outcome", r["judicial_outcome"]),
+             ("Legal topic", r["legal_topic"]), ("Scope of ruling", r["scope_of_ruling"]), ("Statutory status", r["statutory_status"]),
+             ("Enforcement status", r["enforcement_status"]), ("Verification", r["verification_status"].capitalize())]
+    dl = "".join("<dt>%s</dt><dd>%s</dd>" % (e(k), e(v)) for k, v in facts)
+    href = "../records/%s/index.html" % r["record_id"].lower()
+    return ('<li class="rec" id="%s" data-state="%s" data-class="%s" data-outcome="%s" data-topic="%s" data-scope="%s" data-text="%s">'
+            '<details><summary><span class="rt">%s</span><span class="rm"><span class="rid">%s</span><span class="lg g-%s">%s</span>'
+            '<span class="lg %s">%s</span><span>%s, %s</span></span></summary>'
+            '<div class="rb"><p>%s</p><dl>%s</dl><p class="more"><a href="%s">Open the permanent record page<span class="sr"> for %s</span></a></p></div></details></li>') % (
+        e(r["record_id"].lower()), e(r["state"]), e(r["_g"]), e(r["outcome_category"]), e(r["legal_topic"]), e(r["scope_of_ruling"]), e(search_blob(r)),
+        e(r["law"]), e(r["record_id"]), css, e(r["_g"]), ocls, e(r["outcome_category"]), e(r["state"]), e(r["decision_year"]),
+        e(r["summary"]), dl, href, e(r["record_id"]))
+dir_rows = sorted(rows, key=lambda r: (GRANK[r["_g"]], SORDER[r["state"]], r["record_id"]))
+glist_html = '<ul id="glist" class="glist">' + "".join(rec_item(r) for r in dir_rows) + "</ul>"
+def opts(pairs): return "".join('<option value="%s">%s (%d)</option>' % (e(v), e(v), n) for v, n in pairs)
+c_state = Counter(r["state"] for r in rows); c_topic = Counter(r["legal_topic"] for r in rows); c_scope = Counter(r["scope_of_ruling"] for r in rows)
+opt_state = opts([(st, c_state[st]) for st in STATE_INFO])
+opt_class = opts([(k, gcount[k]) for k, _, _ in GCLASSES])
+opt_outcome = opts(sorted(cat.items(), key=lambda kv: -kv[1]))
+opt_topic = opts([(t, c_topic[t]) for t in TOPICS if c_topic[t]])
+opt_scope = opts([(s, c_scope[s]) for s, _ in SCOPES])
+SCOPE_DEFS = "".join("<dt>%s</dt><dd>%s</dd>" % (e(k), e(d)) for k, d in SCOPES)
+gdefs = "".join('<dt><span class="lg g-%s">%s</span> <span class="meta">(%d)</span></dt><dd>%s</dd>' % (c, e(k), gcount[k], e(d)) for k, c, d in GCLASSES)
 gbody = f'''<div class="hero"><div class="wrap">
-<p class="kicker">Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma, Kansas, South Dakota, Nebraska, North Dakota and Minnesota</p>
+<p class="kicker">{len(STATE_INFO)} states researched so far</p>
 <h1>Graveyard</h1>
-<p class="lede">All {N} records, sorted by what is known about the law today: {gsum}.</p>
-<p class="meta">Most records are Under review because their later history has not been fully confirmed. A record moves only after the sources are checked. Read each record's statuses and notes, and see <a href="../methodology/index.html#zombie">what counts as a zombie law</a>.</p>
+<p class="lede">A directory of all {N} records. Search by law, case, court or wording, or filter by state, Graveyard class, court outcome, legal topic and scope of the ruling.</p>
+<p class="meta">Open a row to read the summary and key facts, or open its permanent record page for every field. Most records are Under review because their later history has not been fully confirmed. A record moves only after the sources are checked.</p>
 </div></div>
-{secs}
+<section aria-labelledby="h-gdef"><div class="wrap">
+<h2 id="h-gdef">How the classes are defined</h2>
+<dl class="taxl">{gdefs}</dl>
+<p class="meta">Classes describe the printed text and enforcement today, not court outcome. See <a href="../methodology/index.html#zombie">what counts as a zombie law</a>.</p>
+<h3 style="margin-top:18px">Scope of ruling</h3>
+<dl class="taxl">{SCOPE_DEFS}</dl>
+</div></section>
+<section id="directory" aria-labelledby="h-dir"><div class="wrap">
+<h2 id="h-dir">Directory</h2>
+<noscript><p class="meta">Search and filters need JavaScript. All {N} records are listed below, collapsed.</p></noscript>
+<form id="gfilters" class="filters gfilters" role="search" aria-label="Search and filter the Graveyard" hidden>
+<div class="gf-q"><label for="gq">Search</label><input id="gq" type="search" autocomplete="off" placeholder="Law, case, court, wording, record ID" aria-controls="glist"></div>
+<div><label for="gstate">State</label><select id="gstate" aria-controls="glist"><option value="">All states</option>{opt_state}</select></div>
+<div><label for="gclass">Graveyard class</label><select id="gclass" aria-controls="glist"><option value="">All classes</option>{opt_class}</select></div>
+<div><label for="goutcome">Court outcome</label><select id="goutcome" aria-controls="glist"><option value="">All outcomes</option>{opt_outcome}</select></div>
+<div><label for="gtopic">Legal topic</label><select id="gtopic" aria-controls="glist"><option value="">All topics</option>{opt_topic}</select></div>
+<div><label for="gscope">Scope of ruling</label><select id="gscope" aria-controls="glist"><option value="">All scopes</option>{opt_scope}</select></div>
+<div class="gf-actions"><button type="button" id="greset" class="gbtn">Clear</button><button type="button" id="gtoggle" class="gbtn" aria-pressed="false">Expand all</button></div>
+</form>
+<p id="gcount" role="status" aria-live="polite">{N} records listed.</p>
+{glist_html}
+</div></section>
 <section><div class="wrap">{NOTE}</div></section>'''
-page("graveyard/index.html", "graveyard", "Graveyard | ZombieLaws.org", "Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma, Kansas, South Dakota, Nebraska, North Dakota and Minnesota laws sorted into Zombie, Partial zombie, Under review, Buried and Revived, based on court rulings and the official text.", gbody)
+page("graveyard/index.html", "graveyard", "Graveyard | ZombieLaws.org",
+     "Searchable directory of %d court rulings against state laws, sorted into Zombie, Partial zombie, Under review, Buried and Revived, with filters for state, outcome, legal topic and scope." % N, gbody)
+
+# ---- permanent record pages
+GDEF = {k: d for k, _, d in GCLASSES}
+VERIF_DEF = {"full": "Full: the court opinion and the current statute status were both checked, and no open question is noted for the record.",
+             "partial": "Partial: the current statute status is unconfirmed, or the record notes a point that was not confirmed."}
+LABELS = [("Record ID", "record_id"), ("State", "state"), ("Law", "law"), ("Year enacted", "law_year"), ("Court", "court"), ("Case", "case_name"),
+          ("Decision date", "decision_date"), ("Date invalidated", "date_invalidated"), ("Court outcome", "outcome_category"),
+          ("Judicial outcome", "judicial_outcome"), ("Scope of ruling", "scope_of_ruling"), ("Exact invalidated wording", "exact_invalidated_wording"),
+          ("Legal topic", "legal_topic"), ("Statutory status", "statutory_status"), ("Enforcement status", "enforcement_status"),
+          ("Graveyard class", "_g"), ("Date corrected", "date_corrected"), ("Verification status", "verification_status"), ("Last verified", "last_verified")]
+for r in rows:
+    rid = r["record_id"].lower(); css = GCSS[r["_g"]]; ocls = CLS.get(r["outcome_category"], "other"); slug = STATE_INFO[r["state"]]["slug"]
+    dl = []
+    for lab, k in LABELS:
+        v = r[k].capitalize() if k == "verification_status" else r[k]
+        dl.append("<dt>%s</dt><dd>%s</dd>" % (e(lab), dd_text(v)))
+    links = []
+    links.append('<li><a href="%s">Court opinion or order<small>%s</small></a></li>' % (e(r["source_url"]), e(host(r["source_url"]))))
+    if r["official_text_link"]: links.append('<li><a href="%s">Official text<small>%s</small></a></li>' % (e(r["official_text_link"]), e(host(r["official_text_link"]))))
+    hist = "".join("<li>%s</li>" % e(h) for h in r["revision_history"].split(" | "))
+    desc = r["summary"] if len(r["summary"]) <= 155 else r["summary"][:152].rsplit(" ", 1)[0] + "..."
+    body = f'''<div class="hero"><div class="wrap">
+<p class="kicker">Record {e(r["record_id"])} &middot; {e(r["state"])}</p>
+<h1 class="rec-title">{e(r["law"])}</h1>
+<p class="lede">{e(r["summary"])}</p>
+<p class="badges"><span class="lg g-{css}">{e(r["_g"])}</span> <span class="lg {ocls}">{e(r["outcome_category"])}</span></p>
+{NOTE}
+</div></div>
+<section aria-labelledby="h-rec"><div class="wrap">
+<h2 id="h-rec">Record details</h2>
+<dl class="recdl">{"".join(dl)}</dl>
+<h2 id="h-notes" style="margin-top:26px">Notes</h2>
+<p>{dd_text(r["notes"])}</p>
+</div></section>
+<section aria-labelledby="h-links"><div class="wrap">
+<h2 id="h-links">Opinion and statute links</h2>
+<ul class="sources">{"".join(links)}</ul>
+</div></section>
+<section aria-labelledby="h-hist"><div class="wrap">
+<h2 id="h-hist">Revision history</h2>
+<ul class="hist">{hist}</ul>
+</div></section>
+<section aria-labelledby="h-def"><div class="wrap">
+<h2 id="h-def">What &ldquo;{e(r["_g"])}&rdquo; means</h2>
+<p>{e(GDEF[r["_g"]])}</p>
+<p class="meta">{e(VERIF_DEF[r["verification_status"]])} See the <a href="../../methodology/index.html">methodology</a> and <a href="../../methodology/index.html#zombie">what counts as a zombie law</a>.</p>
+<p class="actions" style="margin-top:18px"><a class="btn ghost" href="../../graveyard/index.html#{rid}">Back to the Graveyard</a> <a class="btn ghost" href="../../states/{slug}/index.html#{rid}">All {e(r["state"])} records</a></p>
+</div></section>'''
+    page("records/%s/index.html" % rid, "graveyard", "%s | %s | ZombieLaws.org" % (r["law"], r["record_id"]), desc, body)
 
 # ================= METHODOLOGY
 def per_state(fn):
@@ -534,6 +644,13 @@ fields = [
  ("Statutory status", "Whether the affected wording is still published in the official text. Where possible the invalidated wording is compared with the current wording, not just the section number.", per_state(lambda rs: "%d still published, %d not published or replaced, %d unconfirmed" % tuple(Counter(printed(r) for r in rs)[k] for k in ("yes", "no", "unconfirmed")))),
  ("Enforcement status", "Whether the restriction applies today: Unenforceable (verified), Partly unenforceable, Revived (later overturned), Removed from code, or Under review.", per_state(lambda rs: ", ".join("%s %d" % (k, v) for k, v in Counter(r["enforcement_status"] for r in rs).most_common()))),
  ("Last verified", "The ISO date the record's sources were last opened and checked.", per_state(lambda rs: ", ".join(sorted(set(r["last_verified"] for r in rs))))),
+ ("Legal topic", "The subject area of the law, from a fixed list.", "Present for all %d records." % N),
+ ("Scope of ruling", "Whether the ruling covers the entire provision, a subsection or clause, or a specific application or words.", "Present for all %d records." % N),
+ ("Date invalidated", "The date of the court decision that invalidated or blocked the law.", "Present for all %d records; it equals the decision date." % N),
+ ("Date corrected", "The date the legislature repealed or amended the provision, where the record's statute history states it.", "Recorded for %d of %d records; the others are left blank (a dash) because no date was confirmed." % (sum(1 for r in rows if r["date_corrected"] != "\u2014"), N)),
+ ("Exact invalidated wording", "The words a court held invalid, quoted from the opinion or the statute text.", "Recorded for %d of %d records; the others are left blank (a dash) until the wording is checked against the opinion." % (sum(1 for r in rows if r["exact_invalidated_wording"] != "\u2014"), N)),
+ ("Verification status", "Full when the court opinion and the current statute status were both checked and no open question is noted; partial otherwise.", "Full %d, partial %d." % (sum(1 for r in rows if r["verification_status"] == "full"), sum(1 for r in rows if r["verification_status"] == "partial"))),
+ ("Revision history", "A dated log of changes to the record.", "Present for all %d records." % N),
 ]
 fl = "".join('<li><h3>%s</h3>%s<span class="st">Data so far: %s</span></li>' % (e(a), e(b), e(c)) for a, b, c in fields)
 glist = "".join("<li><strong>%s:</strong> %s</li>" % (e(k), e(d)) for k, _, d in GCLASSES)
@@ -586,6 +703,15 @@ meth = f'''<div class="hero"><div class="wrap">
 <h2 style="margin-top:28px">Printed is not the same as enforceable</h2>
 <p>A struck-down law can stay printed in the official statutes until it is repealed or amended, even though it can't be enforced against the people the ruling covers. "Statutory status" records what was found on the official legislature site at the {UPDATED} check. "Enforcement status" records what is known about whether the restriction applies today.</p>
 <p>Raw totals will not be compared across states until differences in how statutes are organized, and in research coverage, can be accounted for.</p>
+</div></section>
+<section id="classification" aria-labelledby="h-class"><div class="wrap">
+<h2 id="h-class">Classification fields</h2>
+<ul>
+<li><strong>Legal topic:</strong> each record carries one topic from a fixed list ({", ".join(TOPICS)}). It reflects the subject of the law and of the ruling; when a record touches more than one topic, the one most central to the ruling is used.</li>
+<li><strong>Scope of ruling:</strong> {" ".join("<em>%s</em>: %s" % (e(k), e(d)) for k, d in SCOPES)}</li>
+<li><strong>Verification status:</strong> full or partial, as defined above. Partial does not mean the ruling is in doubt; it means a point in the record, such as the current printed wording or later history, was not confirmed.</li>
+<li>Each record has its own permanent page at <code>/records/</code> followed by its lower-case ID, showing every public field and its revision history. Internal working notes are not published.</li>
+</ul>
 </div></section>
 <section><div class="wrap">{NOTE}</div></section>'''
 page("methodology/index.html", "methodology", "Methodology | ZombieLaws.org", "How ZombieLaws.org chooses, checks and classifies records, what counts as a zombie law, and the record standard each entry follows.", meth)
@@ -670,7 +796,8 @@ print("built", N, "records;", dict(Counter(r["state"] for r in rows)), dict(cat)
 
 # ================= ROBOTS AND SITEMAP
 PAGES = ["index.html", "states/index.html"] + ["states/%s/index.html" % i["slug"] for i in STATE_INFO.values()] + \
-        ["graveyard/index.html", "methodology/index.html", "sources/index.html", "corrections/index.html", "about/index.html"]
+        ["graveyard/index.html", "methodology/index.html", "sources/index.html", "corrections/index.html", "about/index.html"] + \
+        ["records/%s/index.html" % r["record_id"].lower() for r in rows]
 for pg_ in PAGES: assert os.path.exists(os.path.join(HERE, pg_)), pg_
 open(os.path.join(HERE, "robots.txt"), "w", encoding="utf-8").write("User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n" % SITE)
 open(os.path.join(HERE, "sitemap.xml"), "w", encoding="utf-8").write(

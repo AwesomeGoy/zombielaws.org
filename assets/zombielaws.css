@@ -159,3 +159,33 @@ nav.main ul{list-style:none;display:flex;flex-wrap:wrap;gap:2px 18px;margin:0;pa
 /* Let long URLs and hostnames wrap on narrow screens */
 a,p,li,strong,td,th,code,small,span,dd,dt,h1,h2,h3{overflow-wrap:anywhere}
 h1,h2,h3{overflow-wrap:normal;word-break:normal;hyphens:manual}
+
+/* Graveyard directory and permanent record pages (v2) */
+h1,h2,h3{overflow-wrap:normal}
+.gfilters{grid-template-columns:1fr}
+@media (min-width:760px){.gfilters{grid-template-columns:2fr 1fr 1fr;align-items:end}.gfilters .gf-q{grid-column:1/-1}}
+@media (min-width:1000px){.gfilters{grid-template-columns:repeat(5,1fr)}}
+.gf-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.gbtn{font-family:var(--head);font-weight:700;font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;padding:8px 16px;min-height:44px;background:var(--grave);color:var(--green);border:2px solid var(--green);border-radius:3px;cursor:pointer}
+.gbtn:hover{color:var(--bone);border-color:var(--bone)}
+.gbtn:focus{outline:3px solid var(--green);outline-offset:3px}
+#gcount{font-family:var(--head);font-weight:600;font-size:1.25rem;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin:10px 0}
+.glist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rec{background:var(--panel);border:1px solid var(--line);border-radius:3px}
+.rec summary{display:block;cursor:pointer;padding:12px 14px 12px 38px;position:relative;list-style:none}
+.rec summary::-webkit-details-marker{display:none}
+.rec summary::before{content:"+";position:absolute;left:13px;top:8px;font-family:var(--head);font-weight:800;font-size:1.5rem;line-height:1.2;color:var(--green)}
+.rec details[open] > summary::before{content:"\2212"}
+.rec summary:hover .rt{color:var(--green)}
+.rt{display:block;font-weight:600;line-height:1.35}
+.rm{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin-top:5px;font-size:.9rem;color:var(--gray)}
+.rid{font-family:var(--head);font-weight:700;letter-spacing:.06em;color:var(--bone)}
+.rb{padding:2px 14px 14px 38px;border-top:1px dashed var(--line)}
+.rb p{margin:10px 0 0}
+.rb .more{margin-top:12px}
+.rec-title{font-size:clamp(1.8rem,6vw,3rem);text-transform:none;line-height:1.08;max-width:24ch}
+.badges{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 16px}
+.recdl{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:14px 16px;margin-top:8px}
+@media (min-width:520px){.recdl{grid-template-columns:12em 1fr}}
+.hist{margin:0;padding-left:20px}
+
