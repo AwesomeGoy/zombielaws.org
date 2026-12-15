@@ -7,10 +7,10 @@ from collections import Counter, OrderedDict
 from urllib.parse import urlparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SOURCES = [("Arizona", os.path.join(HERE, "..", "cases.csv")), ("Nevada", os.path.join(HERE, "..", "nevada-cases.csv")), ("Florida", os.path.join(HERE, "..", "florida-cases.csv")), ("California", os.path.join(HERE, "..", "california-cases.csv")), ("Washington", os.path.join(HERE, "..", "washington-cases.csv")), ("Idaho", os.path.join(HERE, "..", "idaho-cases.csv")), ("Montana", os.path.join(HERE, "..", "montana-cases.csv")), ("Wyoming", os.path.join(HERE, "..", "wyoming-cases.csv")), ("Alaska", os.path.join(HERE, "..", "alaska-cases.csv")), ("Hawaii", os.path.join(HERE, "..", "hawaii-cases.csv")), ("Texas", os.path.join(HERE, "..", "texas-cases.csv")), ("Oklahoma", os.path.join(HERE, "..", "oklahoma-cases.csv"))]
+SOURCES = [("Arizona", os.path.join(HERE, "..", "cases.csv")), ("Nevada", os.path.join(HERE, "..", "nevada-cases.csv")), ("Florida", os.path.join(HERE, "..", "florida-cases.csv")), ("California", os.path.join(HERE, "..", "california-cases.csv")), ("Washington", os.path.join(HERE, "..", "washington-cases.csv")), ("Idaho", os.path.join(HERE, "..", "idaho-cases.csv")), ("Montana", os.path.join(HERE, "..", "montana-cases.csv")), ("Wyoming", os.path.join(HERE, "..", "wyoming-cases.csv")), ("Alaska", os.path.join(HERE, "..", "alaska-cases.csv")), ("Hawaii", os.path.join(HERE, "..", "hawaii-cases.csv")), ("Texas", os.path.join(HERE, "..", "texas-cases.csv")), ("Oklahoma", os.path.join(HERE, "..", "oklahoma-cases.csv")), ("Kansas", os.path.join(HERE, "..", "kansas-cases.csv"))]
 UPDATED = "December 15, 2026"
 SITE = "https://zombielaws.org/"
-OG_ALT = "ZombieLaws.org. Dead laws. Live consequences. 12 states: 178 court rulings, checked against primary sources"
+OG_ALT = "ZombieLaws.org. Dead laws. Live consequences. 13 states: 187 court rulings, checked against primary sources"
 rows = []
 for st, path in SOURCES:
     with open(path, newline="", encoding="utf-8") as f:
@@ -147,6 +147,12 @@ STATE_INFO = OrderedDict([
              ("Oklahoma Supreme Court opinions", "Oklahoma Supreme Court Network (OSCN)", "https://www.oscn.net/")],
    law_word="Oklahoma statutes and constitutional provisions",
    explain="There is no official count of Oklahoma laws. Oklahoma's statutes are collected in numbered titles (for example Title 21, Crimes and Punishments, and Title 63, Public Health and Safety), alongside the Oklahoma Constitution. Sections are added, amended, renumbered and repealed every session. Federal cases about Oklahoma law go to the U.S. Court of Appeals for the Tenth Circuit.")),
+  ("Kansas", dict(slug="kansas", code="K.S.A.", site="ksrevisor.gov", kicker="Initial state investigation",
+   h1="Kansas Laws: What's on the Books and What Courts Struck Down",
+   official=[("Kansas Statutes Annotated and Constitution", "Office of the Revisor of Statutes", "https://www.ksrevisor.gov/ksa.html"),
+             ("Kansas appellate opinions", "Kansas Judicial Branch", "https://www.kscourts.gov/")],
+   law_word="Kansas statutes and constitutional provisions",
+   explain="There is no official count of Kansas laws. Kansas's statutes are collected in the Kansas Statutes Annotated (K.S.A.), organized by numbered chapters (for example Chapter 8, Automobiles and Other Vehicles, and Chapter 65, Public Health), alongside the Kansas Constitution. Sections are added, amended, renumbered and repealed every session. Federal cases about Kansas law go to the U.S. Court of Appeals for the Tenth Circuit.")),
 ])
 def official_list(st):
     return '<ul class="sources">' + "".join('<li><a href="%s">%s<small>%s</small></a></li>' % (e(u), e(t), e(s)) for t, s, u in STATE_INFO[st]["official"]) + "</ul>"
@@ -239,12 +245,12 @@ def card(r, show_state=False):
         cls, e(r["outcome_category"]), e(r["law"]), e(r["summary"]), "".join(dl))
 
 def cards(rs): return '<ul id="list" class="cards">' + "".join(card(r) for r in rs) + "</ul>"
-AZ = "states/arizona/index.html"; NVP = "states/nevada/index.html"; FLP = "states/florida/index.html"; CAP = "states/california/index.html"; WAP = "states/washington/index.html"; IDP = "states/idaho/index.html"; MTP = "states/montana/index.html"; WYP = "states/wyoming/index.html"; AKP = "states/alaska/index.html"; HIP = "states/hawaii/index.html"; TXP = "states/texas/index.html"; OKP = "states/oklahoma/index.html"
+AZ = "states/arizona/index.html"; NVP = "states/nevada/index.html"; FLP = "states/florida/index.html"; CAP = "states/california/index.html"; WAP = "states/washington/index.html"; IDP = "states/idaho/index.html"; MTP = "states/montana/index.html"; WYP = "states/wyoming/index.html"; AKP = "states/alaska/index.html"; HIP = "states/hawaii/index.html"; TXP = "states/texas/index.html"; OKP = "states/oklahoma/index.html"; KSP = "states/kansas/index.html"
 n_live = len(STATE_INFO)
 
 # ================= HOME
 phases = '''<ul class="phases">
-<li><b>Phase 1: Initial states</b><span class="tag live">In progress</span><br>Arizona (the pilot), Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas and Oklahoma: set up the site, the research method, the outcome categories and the data structure.</li>
+<li><b>Phase 1: Initial states</b><span class="tag live">In progress</span><br>Arizona (the pilot), Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma and Kansas: set up the site, the research method, the outcome categories and the data structure.</li>
 <li><b>Phase 2: Southwest</b><span class="tag">Planned</span><br>New Mexico, Utah and Colorado, to test the method against different state legal systems.</li>
 <li><b>Phase 3: National</b><span class="tag">Planned</span><br>The remaining states, using the same research framework.</li>
 <li><b>Phase 4: Continuous monitoring</b><span class="tag">Planned</span><br>Tracking amendments, repeals, court decisions and appeals that affect existing records.</li>
@@ -255,7 +261,7 @@ phases = '''<ul class="phases">
 <li><strong>Database</strong>: a searchable, nationwide record set. Not built yet; for now each state page has its own search and filters.</li>
 <li><strong>Watch</strong>: pending appeals and legal changes. Not built yet.</li>
 </ul>'''
-nA, nN, nF, nC, nW, nI, nM, nY, nK, nH, nT, nO = len(by_state["Arizona"]), len(by_state["Nevada"]), len(by_state["Florida"]), len(by_state["California"]), len(by_state["Washington"]), len(by_state["Idaho"]), len(by_state["Montana"]), len(by_state["Wyoming"]), len(by_state["Alaska"]), len(by_state["Hawaii"]), len(by_state["Texas"]), len(by_state["Oklahoma"])
+nA, nN, nF, nC, nW, nI, nM, nY, nK, nH, nT, nO, nKS = len(by_state["Arizona"]), len(by_state["Nevada"]), len(by_state["Florida"]), len(by_state["California"]), len(by_state["Washington"]), len(by_state["Idaho"]), len(by_state["Montana"]), len(by_state["Wyoming"]), len(by_state["Alaska"]), len(by_state["Hawaii"]), len(by_state["Texas"]), len(by_state["Oklahoma"]), len(by_state["Kansas"])
 home = f'''<div class="hero">
 <div class="wrap">
 <p class="brandline">ZombieLaws.org</p>
@@ -267,7 +273,7 @@ home = f'''<div class="hero">
 <a class="btn primary" href="{NVP}">Explore Nevada</a>
 <a class="btn primary" href="{FLP}">Explore Florida</a>
 <a class="btn primary" href="{CAP}">Explore California</a>
-<a class="btn primary" href="{WAP}">Explore Washington</a> <a class="btn primary" href="{IDP}">Explore Idaho</a> <a class="btn primary" href="{MTP}">Explore Montana</a> <a class="btn primary" href="{WYP}">Explore Wyoming</a> <a class="btn primary" href="{AKP}">Explore Alaska</a> <a class="btn primary" href="{HIP}">Explore Hawaii</a> <a class="btn primary" href="{TXP}">Explore Texas</a> <a class="btn primary" href="{OKP}">Explore Oklahoma</a>
+<a class="btn primary" href="{WAP}">Explore Washington</a> <a class="btn primary" href="{IDP}">Explore Idaho</a> <a class="btn primary" href="{MTP}">Explore Montana</a> <a class="btn primary" href="{WYP}">Explore Wyoming</a> <a class="btn primary" href="{AKP}">Explore Alaska</a> <a class="btn primary" href="{HIP}">Explore Hawaii</a> <a class="btn primary" href="{TXP}">Explore Texas</a> <a class="btn primary" href="{OKP}">Explore Oklahoma</a> <a class="btn primary" href="{KSP}">Explore Kansas</a>
 <a class="btn ghost" href="methodology/index.html">How we verify</a>
 </div>
 <ul class="counters" aria-label="Project coverage">
@@ -281,9 +287,9 @@ home = f'''<div class="hero">
 <div class="wrap">
 <div class="pilot">
 <p class="kicker">Initial investigations</p>
-<h2 id="h-pilot">Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas and Oklahoma</h2>
-<p>Our first investigations into the relationship between statutory text, judicial rulings and enforceability: {nA} Arizona records (the pilot), {nN} Nevada records, {nF} Florida records, {nC} California records and {nW} Washington records, {nI} Idaho records, {nM} Montana records, {nY} Wyoming records, {nK} Alaska records, {nH} Hawaii records, {nT} Texas records and {nO} Oklahoma records, each tied to a court opinion or order that was opened and checked.</p>
-<p class="actions"><a class="btn primary" href="{AZ}">Explore Arizona</a> <a class="btn primary" href="{NVP}">Explore Nevada</a> <a class="btn primary" href="{FLP}">Explore Florida</a> <a class="btn primary" href="{CAP}">Explore California</a> <a class="btn primary" href="{WAP}">Explore Washington</a> <a class="btn primary" href="{IDP}">Explore Idaho</a> <a class="btn primary" href="{MTP}">Explore Montana</a> <a class="btn primary" href="{WYP}">Explore Wyoming</a> <a class="btn primary" href="{AKP}">Explore Alaska</a> <a class="btn primary" href="{HIP}">Explore Hawaii</a> <a class="btn primary" href="{TXP}">Explore Texas</a> <a class="btn primary" href="{OKP}">Explore Oklahoma</a></p>
+<h2 id="h-pilot">Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma and Kansas</h2>
+<p>Our first investigations into the relationship between statutory text, judicial rulings and enforceability: {nA} Arizona records (the pilot), {nN} Nevada records, {nF} Florida records, {nC} California records and {nW} Washington records, {nI} Idaho records, {nM} Montana records, {nY} Wyoming records, {nK} Alaska records, {nH} Hawaii records, {nT} Texas records, {nO} Oklahoma records and {nKS} Kansas records, each tied to a court opinion or order that was opened and checked.</p>
+<p class="actions"><a class="btn primary" href="{AZ}">Explore Arizona</a> <a class="btn primary" href="{NVP}">Explore Nevada</a> <a class="btn primary" href="{FLP}">Explore Florida</a> <a class="btn primary" href="{CAP}">Explore California</a> <a class="btn primary" href="{WAP}">Explore Washington</a> <a class="btn primary" href="{IDP}">Explore Idaho</a> <a class="btn primary" href="{MTP}">Explore Montana</a> <a class="btn primary" href="{WYP}">Explore Wyoming</a> <a class="btn primary" href="{AKP}">Explore Alaska</a> <a class="btn primary" href="{HIP}">Explore Hawaii</a> <a class="btn primary" href="{TXP}">Explore Texas</a> <a class="btn primary" href="{OKP}">Explore Oklahoma</a> <a class="btn primary" href="{KSP}">Explore Kansas</a></p>
 </div>
 <p class="slogan2" style="margin-top:22px">50 states. One public record at a time.</p>
 </div>
@@ -309,13 +315,13 @@ home = f'''<div class="hero">
 <section>
 <div class="wrap">{NOTE}</div>
 </section>'''
-page("index.html", "home", "ZombieLaws.org | The National Legal Transparency Project", "Dead laws. Live consequences. Investigating the difference between written law and enforceable law across all 50 states. Initial investigations: Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas and Oklahoma.", home)
+page("index.html", "home", "ZombieLaws.org | The National Legal Transparency Project", "Dead laws. Live consequences. Investigating the difference between written law and enforceable law across all 50 states. Initial investigations: Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma and Kansas.", home)
 
 # ================= STATES
 STATES = "Alabama Alaska Arizona Arkansas California Colorado Connecticut Delaware Florida Georgia Hawaii Idaho Illinois Indiana Iowa Kansas Kentucky Louisiana Maine Maryland Massachusetts Michigan Minnesota Mississippi Missouri Montana Nebraska Nevada New-Hampshire New-Jersey New-Mexico New-York North-Carolina North-Dakota Ohio Oklahoma Oregon Pennsylvania Rhode-Island South-Carolina South-Dakota Tennessee Texas Utah Vermont Virginia Washington West-Virginia Wisconsin Wyoming".split()
 assert len(STATES) == 50
 SW = {"New-Mexico", "Utah", "Colorado"}
-LIVE_NOTE = {"Arizona": "Live. Pilot investigation. %d records." % nA, "Nevada": "Live. Initial state investigation. %d records." % nN, "Florida": "Live. Initial state investigation. %d records." % nF, "California": "Live. Initial state investigation. %d records." % nC, "Washington": "Live. Initial state investigation. %d records." % nW, "Idaho": "Live. Initial state investigation. %d records." % nI, "Montana": "Live. Initial state investigation. %d records." % nM, "Wyoming": "Live. Initial state investigation. %d records." % nY, "Alaska": "Live. Initial state investigation. %d records." % nK, "Hawaii": "Live. Initial state investigation. %d records." % nH, "Texas": "Live. Initial state investigation. %d records." % nT, "Oklahoma": "Live. Initial state investigation. %d records." % nO}
+LIVE_NOTE = {"Arizona": "Live. Pilot investigation. %d records." % nA, "Nevada": "Live. Initial state investigation. %d records." % nN, "Florida": "Live. Initial state investigation. %d records." % nF, "California": "Live. Initial state investigation. %d records." % nC, "Washington": "Live. Initial state investigation. %d records." % nW, "Idaho": "Live. Initial state investigation. %d records." % nI, "Montana": "Live. Initial state investigation. %d records." % nM, "Wyoming": "Live. Initial state investigation. %d records." % nY, "Alaska": "Live. Initial state investigation. %d records." % nK, "Hawaii": "Live. Initial state investigation. %d records." % nH, "Texas": "Live. Initial state investigation. %d records." % nT, "Oklahoma": "Live. Initial state investigation. %d records." % nO, "Kansas": "Live. Initial state investigation. %d records." % nKS}
 lis = ""
 for s in STATES:
     nm = s.replace("-", " ")
@@ -326,14 +332,14 @@ for s in STATES:
 body = f'''<div class="hero"><div class="wrap">
 <p class="kicker">State directory</p>
 <h1>States</h1>
-<p class="lede">One investigation per state, built the same way. Arizona (the pilot), Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas and Oklahoma are live. The other {50 - n_live} states have not been started.</p>
+<p class="lede">One investigation per state, built the same way. Arizona (the pilot), Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma and Kansas are live. The other {50 - n_live} states have not been started.</p>
 </div></div>
 <section><div class="wrap">
 <ul class="states" aria-label="All 50 states">{lis}</ul>
 <p class="meta" style="margin-top:16px">Statutes are organized differently in every state, so raw totals will not be compared across states until differences in organization and research coverage can be accounted for. Proposed phase 2 states are a suggestion only.</p>
 </div></section>
 <section><div class="wrap">{NOTE}</div></section>'''
-page("states/index.html", "states", "States | ZombieLaws.org", "Directory of the 50 states. Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas and Oklahoma are live; the other states have not been started.", body)
+page("states/index.html", "states", "States | ZombieLaws.org", "Directory of the 50 states. Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma and Kansas are live; the other states have not been started.", body)
 
 # ================= STATE PAGES
 def stat(n, label, detail):
@@ -423,14 +429,14 @@ for k, css, d in GCLASSES:
 </div></section>'''
 gsum = ", ".join("%s %d" % (k, gcount[k]) for k, _, _ in GCLASSES)
 gbody = f'''<div class="hero"><div class="wrap">
-<p class="kicker">Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas and Oklahoma</p>
+<p class="kicker">Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma and Kansas</p>
 <h1>Graveyard</h1>
 <p class="lede">All {N} records, sorted by what is known about the law today: {gsum}.</p>
 <p class="meta">Most records are Under review because their later history has not been fully confirmed. A record moves only after the sources are checked. Read each record's statuses and notes, and see <a href="../methodology/index.html#zombie">what counts as a zombie law</a>.</p>
 </div></div>
 {secs}
 <section><div class="wrap">{NOTE}</div></section>'''
-page("graveyard/index.html", "graveyard", "Graveyard | ZombieLaws.org", "Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas and Oklahoma laws sorted into Zombie, Partial zombie, Under review, Buried and Revived, based on court rulings and the official text.", gbody)
+page("graveyard/index.html", "graveyard", "Graveyard | ZombieLaws.org", "Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma and Kansas laws sorted into Zombie, Partial zombie, Under review, Buried and Revived, based on court rulings and the official text.", gbody)
 
 # ================= METHODOLOGY
 def per_state(fn):
@@ -534,7 +540,7 @@ src = f'''<div class="hero"><div class="wrap">
 <p>All records are in one file: <a href="../data/cases.csv">cases.csv</a> or <a href="../data/cases.json">cases.json</a>.</p>
 {NOTE}
 </div></section>'''
-page("sources/index.html", "sources", "Sources | ZombieLaws.org", "Official sources for Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas and Oklahoma law and the court sources behind each ZombieLaws.org record.", src)
+page("sources/index.html", "sources", "Sources | ZombieLaws.org", "Official sources for Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma and Kansas law and the court sources behind each ZombieLaws.org record.", src)
 
 # ================= CORRECTIONS
 corr = f'''<div class="hero"><div class="wrap">
@@ -567,9 +573,9 @@ about = f'''<div class="hero"><div class="wrap">
 <h2 style="margin-top:28px">Data provenance</h2>
 <ul>
 <li>Court decisions come from opinions and orders listed on the <a href="../sources/index.html">sources page</a>, each opened and checked on {UPDATED}.</li>
-<li>Statute text is checked on the official legislature sites: azleg.gov for Arizona, leg.state.nv.us for Nevada, leg.state.fl.us for Florida and leginfo.legislature.ca.gov for California, app.leg.wa.gov for Washington legislature.idaho.gov for Idaho and mca.legmt.gov for Montana, wyoleg.gov for Wyoming, akleg.gov for Alaska and lrb.hawaii.gov for the Hawaii Constitution (the Hawaii Revised Statutes site refused automated requests, so a Justia copy of the statutes was used for Hawaii and is marked as such in the records), and statutes.capitol.texas.gov for Texas (the older Revised Civil Statutes are not on that site) and oscn.net for Oklahoma (some individual section pages could not be located by the checker, so those sections were read through the OSCN section lists or a labelled Justia copy) (for California, the Legislature's official bulk code data was used where the website did not respond to automated checks).</li>
+<li>Statute text is checked on the official legislature sites: azleg.gov for Arizona, leg.state.nv.us for Nevada, leg.state.fl.us for Florida and leginfo.legislature.ca.gov for California, app.leg.wa.gov for Washington legislature.idaho.gov for Idaho and mca.legmt.gov for Montana, wyoleg.gov for Wyoming, akleg.gov for Alaska and lrb.hawaii.gov for the Hawaii Constitution (the Hawaii Revised Statutes site refused automated requests, so a Justia copy of the statutes was used for Hawaii and is marked as such in the records), and statutes.capitol.texas.gov for Texas (the older Revised Civil Statutes are not on that site) and oscn.net for Oklahoma (some individual section pages could not be located by the checker, so those sections were read through the OSCN section lists or a labelled Justia copy), and ksrevisor.gov and kslegislature.gov for Kansas (for California, the Legislature's official bulk code data was used where the website did not respond to automated checks).</li>
 <li>Plain-English summaries were drafted with AI assistance and checked against the opinions.</li>
-<li>Records are kept in one file per state (cases.csv for Arizona, nevada-cases.csv for Nevada, florida-cases.csv for Florida, california-cases.csv for California, washington-cases.csv for Washington, idaho-cases.csv for Idaho, montana-cases.csv for Montana, wyoming-cases.csv for Wyoming, alaska-cases.csv for Alaska, hawaii-cases.csv for Hawaii, texas-cases.csv for Texas, oklahoma-cases.csv for Oklahoma), and the site pages and the combined <a href="../data/cases.csv">data download</a> are generated from them.</li>
+<li>Records are kept in one file per state (cases.csv for Arizona, nevada-cases.csv for Nevada, florida-cases.csv for Florida, california-cases.csv for California, washington-cases.csv for Washington, idaho-cases.csv for Idaho, montana-cases.csv for Montana, wyoming-cases.csv for Wyoming, alaska-cases.csv for Alaska, hawaii-cases.csv for Hawaii, texas-cases.csv for Texas, oklahoma-cases.csv for Oklahoma, kansas-cases.csv for Kansas), and the site pages and the combined <a href="../data/cases.csv">data download</a> are generated from them.</li>
 <li>Corrections are published on the <a href="../corrections/index.html">corrections page</a>.</li>
 </ul>
 <h2 style="margin-top:28px">Legal entity status</h2>
