@@ -389,5 +389,22 @@
   "ars_link": "https://www.azleg.gov/ars/37/01101.htm",
   "source_url": "https://law.justia.com/cases/arizona/court-of-appeals/1992/172-ariz-356.html",
   "notes": ""
+ },
+ {
+  "record_id": "ZL-AZ-024",
+  "id": "24",
+  "law": "Proposition 208 direct funding exemption from spending limits (A.R.S. 15-1285)",
+  "law_year": "2020",
+  "summary": "Proposition 208, a 2020 voter initiative, imposed an income tax surcharge on high-income taxpayers to fund schools and exempted the money from constitutional spending limits. The Arizona Supreme Court held the exemption unconstitutional to the extent it required spending beyond those limits, and held the remaining non-revenue provisions not severable.",
+  "court": "Arizona Supreme Court",
+  "case_name": "Fann v. State, No. CV-21-0058-T/AP",
+  "decision_date": "2021-08-19",
+  "decision_year": "2021",
+  "outcome": "Held unconstitutional to the extent it mandates spending beyond the expenditure limit; remaining provisions not severable; denial of preliminary injunction affirmed and case remanded",
+  "outcome_category": "Partly struck down",
+  "still_printed_in_ars": "Yes",
+  "ars_link": "https://www.azleg.gov/ars/15/01285.htm",
+  "source_url": "https://www.azcourts.gov/Portals/0/OpinionFiles/Supreme/2021/CV-21-0058%20T%20AP%20Opinion.pdf",
+  "notes": "Court's own opinion PDF. Later trial-court proceedings unconfirmed."
  }
 ]
