@@ -169,22 +169,17 @@ STATE_INFO = OrderedDict([
 def official_list(st):
     return '<ul class="sources">' + "".join('<li><a href="%s">%s<small>%s</small></a></li>' % (e(u), e(t), e(s)) for t, s, u in STATE_INFO[st]["official"]) + "</ul>"
 
-NAV = [
- ("Investigate", [("home", "index.html", "Home"), ("states", "states/index.html", "States")] +
-                 [(i["slug"], "states/%s/index.html" % i["slug"], st) for st, i in STATE_INFO.items()] +
-                 [("graveyard", "graveyard/index.html", "Graveyard")]),
- ("Research", [("methodology", "methodology/index.html", "Methodology"), ("sources", "sources/index.html", "Sources"), ("corrections", "corrections/index.html", "Corrections")]),
- ("Project", [("about", "about/index.html", "About")]),
-]
+NAV = [("states", "states/index.html", "States"), ("graveyard", "graveyard/index.html", "Graveyard"),
+       ("methodology", "methodology/index.html", "Methodology"), ("sources", "sources/index.html", "Sources"),
+       ("about", "about/index.html", "About")]
+STATE_KEYS = set(i["slug"] for i in STATE_INFO.values())
 
 def page(path, key, title, desc, body, js=False):
     depth = path.count("/")
     page_url = SITE + (path[: -len("index.html")] if path.endswith("index.html") else path)
     root = "../" * depth
-    groups = ""
-    for gname, items in NAV:
-        lis = "".join('<li><a href="%s%s"%s>%s</a></li>' % (root, href, ' aria-current="page"' if k == key else "", label) for k, href, label in items)
-        groups += '<div class="grp"><span class="gl">%s</span><ul>%s</ul></div>' % (gname, lis)
+    cur = "states" if key in STATE_KEYS else key
+    groups = '<ul>' + "".join('<li><a href="%s%s"%s>%s</a></li>' % (root, href, ' aria-current="page"' if k == cur else "", label) for k, href, label in NAV) + '</ul>'
     doc = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -226,9 +221,11 @@ def page(path, key, title, desc, body, js=False):
 <p class="foot-tag">ZombieLaws.org</p>
 <p class="slogan2" style="font-size:1.1rem">50 states. One public record at a time.</p>
 <p class="meta">Last updated {UPDATED}. Not legal advice. No tracking or analytics on this site.</p>
+<p class="meta foot-credit">Built by <a href="https://azbotsmith.com">AZ Botsmith</a></p>
 </div>
 </footer>
 {('<script src="' + root + 'assets/zl.js"></script>') if js else ''}
+{('<script src="' + root + 'assets/zl-filter.js"></script>') if path in ("index.html", "states/index.html") else ''}
 </body>
 </html>
 '''
@@ -260,6 +257,61 @@ def cards(rs): return '<ul id="list" class="cards">' + "".join(card(r) for r in 
 AZ = "states/arizona/index.html"; NVP = "states/nevada/index.html"; FLP = "states/florida/index.html"; CAP = "states/california/index.html"; WAP = "states/washington/index.html"; IDP = "states/idaho/index.html"; MTP = "states/montana/index.html"; WYP = "states/wyoming/index.html"; AKP = "states/alaska/index.html"; HIP = "states/hawaii/index.html"; TXP = "states/texas/index.html"; OKP = "states/oklahoma/index.html"; KSP = "states/kansas/index.html"; SDP = "states/south-dakota/index.html"; NEP = "states/nebraska/index.html"
 n_live = len(STATE_INFO)
 
+
+# ================= SUMMARY TABLE, FILTER, SAMPLES, LABELS (home and states directory)
+COVER = "The counts below are the records the first-pass sweep found and verified. They are not the number of such laws in each state. Every state is preliminary until a second pass against the Congressional Research Service table of laws held unconstitutional."
+def state_counts(st):
+    rs = by_state[st]; gc = Counter(r["_g"] for r in rs)
+    return len(rs), gc["Zombie"], gc["Partial zombie"]
+def num(n):
+    return str(n)
+def summary_table(prefix, full):
+    rows_h = ""; tot = [0, 0, 0]
+    names = [x.replace("-", " ") for x in STATES] if full else list(STATE_INFO)
+    for nm in names:
+        if nm in STATE_INFO:
+            c = state_counts(nm); tot = [a + b for a, b in zip(tot, c)]
+            href = ("" if prefix == "states" else "states/") + STATE_INFO[nm]["slug"] + "/index.html"
+            if prefix == "states": href = STATE_INFO[nm]["slug"] + "/index.html"
+            rows_h += ('<tr data-name="%s"><th scope="row"><a href="%s">%s</a></th><td>%s</td><td>%s</td><td>%s</td></tr>'
+                       % (e(nm.lower()), href, e(nm), c[0], num(c[1]), num(c[2])))
+        else:
+            note = "Not started" + ("<br>(proposed phase 2)" if nm.replace(" ", "-") in SW else "")
+            rows_h += ('<tr class="todo" data-name="%s"><th scope="row">%s</th><td colspan="3">%s</td></tr>' % (e(nm.lower()), e(nm), note))
+    cap = ("All 50 states: records, Zombies and Partial zombies for each state with an investigation" if full
+           else "Records, Zombies and Partial zombies for each state investigated so far")
+    foot = ('<tr class="total"><th scope="row">Total (%d states)</th><td>%d</td><td>%d</td><td>%d</td></tr>' % (len(STATE_INFO), tot[0], tot[1], tot[2]))
+    return ('<div class="tscroll" role="region" aria-labelledby="%s-cap" tabindex="0"><table class="sumtab" id="%s-table"><caption id="%s-cap">%s</caption>'
+            '<thead><tr><th scope="col">State</th><th scope="col">Records</th><th scope="col">Zombies</th><th scope="col">Partial zombies</th></tr></thead>'
+            '<tbody>%s</tbody><tfoot>%s</tfoot></table></div>') % (prefix, prefix, prefix, cap, rows_h, foot)
+def filter_box(prefix):
+    return ('<div class="sfilter" id="%s-filter" hidden><label for="%s-q">Filter states by name</label>'
+            '<input type="search" id="%s-q" autocomplete="off" aria-controls="%s-table" aria-describedby="%s-fcount">'
+            '<p class="fcount" id="%s-fcount" role="status" aria-live="polite"></p></div>') % (prefix, prefix, prefix, prefix, prefix, prefix)
+def printed_word(r):
+    p = printed(r); return "Yes" if p == "yes" else "No" if p == "no" else "\u2014 (not confirmed)"
+def sample_card(r, label):
+    slug = STATE_INFO[r["state"]]["slug"]
+    return ('<li class="sample"><p class="kicker">%s</p><h3>%s</h3><p>%s</p><dl>'
+            '<dt>Statute</dt><dd>%s</dd>'
+            '<dt>Still printed</dt><dd>%s</dd>'
+            '<dt>Court ruling</dt><dd>%s: %s (%s)</dd>'
+            '<dt>Decision date</dt><dd>%s</dd>'
+            '<dt>Current status</dt><dd>%s</dd></dl>'
+            '<p class="more"><a href="states/%s/index.html#%s">See this record on the %s page</a></p></li>') % (
+        e(label), e(r["law"]), e(r["summary"]), e(r["law"]), e(printed_word(r)), e(r["court"]), e(r["case_name"]), e(r["outcome_category"]),
+        e(r["decision_date"]), e(r["_g"] if r["_g"] == r["enforcement_status"] else r["_g"] + ". " + r["enforcement_status"]), slug, e(r["record_id"].lower()), e(r["state"]))
+_az = [r for r in by_state["Arizona"] if r["_g"] == "Zombie"] or [r for r in by_state["Arizona"] if r["_g"] == "Partial zombie"] or by_state["Arizona"]
+_recent = sorted(rows, key=lambda r: (r["decision_date"], r["record_id"]), reverse=True)
+_recent = [r for r in _recent if r is not _az[0] and printed(r) in ("yes", "no") and r["_g"] != "Under review"]
+assert _recent, "no recent ruling sample qualifies"
+samples = sample_card(_az[0], "Arizona record: " + _az[0]["_g"]) + sample_card(_recent[0], "Most recent ruling in our records")
+OUT_DEFS = [("Struck down", "a court held the law or provision invalid."),
+            ("Partly struck down", "a court held part of the law invalid or unenforceable, or invalid in some uses, while other parts stood."),
+            ("Blocked", "a court issued or upheld a preliminary injunction, or blocked the law for named plaintiffs. The final outcome may differ.")]
+tax_out = "".join("<dt>%s</dt><dd>%s</dd>" % (e(a), e(b)) for a, b in OUT_DEFS)
+tax_g = "".join("<dt>%s</dt><dd>%s</dd>" % (e(k), e(d)) for k, _, d in GCLASSES)
+
 # ================= HOME
 phases = '''<ul class="phases">
 <li><b>Phase 1: Initial states</b><span class="tag live">In progress</span><br>Arizona (the pilot), Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma, Kansas, South Dakota and Nebraska: set up the site, the research method, the outcome categories and the data structure.</li>
@@ -279,13 +331,9 @@ home = f'''<div class="hero">
 <p class="brandline">ZombieLaws.org</p>
 <p class="kicker">The National Legal Transparency Project</p>
 <h1 class="big">Dead laws. Live consequences.</h1>
-<p class="lede">Investigating the difference between written law and enforceable law across all 50 states.</p>
+<p class="lede">Written law is not always enforceable law. Investigating the difference between written law and enforceable law across all 50 states.</p>
 <div class="actions">
-<a class="btn primary" href="{AZ}">Explore Arizona</a>
-<a class="btn primary" href="{NVP}">Explore Nevada</a>
-<a class="btn primary" href="{FLP}">Explore Florida</a>
-<a class="btn primary" href="{CAP}">Explore California</a>
-<a class="btn primary" href="{WAP}">Explore Washington</a> <a class="btn primary" href="{IDP}">Explore Idaho</a> <a class="btn primary" href="{MTP}">Explore Montana</a> <a class="btn primary" href="{WYP}">Explore Wyoming</a> <a class="btn primary" href="{AKP}">Explore Alaska</a> <a class="btn primary" href="{HIP}">Explore Hawaii</a> <a class="btn primary" href="{TXP}">Explore Texas</a> <a class="btn primary" href="{OKP}">Explore Oklahoma</a> <a class="btn primary" href="{KSP}">Explore Kansas</a> <a class="btn primary" href="{SDP}">Explore South Dakota</a> <a class="btn primary" href="{NEP}">Explore Nebraska</a>
+<a class="btn primary" href="states/index.html">Browse the states</a>
 <a class="btn ghost" href="methodology/index.html">How we verify</a>
 </div>
 <ul class="counters" aria-label="Project coverage">
@@ -297,19 +345,33 @@ home = f'''<div class="hero">
 </div>
 <section aria-labelledby="h-pilot">
 <div class="wrap">
-<div class="pilot">
-<p class="kicker">Initial investigations</p>
-<h2 id="h-pilot">Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma, Kansas, South Dakota and Nebraska</h2>
-<p>Our first investigations into the relationship between statutory text, judicial rulings and enforceability: {nA} Arizona records (the pilot), {nN} Nevada records, {nF} Florida records, {nC} California records and {nW} Washington records, {nI} Idaho records, {nM} Montana records, {nY} Wyoming records, {nK} Alaska records, {nH} Hawaii records, {nT} Texas records, {nO} Oklahoma records, {nKS} Kansas records, {nSD} South Dakota records and {nNE} Nebraska records, each tied to a court opinion or order that was opened and checked.</p>
-<p class="actions"><a class="btn primary" href="{AZ}">Explore Arizona</a> <a class="btn primary" href="{NVP}">Explore Nevada</a> <a class="btn primary" href="{FLP}">Explore Florida</a> <a class="btn primary" href="{CAP}">Explore California</a> <a class="btn primary" href="{WAP}">Explore Washington</a> <a class="btn primary" href="{IDP}">Explore Idaho</a> <a class="btn primary" href="{MTP}">Explore Montana</a> <a class="btn primary" href="{WYP}">Explore Wyoming</a> <a class="btn primary" href="{AKP}">Explore Alaska</a> <a class="btn primary" href="{HIP}">Explore Hawaii</a> <a class="btn primary" href="{TXP}">Explore Texas</a> <a class="btn primary" href="{OKP}">Explore Oklahoma</a> <a class="btn primary" href="{KSP}">Explore Kansas</a> <a class="btn primary" href="{SDP}">Explore South Dakota</a> <a class="btn primary" href="{NEP}">Explore Nebraska</a></p>
-</div>
+<h2 id="h-pilot">Summary by state</h2>
+<p class="meta coverage">The counts below are the records the first-pass sweep found and verified. They are not the number of such laws in each state. Every state is preliminary until a second pass against the Congressional Research Service table of laws held unconstitutional.</p>
+{filter_box("home")}
+{summary_table("home", False)}
+<p class="meta" style="margin-top:12px">Statutes are organized differently in every state, so raw totals will not be compared across states until differences in organization and research coverage can be accounted for. <a href="states/index.html">See the full state directory</a>.</p>
 <p class="slogan2" style="margin-top:22px">50 states. One public record at a time.</p>
 </div>
 </section>
-<section aria-labelledby="h-what">
+<section aria-labelledby="h-samples">
+<div class="wrap">
+<h2 id="h-samples">Sample records</h2>
+<ul class="samples">{samples}</ul>
+</div>
+</section>
+<section aria-labelledby="h-labels">
+<div class="wrap">
+<h2 id="h-labels">What our labels mean</h2>
+<div class="taxo">
+<div><h3>Court outcome</h3><dl class="taxl">{tax_out}</dl></div>
+<div><h3>Graveyard class</h3><dl class="taxl">{tax_g}</dl></div>
+</div>
+<p class="meta">Full definitions are on the <a href="methodology/index.html">methodology page</a> and the <a href="graveyard/index.html">Graveyard</a>.</p>
+</div>
+</section>
+<section aria-label="About the project">
 <div class="wrap cols">
 <div>
-<h2 id="h-what">Written law is not always enforceable law</h2>
 <p>A law can stay printed in the statutes after a court has struck it down or blocked it. This project records which laws courts have ruled on, what the court decided, whether the wording is still published, and whether the restriction applies today, using primary sources. The mission: making the difference between written law and enforceable law visible to every American.</p>
 </div>
 <div>
@@ -327,31 +389,28 @@ home = f'''<div class="hero">
 <section>
 <div class="wrap">{NOTE}</div>
 </section>'''
-page("index.html", "home", "ZombieLaws.org | The National Legal Transparency Project", "Dead laws. Live consequences. Investigating the difference between written law and enforceable law across all 50 states. Initial investigations: Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma, Kansas, South Dakota and Nebraska.", home)
+page("index.html", "home", "ZombieLaws.org | The National Legal Transparency Project", "Dead laws. Live consequences. Investigating the difference between written law and enforceable law across all 50 states. Initial investigations: Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma, Kansas, South Dakota and Nebraska.", home, js=True)
 
 # ================= STATES
 STATES = "Alabama Alaska Arizona Arkansas California Colorado Connecticut Delaware Florida Georgia Hawaii Idaho Illinois Indiana Iowa Kansas Kentucky Louisiana Maine Maryland Massachusetts Michigan Minnesota Mississippi Missouri Montana Nebraska Nevada New-Hampshire New-Jersey New-Mexico New-York North-Carolina North-Dakota Ohio Oklahoma Oregon Pennsylvania Rhode-Island South-Carolina South-Dakota Tennessee Texas Utah Vermont Virginia Washington West-Virginia Wisconsin Wyoming".split()
 assert len(STATES) == 50
 SW = {"New-Mexico", "Utah", "Colorado"}
 LIVE_NOTE = {"Arizona": "Live. Pilot investigation. %d records." % nA, "Nevada": "Live. Initial state investigation. %d records." % nN, "Florida": "Live. Initial state investigation. %d records." % nF, "California": "Live. Initial state investigation. %d records." % nC, "Washington": "Live. Initial state investigation. %d records." % nW, "Idaho": "Live. Initial state investigation. %d records." % nI, "Montana": "Live. Initial state investigation. %d records." % nM, "Wyoming": "Live. Initial state investigation. %d records." % nY, "Alaska": "Live. Initial state investigation. %d records." % nK, "Hawaii": "Live. Initial state investigation. %d records." % nH, "Texas": "Live. Initial state investigation. %d records." % nT, "Oklahoma": "Live. Initial state investigation. %d records." % nO, "Kansas": "Live. Initial state investigation. %d records." % nKS, "South Dakota": "Live. Initial state investigation. %d records." % nSD, "Nebraska": "Live. Initial state investigation. %d records." % nNE}
-lis = ""
-for s in STATES:
-    nm = s.replace("-", " ")
-    if nm in STATE_INFO:
-        lis += '<li class="live"><span class="nm"><a href="%s/index.html">%s</a></span><span class="s">%s</span></li>' % (STATE_INFO[nm]["slug"], nm, LIVE_NOTE[nm])
-    else:
-        lis += '<li><span class="nm">%s</span><span class="s">Not yet started%s</span></li>' % (nm, ". Proposed phase 2" if s in SW else "")
 body = f'''<div class="hero"><div class="wrap">
 <p class="kicker">State directory</p>
 <h1>States</h1>
 <p class="lede">One investigation per state, built the same way. Arizona (the pilot), Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma, Kansas, South Dakota and Nebraska are live. The other {50 - n_live} states have not been started.</p>
 </div></div>
-<section><div class="wrap">
-<ul class="states" aria-label="All 50 states">{lis}</ul>
+<section aria-labelledby="h-dir">
+<div class="wrap">
+<h2 id="h-dir">All 50 states</h2>
+<p class="meta coverage">{COVER}</p>
+{filter_box("states")}
+{summary_table("states", True)}
 <p class="meta" style="margin-top:16px">Statutes are organized differently in every state, so raw totals will not be compared across states until differences in organization and research coverage can be accounted for. Proposed phase 2 states are a suggestion only.</p>
 </div></section>
 <section><div class="wrap">{NOTE}</div></section>'''
-page("states/index.html", "states", "States | ZombieLaws.org", "Directory of the 50 states. Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma, Kansas, South Dakota and Nebraska are live; the other states have not been started.", body)
+page("states/index.html", "states", "States | ZombieLaws.org", "Directory of the 50 states. Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma, Kansas, South Dakota and Nebraska are live; the other states have not been started.", body, js=True)
 
 # ================= STATE PAGES
 def stat(n, label, detail):
@@ -596,3 +655,12 @@ about = f'''<div class="hero"><div class="wrap">
 </div></section>'''
 page("about/index.html", "about", "About | ZombieLaws.org", "Methodology, data provenance and legal entity status for ZombieLaws.org, published by D.A. Williams.", about)
 print("built", N, "records;", dict(Counter(r["state"] for r in rows)), dict(cat), "graveyard:", dict(gcount), "enforcement:", dict(Counter(r["enforcement_status"] for r in rows)), "printed:", dict(Counter(printed(r) for r in rows)))
+
+# ================= ROBOTS AND SITEMAP
+PAGES = ["index.html", "states/index.html"] + ["states/%s/index.html" % i["slug"] for i in STATE_INFO.values()] + \
+        ["graveyard/index.html", "methodology/index.html", "sources/index.html", "corrections/index.html", "about/index.html"]
+for pg_ in PAGES: assert os.path.exists(os.path.join(HERE, pg_)), pg_
+open(os.path.join(HERE, "robots.txt"), "w", encoding="utf-8").write("User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n" % SITE)
+open(os.path.join(HERE, "sitemap.xml"), "w", encoding="utf-8").write(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    "".join("  <url><loc>%s</loc></url>\n" % (SITE + p_[: -len("index.html")]) for p_ in PAGES) + "</urlset>\n")

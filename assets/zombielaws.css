@@ -122,3 +122,36 @@ footer{padding:26px 0 34px}
 .lg.g-review,.stamp.g-review{color:#b7b9b2}
 .lg.g-buried,.stamp.g-buried{color:#c9b89a}
 .lg.g-revived,.stamp.g-revived{color:#A5D66A}
+nav.main ul{list-style:none;display:flex;flex-wrap:wrap;gap:2px 18px;margin:0;padding:0}
+.coverage{max-width:75ch;margin:0 0 14px}
+.sfilter{margin:0 0 12px;max-width:420px}
+.sfilter .fcount{font-family:var(--head);font-weight:600;font-size:1.1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin:6px 0 0}
+.tscroll{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:3px}
+.sumtab{border-collapse:collapse;width:100%;font-size:.98rem}
+.sumtab caption{text-align:left;padding:10px 12px;color:var(--gray);font-size:.95rem;caption-side:top}
+.sumtab th,.sumtab td{padding:8px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.sumtab thead th{font-family:var(--head);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:1.05rem;background:var(--panel)}
+.sumtab td:not(:first-child),.sumtab th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.sumtab tbody th{font-weight:600}
+.sumtab tr.todo th,.sumtab tr.todo td{color:var(--gray);font-weight:400}
+.sumtab tr.todo td{text-align:left}
+.sumtab tfoot th,.sumtab tfoot td{font-weight:700;border-top:2px solid var(--green);background:var(--panel)}
+.samples{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+@media (min-width:760px){.samples{grid-template-columns:1fr 1fr}}
+.sample{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:3px;padding:14px 16px;max-width:none}
+.sample h3{text-transform:none;letter-spacing:0;font-size:1.35rem}
+.sample .more{margin:10px 0 0}
+.taxo{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:760px){.taxo{grid-template-columns:1fr 1fr}}
+.taxo>div{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:12px 14px}
+.taxl{display:block;border-top:0;padding-top:0;margin:0}
+.taxl dt{font-family:var(--head);font-weight:700;font-size:1.15rem;letter-spacing:.05em;text-transform:uppercase;color:var(--green)}
+.taxl dd{margin:0 0 8px;color:var(--bone)}
+@media (max-width:420px){
+ .sumtab{font-size:.9rem}
+ .sumtab th,.sumtab td{padding:7px 4px}
+ .sumtab thead th{font-size:.95rem;letter-spacing:.03em}
+ .sumtab caption{padding:8px 6px}
+ .sumtab tr.todo td{text-align:right}
+}
+.foot-credit{font-size:.9rem;margin-top:6px}

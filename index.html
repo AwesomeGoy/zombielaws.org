@@ -28,7 +28,7 @@
 <header class="top">
 <div class="wrap">
 <a class="brand" href="index.html">Zombie<span>Laws</span>.org</a>
-<nav class="main" aria-label="Main"><div class="grp"><span class="gl">Investigate</span><ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="states/index.html">States</a></li><li><a href="states/arizona/index.html">Arizona</a></li><li><a href="states/nevada/index.html">Nevada</a></li><li><a href="states/florida/index.html">Florida</a></li><li><a href="states/california/index.html">California</a></li><li><a href="states/washington/index.html">Washington</a></li><li><a href="states/idaho/index.html">Idaho</a></li><li><a href="states/montana/index.html">Montana</a></li><li><a href="states/wyoming/index.html">Wyoming</a></li><li><a href="states/alaska/index.html">Alaska</a></li><li><a href="states/hawaii/index.html">Hawaii</a></li><li><a href="states/texas/index.html">Texas</a></li><li><a href="states/oklahoma/index.html">Oklahoma</a></li><li><a href="states/kansas/index.html">Kansas</a></li><li><a href="states/south-dakota/index.html">South Dakota</a></li><li><a href="states/nebraska/index.html">Nebraska</a></li><li><a href="graveyard/index.html">Graveyard</a></li></ul></div><div class="grp"><span class="gl">Research</span><ul><li><a href="methodology/index.html">Methodology</a></li><li><a href="sources/index.html">Sources</a></li><li><a href="corrections/index.html">Corrections</a></li></ul></div><div class="grp"><span class="gl">Project</span><ul><li><a href="about/index.html">About</a></li></ul></div></nav>
+<nav class="main" aria-label="Main"><ul><li><a href="states/index.html">States</a></li><li><a href="graveyard/index.html">Graveyard</a></li><li><a href="methodology/index.html">Methodology</a></li><li><a href="sources/index.html">Sources</a></li><li><a href="about/index.html">About</a></li></ul></nav>
 </div>
 </header>
 <main id="main">
@@ -37,13 +37,9 @@
 <p class="brandline">ZombieLaws.org</p>
 <p class="kicker">The National Legal Transparency Project</p>
 <h1 class="big">Dead laws. Live consequences.</h1>
-<p class="lede">Investigating the difference between written law and enforceable law across all 50 states.</p>
+<p class="lede">Written law is not always enforceable law. Investigating the difference between written law and enforceable law across all 50 states.</p>
 <div class="actions">
-<a class="btn primary" href="states/arizona/index.html">Explore Arizona</a>
-<a class="btn primary" href="states/nevada/index.html">Explore Nevada</a>
-<a class="btn primary" href="states/florida/index.html">Explore Florida</a>
-<a class="btn primary" href="states/california/index.html">Explore California</a>
-<a class="btn primary" href="states/washington/index.html">Explore Washington</a> <a class="btn primary" href="states/idaho/index.html">Explore Idaho</a> <a class="btn primary" href="states/montana/index.html">Explore Montana</a> <a class="btn primary" href="states/wyoming/index.html">Explore Wyoming</a> <a class="btn primary" href="states/alaska/index.html">Explore Alaska</a> <a class="btn primary" href="states/hawaii/index.html">Explore Hawaii</a> <a class="btn primary" href="states/texas/index.html">Explore Texas</a> <a class="btn primary" href="states/oklahoma/index.html">Explore Oklahoma</a> <a class="btn primary" href="states/kansas/index.html">Explore Kansas</a> <a class="btn primary" href="states/south-dakota/index.html">Explore South Dakota</a> <a class="btn primary" href="states/nebraska/index.html">Explore Nebraska</a>
+<a class="btn primary" href="states/index.html">Browse the states</a>
 <a class="btn ghost" href="methodology/index.html">How we verify</a>
 </div>
 <ul class="counters" aria-label="Project coverage">
@@ -55,19 +51,33 @@
 </div>
 <section aria-labelledby="h-pilot">
 <div class="wrap">
-<div class="pilot">
-<p class="kicker">Initial investigations</p>
-<h2 id="h-pilot">Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma, Kansas, South Dakota and Nebraska</h2>
-<p>Our first investigations into the relationship between statutory text, judicial rulings and enforceability: 24 Arizona records (the pilot), 19 Nevada records, 15 Florida records, 28 California records and 28 Washington records, 9 Idaho records, 15 Montana records, 6 Wyoming records, 9 Alaska records, 4 Hawaii records, 12 Texas records, 9 Oklahoma records, 9 Kansas records, 7 South Dakota records and 11 Nebraska records, each tied to a court opinion or order that was opened and checked.</p>
-<p class="actions"><a class="btn primary" href="states/arizona/index.html">Explore Arizona</a> <a class="btn primary" href="states/nevada/index.html">Explore Nevada</a> <a class="btn primary" href="states/florida/index.html">Explore Florida</a> <a class="btn primary" href="states/california/index.html">Explore California</a> <a class="btn primary" href="states/washington/index.html">Explore Washington</a> <a class="btn primary" href="states/idaho/index.html">Explore Idaho</a> <a class="btn primary" href="states/montana/index.html">Explore Montana</a> <a class="btn primary" href="states/wyoming/index.html">Explore Wyoming</a> <a class="btn primary" href="states/alaska/index.html">Explore Alaska</a> <a class="btn primary" href="states/hawaii/index.html">Explore Hawaii</a> <a class="btn primary" href="states/texas/index.html">Explore Texas</a> <a class="btn primary" href="states/oklahoma/index.html">Explore Oklahoma</a> <a class="btn primary" href="states/kansas/index.html">Explore Kansas</a> <a class="btn primary" href="states/south-dakota/index.html">Explore South Dakota</a> <a class="btn primary" href="states/nebraska/index.html">Explore Nebraska</a></p>
-</div>
+<h2 id="h-pilot">Summary by state</h2>
+<p class="meta coverage">The counts below are the records the first-pass sweep found and verified. They are not the number of such laws in each state. Every state is preliminary until a second pass against the Congressional Research Service table of laws held unconstitutional.</p>
+<div class="sfilter" id="home-filter" hidden><label for="home-q">Filter states by name</label><input type="search" id="home-q" autocomplete="off" aria-controls="home-table" aria-describedby="home-fcount"><p class="fcount" id="home-fcount" role="status" aria-live="polite"></p></div>
+<div class="tscroll" role="region" aria-labelledby="home-cap" tabindex="0"><table class="sumtab" id="home-table"><caption id="home-cap">Records, Zombies and Partial zombies for each state investigated so far</caption><thead><tr><th scope="col">State</th><th scope="col">Records</th><th scope="col">Zombies</th><th scope="col">Partial zombies</th></tr></thead><tbody><tr data-name="arizona"><th scope="row"><a href="states/arizona/index.html">Arizona</a></th><td>24</td><td>1</td><td>2</td></tr><tr data-name="nevada"><th scope="row"><a href="states/nevada/index.html">Nevada</a></th><td>19</td><td>1</td><td>0</td></tr><tr data-name="florida"><th scope="row"><a href="states/florida/index.html">Florida</a></th><td>15</td><td>1</td><td>0</td></tr><tr data-name="california"><th scope="row"><a href="states/california/index.html">California</a></th><td>28</td><td>0</td><td>0</td></tr><tr data-name="washington"><th scope="row"><a href="states/washington/index.html">Washington</a></th><td>28</td><td>0</td><td>0</td></tr><tr data-name="idaho"><th scope="row"><a href="states/idaho/index.html">Idaho</a></th><td>9</td><td>1</td><td>1</td></tr><tr data-name="montana"><th scope="row"><a href="states/montana/index.html">Montana</a></th><td>15</td><td>2</td><td>1</td></tr><tr data-name="wyoming"><th scope="row"><a href="states/wyoming/index.html">Wyoming</a></th><td>6</td><td>0</td><td>0</td></tr><tr data-name="alaska"><th scope="row"><a href="states/alaska/index.html">Alaska</a></th><td>9</td><td>2</td><td>1</td></tr><tr data-name="hawaii"><th scope="row"><a href="states/hawaii/index.html">Hawaii</a></th><td>4</td><td>1</td><td>0</td></tr><tr data-name="texas"><th scope="row"><a href="states/texas/index.html">Texas</a></th><td>12</td><td>2</td><td>1</td></tr><tr data-name="oklahoma"><th scope="row"><a href="states/oklahoma/index.html">Oklahoma</a></th><td>9</td><td>3</td><td>0</td></tr><tr data-name="kansas"><th scope="row"><a href="states/kansas/index.html">Kansas</a></th><td>9</td><td>3</td><td>0</td></tr><tr data-name="south dakota"><th scope="row"><a href="states/south-dakota/index.html">South Dakota</a></th><td>7</td><td>1</td><td>1</td></tr><tr data-name="nebraska"><th scope="row"><a href="states/nebraska/index.html">Nebraska</a></th><td>11</td><td>2</td><td>0</td></tr></tbody><tfoot><tr class="total"><th scope="row">Total (15 states)</th><td>205</td><td>20</td><td>7</td></tr></tfoot></table></div>
+<p class="meta" style="margin-top:12px">Statutes are organized differently in every state, so raw totals will not be compared across states until differences in organization and research coverage can be accounted for. <a href="states/index.html">See the full state directory</a>.</p>
 <p class="slogan2" style="margin-top:22px">50 states. One public record at a time.</p>
 </div>
 </section>
-<section aria-labelledby="h-what">
+<section aria-labelledby="h-samples">
+<div class="wrap">
+<h2 id="h-samples">Sample records</h2>
+<ul class="samples"><li class="sample"><p class="kicker">Arizona record: Zombie</p><h3>Proposition 100 no-bail rule (Ariz. Const. art. 2 §22(A)(4); A.R.S. 13-3961(A)(5))</h3><p>A federal appeals court ruled that a constitutional amendment and state statute denying bail to certain individuals charged with serious felonies who were unlawfully in the country violated substantive due process.</p><dl><dt>Statute</dt><dd>Proposition 100 no-bail rule (Ariz. Const. art. 2 §22(A)(4); A.R.S. 13-3961(A)(5))</dd><dt>Still printed</dt><dd>Yes</dd><dt>Court ruling</dt><dd>U.S. Court of Appeals, Ninth Circuit (en banc): Lopez-Valenzuela v. Arpaio, 770 F.3d 772 (Struck down)</dd><dt>Decision date</dt><dd>2014-10-15</dd><dt>Current status</dt><dd>Zombie. Unenforceable (verified)</dd></dl><p class="more"><a href="states/arizona/index.html#zl-az-007">See this record on the Arizona page</a></p></li><li class="sample"><p class="kicker">Most recent ruling in our records</p><h3>Mandatory school capital property tax for counties of 52,500 to 57,500 people (AB 519 §§ 2, 8, 2023; NRS 387.3289)</h3><p>Required counties in that population band, at the time only Elko County, to levy a property tax for school capital projects, with a default tax if they did not.</p><dl><dt>Statute</dt><dd>Mandatory school capital property tax for counties of 52,500 to 57,500 people (AB 519 §§ 2, 8, 2023; NRS 387.3289)</dd><dt>Still printed</dt><dd>Yes</dd><dt>Court ruling</dt><dd>Supreme Court of Nevada: Legislature of the State of Nevada v. Elko County (Partly struck down)</dd><dt>Decision date</dt><dd>2026-08-20</dd><dt>Current status</dt><dd>Zombie. Unenforceable (verified)</dd></dl><p class="more"><a href="states/nevada/index.html#zl-nv-019">See this record on the Nevada page</a></p></li></ul>
+</div>
+</section>
+<section aria-labelledby="h-labels">
+<div class="wrap">
+<h2 id="h-labels">What our labels mean</h2>
+<div class="taxo">
+<div><h3>Court outcome</h3><dl class="taxl"><dt>Struck down</dt><dd>a court held the law or provision invalid.</dd><dt>Partly struck down</dt><dd>a court held part of the law invalid or unenforceable, or invalid in some uses, while other parts stood.</dd><dt>Blocked</dt><dd>a court issued or upheld a preliminary injunction, or blocked the law for named plaintiffs. The final outcome may differ.</dd></dl></div>
+<div><h3>Graveyard class</h3><dl class="taxl"><dt>Zombie</dt><dd>The court&#x27;s ruling is final and verified, and the invalidated wording is still published in the official text.</dd><dt>Partial zombie</dt><dd>Part of the law is verified unenforceable, and that wording is still published.</dd><dt>Under review</dt><dd>Later history, appeals, overruled precedent or the current printed wording are not yet confirmed. Most records start here.</dd><dt>Buried</dt><dd>The invalidated wording has been removed or replaced, or was never printed in the code.</dd><dt>Revived</dt><dd>A ruling against the law was later reversed or vacated, so the law can be enforced again.</dd></dl></div>
+</div>
+<p class="meta">Full definitions are on the <a href="methodology/index.html">methodology page</a> and the <a href="graveyard/index.html">Graveyard</a>.</p>
+</div>
+</section>
+<section aria-label="About the project">
 <div class="wrap cols">
 <div>
-<h2 id="h-what">Written law is not always enforceable law</h2>
 <p>A law can stay printed in the statutes after a court has struck it down or blocked it. This project records which laws courts have ruled on, what the court decided, whether the wording is still published, and whether the restriction applies today, using primary sources. The mission: making the difference between written law and enforceable law visible to every American.</p>
 </div>
 <div>
@@ -102,8 +112,10 @@
 <p class="foot-tag">ZombieLaws.org</p>
 <p class="slogan2" style="font-size:1.1rem">50 states. One public record at a time.</p>
 <p class="meta">Last updated December 15, 2026. Not legal advice. No tracking or analytics on this site.</p>
+<p class="meta foot-credit">Built by <a href="https://azbotsmith.com">AZ Botsmith</a></p>
 </div>
 </footer>
-
+<script src="assets/zl.js"></script>
+<script src="assets/zl-filter.js"></script>
 </body>
 </html>
