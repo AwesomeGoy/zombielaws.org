@@ -1,7 +1,9 @@
-# arizona-struck-down-laws
+# ZombieLaws.org (local, not published)
 
-Static site: "Arizona Laws: What's on the Books and What Courts Struck Down". Last updated December 15, 2026. Not legal advice.
+Static site: "ZombieLaws.org: The National Legal Transparency Project". Arizona is the pilot investigation. Last updated December 15, 2026. Not legal advice.
 
-- Data: `../cases.csv` is the single source. Run `python3 build.py` to regenerate `data/cases.json`, `data/cases.js` and `data/cases.csv`.
-- No external scripts, fonts or trackers.
-- Not yet published. Publishing to GitHub Pages needs the owner's OK.
+- Single data source: `../cases.csv` (23 verified Arizona records, with a `record_id` column such as ZL-AZ-001).
+- Build: `python3 build.py` generates every page plus `data/cases.json` and `data/cases.csv`. No network or dependencies.
+- Pages: home, states, states/arizona, graveyard, methodology, sources, corrections, about. All links are relative and end in index.html, so they work under a GitHub Pages subpath, at a custom-domain root, and from file://.
+- Self-hosted fonts (Barlow Condensed, Inter) in `fonts/`. No external scripts or trackers.
+- Not yet published. Creating a GitHub repo, pushing, enabling Pages or pointing DNS needs the owner's OK.

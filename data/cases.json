@@ -1,5 +1,6 @@
 [
  {
+  "record_id": "ZL-AZ-017",
   "id": "17",
   "law": "HB 2492 and HB 2243 voter-registration citizenship rules (e.g., A.R.S. 16-121.01)",
   "law_year": "2022",
@@ -16,6 +17,7 @@
   "notes": "En banc denial: https://cdn.ca9.uscourts.gov/datastore/opinions/2025/09/22/24-3188.pdf. Later Supreme Court action unconfirmed."
  },
  {
+  "record_id": "ZL-AZ-012",
   "id": "12",
   "law": "Save Women's Sports Act (A.R.S. 15-120.02; SB 1165)",
   "law_year": "2022",
@@ -32,6 +34,7 @@
   "notes": "Later history unconfirmed."
  },
  {
+  "record_id": "ZL-AZ-011",
   "id": "11",
   "law": "Recording of police within 8 feet (A.R.S. 13-3732; HB 2319)",
   "law_year": "2022",
@@ -48,6 +51,7 @@
   "notes": "Court order PDF hosted by a party's counsel. PI order: https://docs.justia.com/cases/federal/district-courts/arizona/azdce/2:2022cv01431/1307734/43"
  },
  {
+  "record_id": "ZL-AZ-019",
   "id": "19",
   "law": "Interpretation Policy, 'unborn child' rights (A.R.S. 1-219)",
   "law_year": "2021",
@@ -64,6 +68,7 @@
   "notes": "Court order PDF hosted by a news outlet. Later history unconfirmed."
  },
  {
+  "record_id": "ZL-AZ-014",
   "id": "14",
   "law": "2021 budget reconciliation bills HB 2898, SB 1819, SB 1824, SB 1825 (parts)",
   "law_year": "2021",
@@ -80,6 +85,7 @@
   "notes": "Date is the written opinion."
  },
  {
+  "record_id": "ZL-AZ-004",
   "id": "4",
   "law": "HB 2023 ballot-collection limit (A.R.S. 16-1005(H)-(I)) and out-of-precinct ballot policy",
   "law_year": "",
@@ -96,6 +102,7 @@
   "notes": "Reversal source: https://www.supremecourt.gov/opinions/20pdf/19-1257_g204.pdf"
  },
  {
+  "record_id": "ZL-AZ-016",
   "id": "16",
   "law": "Contractor certification against boycotts of Israel (A.R.S. 35-393.01(A))",
   "law_year": "2016",
@@ -112,6 +119,7 @@
   "notes": "Ninth Circuit memo: https://cases.justia.com/federal/appellate-courts/ca9/18-16896/18-16896-2020-01-06.pdf"
  },
  {
+  "record_id": "ZL-AZ-010",
   "id": "10",
   "law": "HB 2281 ethnic-studies law (A.R.S. 15-111, 15-112)",
   "law_year": "",
@@ -128,6 +136,7 @@
   "notes": "Date is the memorandum of decision; final judgment date unconfirmed."
  },
  {
+  "record_id": "ZL-AZ-008",
   "id": "8",
   "law": "Identity-theft-for-employment laws (A.R.S. 13-2008, 13-2009; HB 2779, HB 2745)",
   "law_year": "2007-2008",
@@ -144,6 +153,7 @@
   "notes": "Date is the Ninth Circuit ruling; district court injunction date unconfirmed."
  },
  {
+  "record_id": "ZL-AZ-007",
   "id": "7",
   "law": "Proposition 100 no-bail rule (Ariz. Const. art. 2 §22(A)(4); A.R.S. 13-3961(A)(5))",
   "law_year": "2006",
@@ -160,6 +170,7 @@
   "notes": "Constitution text: https://www.azleg.gov/viewDocument/?docName=https://www.azleg.gov/const/2/22.htm"
  },
  {
+  "record_id": "ZL-AZ-018",
   "id": "18",
   "law": "Medication-abortion protocol rule (A.R.S. 36-449.03(E)(6) and its regulation)",
   "law_year": "",
@@ -176,6 +187,7 @@
   "notes": "Decided under pre-Dobbs precedent."
  },
  {
+  "record_id": "ZL-AZ-006",
   "id": "6",
   "law": "SB 1070 harboring and transporting provision (A.R.S. 13-2929)",
   "law_year": "2010",
@@ -192,6 +204,7 @@
   "notes": ""
  },
  {
+  "record_id": "ZL-AZ-003",
   "id": "3",
   "law": "Proposition 200 proof-of-citizenship for registration (A.R.S. 16-166(F))",
   "law_year": "2004",
@@ -208,6 +221,7 @@
   "notes": ""
  },
  {
+  "record_id": "ZL-AZ-005",
   "id": "5",
   "law": "HB 2036 §7, 20-week abortion limit (A.R.S. 36-2159)",
   "law_year": "2012",
@@ -224,6 +238,7 @@
   "notes": "Decided under Roe/Casey; Dobbs v. Jackson (2022) later overruled those precedents. Current enforceability unconfirmed."
  },
  {
+  "record_id": "ZL-AZ-001",
   "id": "1",
   "law": "SB 1070 §§3, 5(C), 6 (A.R.S. 13-1509; 13-2928(C); 13-3883(A)(5))",
   "law_year": "2010",
@@ -240,6 +255,7 @@
   "notes": ""
  },
  {
+  "record_id": "ZL-AZ-023",
   "id": "23",
   "law": "City election-method limits (A.R.S. 9-821.01, 2009 amendment)",
   "law_year": "2009",
@@ -256,6 +272,7 @@
   "notes": ""
  },
  {
+  "record_id": "ZL-AZ-002",
   "id": "2",
   "law": "Citizens Clean Elections Act matching-funds provision (A.R.S. 16-940 et seq.)",
   "law_year": "1998",
@@ -272,6 +289,7 @@
   "notes": "Rest of the public-financing system was not at issue."
  },
  {
+  "record_id": "ZL-AZ-015",
   "id": "15",
   "law": "2009 transfer from the Early Childhood Development and Health Fund",
   "law_year": "2009",
@@ -288,6 +306,7 @@
   "notes": "Voters approved the fund in 2006."
  },
  {
+  "record_id": "ZL-AZ-009",
   "id": "9",
   "law": "24-hour advance notice for independent political ads (A.R.S. 16-917(A) at the time)",
   "law_year": "1993",
@@ -304,6 +323,7 @@
   "notes": ""
  },
  {
+  "record_id": "ZL-AZ-020",
   "id": "20",
   "law": "Medicaid abortion-funding limit (A.R.S. 35-196.02 and AHCCCS rules)",
   "law_year": "",
@@ -320,6 +340,7 @@
   "notes": ""
  },
  {
+  "record_id": "ZL-AZ-013",
   "id": "13",
   "law": "Proposition 106 English-only amendment (Ariz. Const. art. XXVIII, 1988 version)",
   "law_year": "1988",
@@ -336,6 +357,7 @@
   "notes": ""
  },
  {
+  "record_id": "ZL-AZ-021",
   "id": "21",
   "law": "School capital-facilities finance statutes (A.R.S. Title 15)",
   "law_year": "",
@@ -352,6 +374,7 @@
   "notes": ""
  },
  {
+  "record_id": "ZL-AZ-022",
   "id": "22",
   "law": "HB 2017 riverbed-land relinquishment (A.R.S. 37-1101 to 37-1108 at the time)",
   "law_year": "1987",
