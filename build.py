@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCES = [("Arizona", os.path.join(HERE, "..", "cases.csv")), ("Nevada", os.path.join(HERE, "..", "nevada-cases.csv"))]
 UPDATED = "December 15, 2026"
 SITE = "https://zombielaws.org/"
-OG_ALT = "ZombieLaws.org. Dead laws. Live consequences. Arizona pilot: 24 court rulings, checked against primary sources"
+OG_ALT = "ZombieLaws.org. Dead laws. Live consequences. Arizona & Nevada: 43 court rulings, checked against primary sources"
 rows = []
 for st, path in SOURCES:
     with open(path, newline="", encoding="utf-8") as f:
