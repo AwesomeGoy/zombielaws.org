@@ -158,3 +158,4 @@ nav.main ul{list-style:none;display:flex;flex-wrap:wrap;gap:2px 18px;margin:0;pa
 
 /* Let long URLs and hostnames wrap on narrow screens */
 a,p,li,strong,td,th,code,small,span,dd,dt,h1,h2,h3{overflow-wrap:anywhere}
+h1,h2,h3{overflow-wrap:normal;word-break:normal;hyphens:manual}
