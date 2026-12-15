@@ -8,6 +8,8 @@ from urllib.parse import urlparse
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "..", "cases.csv")
 UPDATED = "December 15, 2026"
+SITE = "https://zombielaws.org/"
+OG_ALT = "ZombieLaws.org. Dead laws. Live consequences. Arizona pilot: 24 court rulings, checked against primary sources"
 with open(SRC, newline="", encoding="utf-8") as f:
     rows = list(csv.DictReader(f))
 N = len(rows)
@@ -51,6 +53,7 @@ NAV = [
 
 def page(path, key, title, desc, body, js=False):
     depth = path.count("/")
+    page_url = SITE + (path[: -len("index.html")] if path.endswith("index.html") else path)
     root = "../" * depth
     groups = ""
     for gname, items in NAV:
@@ -64,6 +67,21 @@ def page(path, key, title, desc, body, js=False):
 <meta name="color-scheme" content="dark">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{page_url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZombieLaws.org">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{page_url}">
+<meta property="og:image" content="https://zombielaws.org/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{OG_ALT}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="https://zombielaws.org/og-image.png">
+<meta name="twitter:image:alt" content="{OG_ALT}">
 <link rel="stylesheet" href="{root}assets/zombielaws.css">
 </head>
 <body>
