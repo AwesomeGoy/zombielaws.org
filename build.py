@@ -7,10 +7,10 @@ from collections import Counter, OrderedDict
 from urllib.parse import urlparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SOURCES = [("Arizona", os.path.join(HERE, "..", "cases.csv")), ("Nevada", os.path.join(HERE, "..", "nevada-cases.csv")), ("Florida", os.path.join(HERE, "..", "florida-cases.csv")), ("California", os.path.join(HERE, "..", "california-cases.csv")), ("Washington", os.path.join(HERE, "..", "washington-cases.csv")), ("Idaho", os.path.join(HERE, "..", "idaho-cases.csv")), ("Montana", os.path.join(HERE, "..", "montana-cases.csv")), ("Wyoming", os.path.join(HERE, "..", "wyoming-cases.csv")), ("Alaska", os.path.join(HERE, "..", "alaska-cases.csv")), ("Hawaii", os.path.join(HERE, "..", "hawaii-cases.csv")), ("Texas", os.path.join(HERE, "..", "texas-cases.csv")), ("Oklahoma", os.path.join(HERE, "..", "oklahoma-cases.csv")), ("Kansas", os.path.join(HERE, "..", "kansas-cases.csv")), ("South Dakota", os.path.join(HERE, "..", "south-dakota-cases.csv")), ("Nebraska", os.path.join(HERE, "..", "nebraska-cases.csv")), ("North Dakota", os.path.join(HERE, "..", "north-dakota-cases.csv")), ("Minnesota", os.path.join(HERE, "..", "minnesota-cases.csv"))]
+SOURCES = [("Arizona", os.path.join(HERE, "..", "cases.csv")), ("Nevada", os.path.join(HERE, "..", "nevada-cases.csv")), ("Florida", os.path.join(HERE, "..", "florida-cases.csv")), ("California", os.path.join(HERE, "..", "california-cases.csv")), ("Washington", os.path.join(HERE, "..", "washington-cases.csv")), ("Idaho", os.path.join(HERE, "..", "idaho-cases.csv")), ("Montana", os.path.join(HERE, "..", "montana-cases.csv")), ("Wyoming", os.path.join(HERE, "..", "wyoming-cases.csv")), ("Alaska", os.path.join(HERE, "..", "alaska-cases.csv")), ("Hawaii", os.path.join(HERE, "..", "hawaii-cases.csv")), ("Texas", os.path.join(HERE, "..", "texas-cases.csv")), ("Oklahoma", os.path.join(HERE, "..", "oklahoma-cases.csv")), ("Kansas", os.path.join(HERE, "..", "kansas-cases.csv")), ("South Dakota", os.path.join(HERE, "..", "south-dakota-cases.csv")), ("Nebraska", os.path.join(HERE, "..", "nebraska-cases.csv")), ("North Dakota", os.path.join(HERE, "..", "north-dakota-cases.csv")), ("Minnesota", os.path.join(HERE, "..", "minnesota-cases.csv")), ("Iowa", os.path.join(HERE, "..", "iowa-cases.csv"))]
 UPDATED = "December 15, 2026"
 SITE = "https://zombielaws.org/"
-OG_ALT = "ZombieLaws.org. Dead laws. Live consequences. 17 states: 225 court rulings, checked against primary sources"
+OG_ALT = "ZombieLaws.org. Dead laws. Live consequences. 18 states: 234 court rulings, checked against primary sources"
 rows = []
 for st, path in SOURCES:
     with open(path, newline="", encoding="utf-8") as f:
@@ -183,6 +183,13 @@ STATE_INFO = OrderedDict([
              ("North Dakota court opinions", "North Dakota Court System", "https://www.ndcourts.gov/")],
    law_word="North Dakota statutes and constitutional provisions",
    explain="There is no official count of North Dakota laws. North Dakota's statutes are collected in the North Dakota Century Code (N.D.C.C.), organized by numbered titles and chapters (for example Title 12.1, Criminal Code, Title 14, Domestic Relations and Persons, and Title 39, Motor Vehicles), alongside the North Dakota Constitution. Sections are added, amended and repealed every session. Federal cases about North Dakota law go to the U.S. Court of Appeals for the Eighth Circuit.")),
+  ("Iowa", dict(slug="iowa", code="Iowa Code", site="legis.iowa.gov", kicker="Initial state investigation",
+   h1="Iowa Laws: What's on the Books and What Courts Struck Down",
+   official=[("Iowa Code", "Iowa Legislature (Legislative Services Agency)", "https://www.legis.iowa.gov/law/iowaCode"),
+             ("Constitution of the State of Iowa", "Iowa Legislature", "https://www.legis.iowa.gov/law/statutory/constitution"),
+             ("Iowa Judicial Branch", "State of Iowa (court opinions)", "https://www.iowacourts.gov/")],
+   law_word="Iowa statutes and constitutional provisions",
+   explain="There is no official count of Iowa laws. Iowa's statutes are collected in the Iowa Code, published by the Legislative Services Agency of the Iowa Legislature and organized by numbered chapters and sections (for example Chapter 595, Marriage, and Chapter 478, Electric Transmission Lines), alongside the Constitution of the State of Iowa. The Code is reissued every year, and its editorial notes under some sections record court decisions that affect them, such as the note under section 478.16. Sections are added, amended and repealed every session, and section numbers are sometimes moved. CourtListener answered automated requests with an HTTP 202 challenge page, and Justia answered with HTTP 403, so neither was used for Iowa. Iowa Supreme Court opinions were read on the Iowa Judicial Branch site (iowacourts.gov) and in the Caselaw Access Project archive (static.case.law), and U.S. Supreme Court opinions were read on Cornell LII. Statute text was checked in the Iowa Code 2027 edition on legis.iowa.gov. Federal cases about Iowa law go to the U.S. Court of Appeals for the Eighth Circuit.")),
   ("Minnesota", dict(slug="minnesota", code="Minn. Stat.", site="revisor.mn.gov", kicker="Initial state investigation",
    h1="Minnesota Laws: What's on the Books and What Courts Struck Down",
    official=[("Minnesota Statutes and Constitution", "Office of the Revisor of Statutes", "https://www.revisor.mn.gov/statutes/"),
@@ -229,7 +236,7 @@ def page(path, key, title, desc, body, js=False):
 <meta name="twitter:image:alt" content="{OG_ALT}">
 <link rel="stylesheet" href="{root}assets/zombielaws.css">
 </head>
-<body>
+<body id="top" tabindex="-1">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <div class="wrap">
@@ -248,6 +255,8 @@ def page(path, key, title, desc, body, js=False):
 <p class="meta foot-credit">Built by <a href="https://azbotsmith.com">AZ Botsmith</a></p>
 </div>
 </footer>
+<a href="#top" class="to-top"><span aria-hidden="true">↑</span><span class="sr">Back to top</span></a>
+<script src="{root}assets/zl-top.js"></script>
 {('<script src="' + root + 'assets/zl.js"></script>') if js else ''}
 {('<script src="' + root + 'assets/zl-filter.js"></script>') if path in ("index.html", "states/index.html") else ''}
 {('<script src="' + root + 'assets/zl-graveyard.js"></script>') if path == "graveyard/index.html" else ''}
@@ -281,7 +290,7 @@ def card(r, show_state=False):
         cls, e(r["outcome_category"]), e(r["law"]), e(r["summary"]), "".join(dl) + "</dl>" + permalink)
 
 def cards(rs): return '<ul id="list" class="cards">' + "".join(card(r) for r in rs) + "</ul>"
-AZ = "states/arizona/index.html"; NVP = "states/nevada/index.html"; FLP = "states/florida/index.html"; CAP = "states/california/index.html"; WAP = "states/washington/index.html"; IDP = "states/idaho/index.html"; MTP = "states/montana/index.html"; WYP = "states/wyoming/index.html"; AKP = "states/alaska/index.html"; HIP = "states/hawaii/index.html"; TXP = "states/texas/index.html"; OKP = "states/oklahoma/index.html"; KSP = "states/kansas/index.html"; SDP = "states/south-dakota/index.html"; NEP = "states/nebraska/index.html"; NDP = "states/north-dakota/index.html"; MNP = "states/minnesota/index.html"
+AZ = "states/arizona/index.html"; NVP = "states/nevada/index.html"; FLP = "states/florida/index.html"; CAP = "states/california/index.html"; WAP = "states/washington/index.html"; IDP = "states/idaho/index.html"; MTP = "states/montana/index.html"; WYP = "states/wyoming/index.html"; AKP = "states/alaska/index.html"; HIP = "states/hawaii/index.html"; TXP = "states/texas/index.html"; OKP = "states/oklahoma/index.html"; KSP = "states/kansas/index.html"; SDP = "states/south-dakota/index.html"; NEP = "states/nebraska/index.html"; NDP = "states/north-dakota/index.html"; MNP = "states/minnesota/index.html"; IAP = "states/iowa/index.html"
 n_live = len(STATE_INFO)
 
 
@@ -341,7 +350,7 @@ tax_g = "".join("<dt>%s</dt><dd>%s</dd>" % (e(k), e(d)) for k, _, d in GCLASSES)
 
 # ================= HOME
 phases = '''<ul class="phases">
-<li><b>Phase 1: Initial states</b><span class="tag live">In progress</span><br>Arizona (the pilot), Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma, Kansas, South Dakota, Nebraska, North Dakota and Minnesota: set up the site, the research method, the outcome categories and the data structure.</li>
+<li><b>Phase 1: Initial states</b><span class="tag live">In progress</span><br>Arizona (the pilot), Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma, Kansas, South Dakota, Nebraska, North Dakota, Minnesota and Iowa: set up the site, the research method, the outcome categories and the data structure.</li>
 <li><b>Phase 2: Southwest</b><span class="tag">Planned</span><br>New Mexico, Utah and Colorado, to test the method against different state legal systems.</li>
 <li><b>Phase 3: National</b><span class="tag">Planned</span><br>The remaining states, using the same research framework.</li>
 <li><b>Phase 4: Continuous monitoring</b><span class="tag">Planned</span><br>Tracking amendments, repeals, court decisions and appeals that affect existing records.</li>
@@ -352,7 +361,7 @@ phases = '''<ul class="phases">
 <li><strong>Database</strong>: a searchable, nationwide record set. Not built yet; for now each state page has its own search and filters.</li>
 <li><strong>Watch</strong>: pending appeals and legal changes. Not built yet.</li>
 </ul>'''
-nA, nN, nF, nC, nW, nI, nM, nY, nK, nH, nT, nO, nKS, nSD, nNE, nND, nMN = len(by_state["Arizona"]), len(by_state["Nevada"]), len(by_state["Florida"]), len(by_state["California"]), len(by_state["Washington"]), len(by_state["Idaho"]), len(by_state["Montana"]), len(by_state["Wyoming"]), len(by_state["Alaska"]), len(by_state["Hawaii"]), len(by_state["Texas"]), len(by_state["Oklahoma"]), len(by_state["Kansas"]), len(by_state["South Dakota"]), len(by_state["Nebraska"]), len(by_state["North Dakota"]), len(by_state["Minnesota"])
+nA, nN, nF, nC, nW, nI, nM, nY, nK, nH, nT, nO, nKS, nSD, nNE, nND, nMN, nIA = len(by_state["Arizona"]), len(by_state["Nevada"]), len(by_state["Florida"]), len(by_state["California"]), len(by_state["Washington"]), len(by_state["Idaho"]), len(by_state["Montana"]), len(by_state["Wyoming"]), len(by_state["Alaska"]), len(by_state["Hawaii"]), len(by_state["Texas"]), len(by_state["Oklahoma"]), len(by_state["Kansas"]), len(by_state["South Dakota"]), len(by_state["Nebraska"]), len(by_state["North Dakota"]), len(by_state["Minnesota"]), len(by_state["Iowa"])
 home = f'''<div class="hero">
 <div class="wrap">
 <p class="brandline">ZombieLaws.org</p>
@@ -416,17 +425,17 @@ home = f'''<div class="hero">
 <section>
 <div class="wrap">{NOTE}</div>
 </section>'''
-page("index.html", "home", "ZombieLaws.org | The National Legal Transparency Project", "Dead laws. Live consequences. Investigating the difference between written law and enforceable law across all 50 states. Initial investigations: Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma, Kansas, South Dakota, Nebraska, North Dakota and Minnesota.", home, js=True)
+page("index.html", "home", "ZombieLaws.org | The National Legal Transparency Project", "Dead laws. Live consequences. Investigating the difference between written law and enforceable law across all 50 states. Initial investigations: Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma, Kansas, South Dakota, Nebraska, North Dakota, Minnesota and Iowa.", home, js=True)
 
 # ================= STATES
 STATES = "Alabama Alaska Arizona Arkansas California Colorado Connecticut Delaware Florida Georgia Hawaii Idaho Illinois Indiana Iowa Kansas Kentucky Louisiana Maine Maryland Massachusetts Michigan Minnesota Mississippi Missouri Montana Nebraska Nevada New-Hampshire New-Jersey New-Mexico New-York North-Carolina North-Dakota Ohio Oklahoma Oregon Pennsylvania Rhode-Island South-Carolina South-Dakota Tennessee Texas Utah Vermont Virginia Washington West-Virginia Wisconsin Wyoming".split()
 assert len(STATES) == 50
 SW = {"New-Mexico", "Utah", "Colorado"}
-LIVE_NOTE = {"Arizona": "Live. Pilot investigation. %d records." % nA, "Nevada": "Live. Initial state investigation. %d records." % nN, "Florida": "Live. Initial state investigation. %d records." % nF, "California": "Live. Initial state investigation. %d records." % nC, "Washington": "Live. Initial state investigation. %d records." % nW, "Idaho": "Live. Initial state investigation. %d records." % nI, "Montana": "Live. Initial state investigation. %d records." % nM, "Wyoming": "Live. Initial state investigation. %d records." % nY, "Alaska": "Live. Initial state investigation. %d records." % nK, "Hawaii": "Live. Initial state investigation. %d records." % nH, "Texas": "Live. Initial state investigation. %d records." % nT, "Oklahoma": "Live. Initial state investigation. %d records." % nO, "Kansas": "Live. Initial state investigation. %d records." % nKS, "South Dakota": "Live. Initial state investigation. %d records." % nSD, "Nebraska": "Live. Initial state investigation. %d records." % nNE, "North Dakota": "Live. Initial state investigation. %d records." % nND, "Minnesota": "Live. Initial state investigation. %d records." % nMN}
+LIVE_NOTE = {"Arizona": "Live. Pilot investigation. %d records." % nA, "Nevada": "Live. Initial state investigation. %d records." % nN, "Florida": "Live. Initial state investigation. %d records." % nF, "California": "Live. Initial state investigation. %d records." % nC, "Washington": "Live. Initial state investigation. %d records." % nW, "Idaho": "Live. Initial state investigation. %d records." % nI, "Montana": "Live. Initial state investigation. %d records." % nM, "Wyoming": "Live. Initial state investigation. %d records." % nY, "Alaska": "Live. Initial state investigation. %d records." % nK, "Hawaii": "Live. Initial state investigation. %d records." % nH, "Texas": "Live. Initial state investigation. %d records." % nT, "Oklahoma": "Live. Initial state investigation. %d records." % nO, "Kansas": "Live. Initial state investigation. %d records." % nKS, "South Dakota": "Live. Initial state investigation. %d records." % nSD, "Nebraska": "Live. Initial state investigation. %d records." % nNE, "North Dakota": "Live. Initial state investigation. %d records." % nND, "Minnesota": "Live. Initial state investigation. %d records." % nMN, "Iowa": "Live. Initial state investigation. %d records." % nIA}
 body = f'''<div class="hero"><div class="wrap">
 <p class="kicker">State directory</p>
 <h1>States</h1>
-<p class="lede">One investigation per state, built the same way. Arizona (the pilot), Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma, Kansas, South Dakota, Nebraska, North Dakota and Minnesota are live. The other {50 - n_live} states have not been started.</p>
+<p class="lede">One investigation per state, built the same way. Arizona (the pilot), Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma, Kansas, South Dakota, Nebraska, North Dakota, Minnesota and Iowa are live. The other {50 - n_live} states have not been started.</p>
 </div></div>
 <section aria-labelledby="h-dir">
 <div class="wrap">
@@ -437,7 +446,7 @@ body = f'''<div class="hero"><div class="wrap">
 <p class="meta" style="margin-top:16px">Statutes are organized differently in every state, so raw totals will not be compared across states until differences in organization and research coverage can be accounted for. Proposed phase 2 states are a suggestion only.</p>
 </div></section>
 <section><div class="wrap">{NOTE}</div></section>'''
-page("states/index.html", "states", "States | ZombieLaws.org", "Directory of the 50 states. Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma, Kansas, South Dakota, Nebraska, North Dakota and Minnesota are live; the other states have not been started.", body, js=True)
+page("states/index.html", "states", "States | ZombieLaws.org", "Directory of the 50 states. Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma, Kansas, South Dakota, Nebraska, North Dakota, Minnesota and Iowa are live; the other states have not been started.", body, js=True)
 
 # ================= STATE PAGES
 def stat(n, label, detail):
@@ -721,7 +730,7 @@ def host(u): return urlparse(u).netloc.lower()
 KIND = {"azleg.gov": "Official government site", "supremecourt.gov": "Official government site", "cdn.ca9.uscourts.gov": "Official government site", "azcourts.gov": "Official government site",
         "govinfo.gov": "Official government site", "ag.nv.gov": "Court opinion hosted by a government office", "leg.state.nv.us": "Official government site",
         "supreme.justia.com": "Court-opinion publisher", "law.justia.com": "Court-opinion publisher", "docs.justia.com": "Court-opinion publisher", "cases.justia.com": "Court-opinion publisher",
-        "openjurist.org": "Court-opinion publisher", "law.resource.org": "Court-opinion publisher", "courtlistener.com": "Court-opinion publisher", "storage.courtlistener.com": "Court-opinion publisher", "district-cases.net": "Court-opinion publisher",
+        "openjurist.org": "Court-opinion publisher", "law.resource.org": "Court-opinion publisher", "courtlistener.com": "Court-opinion publisher", "iowacourts.gov": "Official government site", "legis.iowa.gov": "Official government site", "static.case.law": "Court-opinion archive (Caselaw Access Project)", "law.cornell.edu": "Court-opinion publisher", "storage.courtlistener.com": "Court-opinion publisher", "district-cases.net": "Court-opinion publisher",
         "www.aclu.org": "Court document hosted by another organization", "media.azpm.org": "Court document hosted by another organization"}
 srcsec = ""
 for st, rs in by_state.items():
@@ -749,7 +758,7 @@ src = f'''<div class="hero"><div class="wrap">
 <p>All records are in one file: <a href="../data/cases.csv">cases.csv</a> or <a href="../data/cases.json">cases.json</a>.</p>
 {NOTE}
 </div></section>'''
-page("sources/index.html", "sources", "Sources | ZombieLaws.org", "Official sources for Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma, Kansas, South Dakota, Nebraska, North Dakota and Minnesota law and the court sources behind each ZombieLaws.org record.", src)
+page("sources/index.html", "sources", "Sources | ZombieLaws.org", "Official sources for Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma, Kansas, South Dakota, Nebraska, North Dakota, Minnesota and Iowa law and the court sources behind each ZombieLaws.org record.", src)
 
 # ================= CORRECTIONS
 corr = f'''<div class="hero"><div class="wrap">
@@ -782,9 +791,9 @@ about = f'''<div class="hero"><div class="wrap">
 <h2 style="margin-top:28px">Data provenance</h2>
 <ul>
 <li>Court decisions come from opinions and orders listed on the <a href="../sources/index.html">sources page</a>, each opened and checked on {UPDATED}.</li>
-<li>Statute text is checked on the official legislature sites: azleg.gov for Arizona, leg.state.nv.us for Nevada, leg.state.fl.us for Florida and leginfo.legislature.ca.gov for California, app.leg.wa.gov for Washington legislature.idaho.gov for Idaho and mca.legmt.gov for Montana, wyoleg.gov for Wyoming, akleg.gov for Alaska and lrb.hawaii.gov for the Hawaii Constitution (the Hawaii Revised Statutes site refused automated requests, so a Justia copy of the statutes was used for Hawaii and is marked as such in the records), and statutes.capitol.texas.gov for Texas (the older Revised Civil Statutes are not on that site) and oscn.net for Oklahoma (some individual section pages could not be located by the checker, so those sections were read through the OSCN section lists or a labelled Justia copy), and ksrevisor.gov and kslegislature.gov for Kansas, and sdlegislature.gov for South Dakota, and nebraskalegislature.gov for Nebraska, and ndlegis.gov for North Dakota, and revisor.mn.gov for Minnesota (the Minnesota Judicial Branch website, mncourts.gov, answered automated requests with an access-denied status, HTTP 403, so it was not used and court opinions were read on CourtListener) (for California, the Legislature's official bulk code data was used where the website did not respond to automated checks).</li>
+<li>Statute text is checked on the official legislature sites: azleg.gov for Arizona, leg.state.nv.us for Nevada, leg.state.fl.us for Florida and leginfo.legislature.ca.gov for California, app.leg.wa.gov for Washington legislature.idaho.gov for Idaho and mca.legmt.gov for Montana, wyoleg.gov for Wyoming, akleg.gov for Alaska and lrb.hawaii.gov for the Hawaii Constitution (the Hawaii Revised Statutes site refused automated requests, so a Justia copy of the statutes was used for Hawaii and is marked as such in the records), and statutes.capitol.texas.gov for Texas (the older Revised Civil Statutes are not on that site) and oscn.net for Oklahoma (some individual section pages could not be located by the checker, so those sections were read through the OSCN section lists or a labelled Justia copy), and ksrevisor.gov and kslegislature.gov for Kansas, and sdlegislature.gov for South Dakota, and nebraskalegislature.gov for Nebraska, and ndlegis.gov for North Dakota, and revisor.mn.gov for Minnesota (the Minnesota Judicial Branch website, mncourts.gov, answered automated requests with an access-denied status, HTTP 403, so it was not used and court opinions were read on CourtListener), and legis.iowa.gov for Iowa (CourtListener answered automated requests with an HTTP 202 challenge page and Justia answered with HTTP 403, so neither was used for Iowa; Iowa Supreme Court opinions were read on the Iowa Judicial Branch site, iowacourts.gov, and in the Caselaw Access Project archive at static.case.law, and U.S. Supreme Court opinions were read on Cornell LII) (for California, the Legislature's official bulk code data was used where the website did not respond to automated checks).</li>
 <li>Plain-English summaries were drafted with AI assistance and checked against the opinions.</li>
-<li>Records are kept in one file per state (cases.csv for Arizona, nevada-cases.csv for Nevada, florida-cases.csv for Florida, california-cases.csv for California, washington-cases.csv for Washington, idaho-cases.csv for Idaho, montana-cases.csv for Montana, wyoming-cases.csv for Wyoming, alaska-cases.csv for Alaska, hawaii-cases.csv for Hawaii, texas-cases.csv for Texas, oklahoma-cases.csv for Oklahoma, kansas-cases.csv for Kansas, south-dakota-cases.csv for South Dakota, nebraska-cases.csv for Nebraska, north-dakota-cases.csv for North Dakota, minnesota-cases.csv for Minnesota), and the site pages and the combined <a href="../data/cases.csv">data download</a> are generated from them.</li>
+<li>Records are kept in one file per state (cases.csv for Arizona, nevada-cases.csv for Nevada, florida-cases.csv for Florida, california-cases.csv for California, washington-cases.csv for Washington, idaho-cases.csv for Idaho, montana-cases.csv for Montana, wyoming-cases.csv for Wyoming, alaska-cases.csv for Alaska, hawaii-cases.csv for Hawaii, texas-cases.csv for Texas, oklahoma-cases.csv for Oklahoma, kansas-cases.csv for Kansas, south-dakota-cases.csv for South Dakota, nebraska-cases.csv for Nebraska, north-dakota-cases.csv for North Dakota, minnesota-cases.csv for Minnesota, iowa-cases.csv for Iowa), and the site pages and the combined <a href="../data/cases.csv">data download</a> are generated from them.</li>
 <li>Corrections are published on the <a href="../corrections/index.html">corrections page</a>.</li>
 </ul>
 <h2 style="margin-top:28px">Legal entity status</h2>
