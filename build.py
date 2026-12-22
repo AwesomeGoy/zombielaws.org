@@ -254,6 +254,48 @@ NAV = [("states", "states/index.html", "States"), ("graveyard", "graveyard/index
        ("about", "about/index.html", "About")]
 STATE_KEYS = set(i["slug"] for i in STATE_INFO.values())
 
+# Homepage JSON-LD (structured data), added 2026-12-21 for AEO
+HOME_LD = '''<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://zombielaws.org/#website",
+      "name": "ZombieLaws.org",
+      "alternateName": "The National Legal Transparency Project",
+      "url": "https://zombielaws.org/",
+      "description": "Dead laws. Live consequences. Investigating the difference between written law and enforceable law across all 50 states.",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://zombielaws.org/#dataset",
+      "name": "ZombieLaws.org court-ruling records",
+      "description": "Records of laws that courts struck down, partly struck down or blocked, checked against court opinions and orders, including laws whose invalidated wording is still published in official state text.",
+      "url": "https://zombielaws.org/",
+      "isPartOf": {
+        "@id": "https://zombielaws.org/#website"
+      },
+      "spatialCoverage": "United States",
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://zombielaws.org/data/cases.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://zombielaws.org/data/cases.json"
+        }
+      ]
+    }
+  ]
+}
+</script>
+'''
+
 def page(path, key, title, desc, body, js=False):
     depth = path.count("/")
     page_url = SITE + (path[: -len("index.html")] if path.endswith("index.html") else path)
@@ -283,7 +325,7 @@ def page(path, key, title, desc, body, js=False):
 <meta name="twitter:description" content="{e(desc)}">
 <meta name="twitter:image" content="https://zombielaws.org/og-image.png">
 <meta name="twitter:image:alt" content="{OG_ALT}">
-<link rel="stylesheet" href="{root}assets/zombielaws.css">
+{(HOME_LD if path == "index.html" else "")}<link rel="stylesheet" href="{root}assets/zombielaws.css">
 </head>
 <body id="top" tabindex="-1">
 <a class="skip" href="#main">Skip to the content</a>
@@ -474,7 +516,7 @@ home = f'''<div class="hero">
 <section>
 <div class="wrap">{NOTE}</div>
 </section>'''
-page("index.html", "home", "ZombieLaws.org | The National Legal Transparency Project", "Dead laws. Live consequences. Investigating the difference between written law and enforceable law across all 50 states. Initial investigations: Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma, Kansas, South Dakota, Nebraska, North Dakota, Minnesota, Iowa, Missouri, Wisconsin, Illinois, Michigan, Indiana, Kentucky and Ohio.", home, js=True)
+page("index.html", "home", "ZombieLaws.org | The National Legal Transparency Project", "Dead laws. Live consequences. Investigating the difference between written law and enforceable law across all 50 states.", home, js=True)
 
 # ================= STATES
 STATES = "Alabama Alaska Arizona Arkansas California Colorado Connecticut Delaware Florida Georgia Hawaii Idaho Illinois Indiana Iowa Kansas Kentucky Louisiana Maine Maryland Massachusetts Michigan Minnesota Mississippi Missouri Montana Nebraska Nevada New-Hampshire New-Jersey New-Mexico New-York North-Carolina North-Dakota Ohio Oklahoma Oregon Pennsylvania Rhode-Island South-Carolina South-Dakota Tennessee Texas Utah Vermont Virginia Washington West-Virginia Wisconsin Wyoming".split()
