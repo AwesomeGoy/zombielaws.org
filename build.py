@@ -7,10 +7,10 @@ from collections import Counter, OrderedDict
 from urllib.parse import urlparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SOURCES = [("Arizona", os.path.join(HERE, "..", "cases.csv")), ("Nevada", os.path.join(HERE, "..", "nevada-cases.csv")), ("Florida", os.path.join(HERE, "..", "florida-cases.csv")), ("California", os.path.join(HERE, "..", "california-cases.csv")), ("Washington", os.path.join(HERE, "..", "washington-cases.csv")), ("Idaho", os.path.join(HERE, "..", "idaho-cases.csv")), ("Montana", os.path.join(HERE, "..", "montana-cases.csv")), ("Wyoming", os.path.join(HERE, "..", "wyoming-cases.csv")), ("Alaska", os.path.join(HERE, "..", "alaska-cases.csv")), ("Hawaii", os.path.join(HERE, "..", "hawaii-cases.csv")), ("Texas", os.path.join(HERE, "..", "texas-cases.csv")), ("Oklahoma", os.path.join(HERE, "..", "oklahoma-cases.csv")), ("Kansas", os.path.join(HERE, "..", "kansas-cases.csv")), ("South Dakota", os.path.join(HERE, "..", "south-dakota-cases.csv")), ("Nebraska", os.path.join(HERE, "..", "nebraska-cases.csv")), ("North Dakota", os.path.join(HERE, "..", "north-dakota-cases.csv")), ("Minnesota", os.path.join(HERE, "..", "minnesota-cases.csv")), ("Iowa", os.path.join(HERE, "..", "iowa-cases.csv")), ("Missouri", os.path.join(HERE, "..", "missouri-cases.csv")), ("Wisconsin", os.path.join(HERE, "..", "wisconsin-cases.csv")), ("Illinois", os.path.join(HERE, "..", "illinois-cases.csv")), ("Michigan", os.path.join(HERE, "..", "michigan-cases.csv")), ("Indiana", os.path.join(HERE, "..", "indiana-cases.csv")), ("Kentucky", os.path.join(HERE, "..", "kentucky-cases.csv")), ("Ohio", os.path.join(HERE, "..", "ohio-cases.csv"))]
+SOURCES = [("Arizona", os.path.join(HERE, "..", "cases.csv")), ("Nevada", os.path.join(HERE, "..", "nevada-cases.csv")), ("Florida", os.path.join(HERE, "..", "florida-cases.csv")), ("California", os.path.join(HERE, "..", "california-cases.csv")), ("Washington", os.path.join(HERE, "..", "washington-cases.csv")), ("Idaho", os.path.join(HERE, "..", "idaho-cases.csv")), ("Montana", os.path.join(HERE, "..", "montana-cases.csv")), ("Wyoming", os.path.join(HERE, "..", "wyoming-cases.csv")), ("Alaska", os.path.join(HERE, "..", "alaska-cases.csv")), ("Hawaii", os.path.join(HERE, "..", "hawaii-cases.csv")), ("Texas", os.path.join(HERE, "..", "texas-cases.csv")), ("Oklahoma", os.path.join(HERE, "..", "oklahoma-cases.csv")), ("Kansas", os.path.join(HERE, "..", "kansas-cases.csv")), ("South Dakota", os.path.join(HERE, "..", "south-dakota-cases.csv")), ("Nebraska", os.path.join(HERE, "..", "nebraska-cases.csv")), ("North Dakota", os.path.join(HERE, "..", "north-dakota-cases.csv")), ("Minnesota", os.path.join(HERE, "..", "minnesota-cases.csv")), ("Iowa", os.path.join(HERE, "..", "iowa-cases.csv")), ("Missouri", os.path.join(HERE, "..", "missouri-cases.csv")), ("Wisconsin", os.path.join(HERE, "..", "wisconsin-cases.csv")), ("Illinois", os.path.join(HERE, "..", "illinois-cases.csv")), ("Michigan", os.path.join(HERE, "..", "michigan-cases.csv")), ("Indiana", os.path.join(HERE, "..", "indiana-cases.csv")), ("Kentucky", os.path.join(HERE, "..", "kentucky-cases.csv")), ("Ohio", os.path.join(HERE, "..", "ohio-cases.csv")), ("Alabama", os.path.join(HERE, "..", "alabama-cases.csv")), ("Arkansas", os.path.join(HERE, "..", "arkansas-cases.csv")), ("Colorado", os.path.join(HERE, "..", "colorado-cases.csv")), ("Connecticut", os.path.join(HERE, "..", "connecticut-cases.csv")), ("Delaware", os.path.join(HERE, "..", "delaware-cases.csv")), ("Georgia", os.path.join(HERE, "..", "georgia-cases.csv")), ("Louisiana", os.path.join(HERE, "..", "louisiana-cases.csv")), ("Maine", os.path.join(HERE, "..", "maine-cases.csv")), ("Maryland", os.path.join(HERE, "..", "maryland-cases.csv")), ("Massachusetts", os.path.join(HERE, "..", "massachusetts-cases.csv")), ("Mississippi", os.path.join(HERE, "..", "mississippi-cases.csv")), ("New Hampshire", os.path.join(HERE, "..", "new-hampshire-cases.csv")), ("New Jersey", os.path.join(HERE, "..", "new-jersey-cases.csv"))]
 UPDATED = "December 15, 2026"
 SITE = "https://zombielaws.org/"
-OG_ALT = "ZombieLaws.org. Dead laws. Live consequences. 25 states: 282 court rulings, checked against primary sources"
+OG_ALT = "ZombieLaws.org. Dead laws. Live consequences. 38 states: 358 court rulings, checked against primary sources"
 rows = []
 for st, path in SOURCES:
     with open(path, newline="", encoding="utf-8") as f:
@@ -245,6 +245,126 @@ STATE_INFO = OrderedDict([
              ("Minnesota State Law Library", "State of Minnesota (court opinions and legal research)", "https://mn.gov/law-library/")],
    law_word="Minnesota statutes and constitutional provisions",
    explain="There is no official count of Minnesota laws. Minnesota's statutes are collected in Minnesota Statutes (Minn. Stat.), published by the Office of the Revisor of Statutes and organized by numbered chapters (for example Chapter 609, Criminal Code, and Chapter 211B, Fair Campaign Practices), alongside the Minnesota Constitution. The Revisor also keeps a table of sections that courts have declared unconstitutional or preempted, and prints a note under some sections. Sections are added, amended and repealed every session. The Minnesota Judicial Branch website (mncourts.gov) returned an access-denied response to automated requests, so court opinions in these records were read on CourtListener. Federal cases about Minnesota law go to the U.S. Court of Appeals for the Eighth Circuit.")),
+  ('Alabama', dict(slug='alabama', code='Ala. Code', site='alison.legislature.state.al.us', kicker='Initial state investigation',
+   h1="Alabama Laws: What's on the Books and What Courts Struck Down",
+   official=[
+             ('Code of Alabama', 'Alabama Legislature', 'https://alison.legislature.state.al.us/code-of-alabama'),
+             ('Constitution of Alabama 2022', 'Alabama Legislature', 'https://alison.legislature.state.al.us/constitution'),
+             ('2025 Code of Alabama (mirror)', 'Justia', 'https://law.justia.com/codes/alabama/'),
+             ],
+   law_word='Alabama statutes and constitutional provisions',
+   explain="There is no official count of Alabama laws. Alabama's statutes are collected in the Code of Alabama, organized into titles, chapters and sections, alongside the Constitution of Alabama of 2022. Sections are added, amended, renumbered and repealed every session. Federal cases about Alabama law go to the U.S. Court of Appeals for the Eleventh Circuit.")),
+  ('Arkansas', dict(slug='arkansas', code='Ark. Code', site='arkleg.state.ar.us', kicker='Initial state investigation',
+   h1="Arkansas Laws: What's on the Books and What Courts Struck Down",
+   official=[
+             ('Arkansas Law (Arkansas Code and Constitution)', 'Arkansas General Assembly', 'https://www.arkleg.state.ar.us/ArkansasLaw'),
+             ('Arkansas Code of 1987 (public mirror)', 'Justia', 'https://law.justia.com/codes/arkansas/'),
+             ('Arkansas Constitution (public mirror)', 'Justia', 'https://law.justia.com/constitution/arkansas/'),
+             ],
+   law_word='Arkansas statutes and constitutional provisions',
+   explain="There is no official count of Arkansas laws. Arkansas's statutes are collected in the Arkansas Code of 1987, organized by title, chapter and section (for example Ark. Code 16-55-208), alongside the Arkansas Constitution of 1874 and its amendments. The General Assembly's Arkansas Law page links the official code on a LexisNexis portal that blocks automated checks, so the code and constitution text in these records was read on Justia's free public mirror. Federal cases about Arkansas law go to the U.S. Court of Appeals for the Eighth Circuit.")),
+  ('Colorado', dict(slug='colorado', code='C.R.S.', site='leg.colorado.gov', kicker='Initial state investigation',
+   h1="Colorado Laws: What's on the Books and What Courts Struck Down",
+   official=[
+             ('Colorado Revised Statutes (2026 title PDFs)', 'Office of Legislative Legal Services, Colorado General Assembly', 'https://content.leg.colorado.gov/agencies/office-legislative-legal-services/2026-crs-titles-download'),
+             ('Colorado Constitution (2026 CRS title 00 PDF)', 'Office of Legislative Legal Services, Colorado General Assembly', 'https://olls.info/crs/crs2026-title-00.pdf'),
+             ('Colorado Revised Statutes', 'Colorado General Assembly', 'https://leg.colorado.gov/laws/colorado-revised-statutes'),
+             ('Colorado Supreme Court opinions', 'Colorado Judicial Branch', 'https://www.coloradojudicial.gov/supreme-court/opinions'),
+             ],
+   law_word='Colorado statutes, initiatives and constitutional provisions',
+   explain="There is no official count of Colorado laws. Colorado's statutes are collected in the Colorado Revised Statutes (C.R.S.), organized into titles, articles, parts and sections, alongside the Colorado Constitution and laws adopted by voter initiative. The General Assembly's online statutes are hosted by LexisNexis, so the official 2026 Colorado Revised Statutes PDFs published by the Office of Legislative Legal Services were used instead; title 00 of that set is the Colorado Constitution. The official text adds editor's notes when a court has declared a provision unconstitutional, such as the notes under Article II, section 30b and several sections of Article XXVIII. Federal cases about Colorado law go to the U.S. Court of Appeals for the Tenth Circuit.")),
+  ('Connecticut', dict(slug='connecticut', code='Conn. Gen. Stat.', site='cga.ct.gov', kicker='Initial state investigation',
+   h1="Connecticut Laws: What's on the Books and What Courts Struck Down",
+   official=[
+             ('Connecticut General Statutes', 'Connecticut General Assembly', 'https://www.cga.ct.gov/current/pub/titles.htm'),
+             ('Constitution of the State of Connecticut', 'Connecticut General Assembly', 'https://www.cga.ct.gov/asp/content/constitutions/ctconstitution.htm'),
+             ('Connecticut Supreme Court opinions', 'Connecticut Judicial Branch', 'https://www.jud.ct.gov/external/supapp/'),
+             ],
+   law_word='Connecticut statutes and constitutional provisions',
+   explain='There is no official count of Connecticut laws. The Connecticut General Statutes are organized into titles, chapters and sections that are amended, transferred and repealed every session, and the official chapter pages carry history notes that record when wording was deleted. Federal cases about Connecticut law go to the U.S. Court of Appeals for the Second Circuit.')),
+  ('Delaware', dict(slug='delaware', code='Del. C.', site='delcode.delaware.gov', kicker='Initial state investigation',
+   h1="Delaware Laws: What's on the Books and What Courts Struck Down",
+   official=[
+             ('Delaware Code Online', 'Delaware General Assembly', 'https://delcode.delaware.gov/'),
+             ('Constitution of the State of Delaware (PDF)', 'Delaware General Assembly', 'https://delcode.delaware.gov/constitution/constitution.pdf'),
+             ('Delaware court opinions', 'Delaware Courts', 'https://courts.delaware.gov/opinions/'),
+             ],
+   law_word='Delaware statutes and constitutional provisions',
+   explain="There is no official count of Delaware laws. Delaware's statutes are collected in the Delaware Code, published by the General Assembly on delcode.delaware.gov and organized by title, chapter and section (for example 29 Del. C. sec. 10003), alongside the Constitution of the State of Delaware. Some sections carry bracketed notes about court rulings, such as the notes under 10 Del. C. secs. 5401 to 5403 citing Evans v. State. Statutes are changed by numbered chapters of the Laws of Delaware every session. The Delaware courts website rejected some automated requests, so opinions were read in the Caselaw Access Project archive, on Justia, or on the federal court site. Federal cases about Delaware law go to the U.S. Court of Appeals for the Third Circuit.")),
+  ('Georgia', dict(slug='georgia', code='O.C.G.A.', site='legis.ga.gov', kicker='Initial state investigation',
+   h1="Georgia Laws: What's on the Books and What Courts Struck Down",
+   official=[
+             ('Official Code of Georgia Annotated', 'Georgia General Assembly (public access via LexisNexis)', 'https://www.legis.ga.gov/'),
+             ('2025 Georgia Code (mirror)', 'Justia', 'https://law.justia.com/codes/georgia/'),
+             ('Georgia Constitution', 'Justia', 'https://law.justia.com/constitution/georgia/'),
+             ('Supreme Court of Georgia opinions', 'Supreme Court of Georgia', 'https://www.gasupreme.us/'),
+             ],
+   law_word='Georgia statutes and constitutional provisions',
+   explain="There is no official count of Georgia laws. Georgia's statutes are collected in the Official Code of Georgia Annotated (O.C.G.A.), organized into titles, chapters and sections, alongside the Georgia Constitution and laws adopted by constitutional amendment. Sections are added, amended, renumbered and repealed every session. Federal cases about Georgia law go to the U.S. Court of Appeals for the Eleventh Circuit.")),
+  ('Louisiana', dict(slug='louisiana', code='La. R.S.', site='legis.la.gov', kicker='Initial state investigation',
+   h1="Louisiana Laws: What's on the Books and What Courts Struck Down",
+   official=[
+             ('Louisiana Laws (Revised Statutes, Civil Code and Constitution)', 'Louisiana State Legislature', 'https://www.legis.la.gov/legis/Laws_Toc.aspx'),
+             ('Unconstitutional Statutes Biennial Report (2024)', 'Louisiana State Law Institute', 'https://lsli.org/files/reports/2024/2024%20Unconstitutional%20Statutes%20Biennial%20Report.pdf'),
+             ('Louisiana Supreme Court opinions', 'Supreme Court of Louisiana', 'https://www.lasc.org/'),
+             ],
+   law_word='Louisiana statutes, Civil Code articles and constitutional provisions',
+   explain="There is no official count of Louisiana laws. Louisiana's statutes are collected in the Louisiana Revised Statutes (La. R.S.), organized by title and section (for example R.S. 14:106.1), alongside the Louisiana Civil Code, the Codes of Civil and Criminal Procedure, and the Louisiana Constitution of 1974, all published by the Legislature on legis.la.gov. Some sections carry a note that the provision was held unconstitutional or was included in the Unconstitutional Statutes Biennial Report that the Louisiana State Law Institute prepares for the Legislature. Federal cases about Louisiana law go to the U.S. Court of Appeals for the Fifth Circuit.")),
+  ('Maine', dict(slug='maine', code='M.R.S.', site='legislature.maine.gov', kicker='Initial state investigation',
+   h1="Maine Laws: What's on the Books and What Courts Struck Down",
+   official=[
+             ('Maine Revised Statutes', 'Maine Legislature', 'https://legislature.maine.gov/statutes/'),
+             ('Maine Statutes Ruled Unconstitutional', 'Maine Legislature, Revisor of Statutes', 'https://legislature.maine.gov/statutes/'),
+             ('Maine Supreme Judicial Court opinions', 'Maine Judicial Branch', 'https://www.courts.maine.gov/courts/sjc/opinions.html'),
+             ],
+   law_word='Maine statutes and constitutional provisions',
+   explain="There is no official count of Maine laws. The Maine Revised Statutes are organized into titles, chapters and sections, and each section carries a history showing when parts were amended or repealed. The Maine Legislature's Revisor of Statutes publishes a list of Maine statutes ruled unconstitutional. Federal cases about Maine law go to the U.S. Court of Appeals for the First Circuit.")),
+  ('Maryland', dict(slug='maryland', code='Md. Code', site='mgaleg.maryland.gov', kicker='Initial state investigation',
+   h1="Maryland Laws: What's on the Books and What Courts Struck Down",
+   official=[
+             ('Maryland Code and Constitution', 'Maryland General Assembly', 'https://mgaleg.maryland.gov/mgawebsite/Laws/Statutes'),
+             ('Maryland Declaration of Rights, art. 37', 'Maryland General Assembly', 'https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=c0&section=37&enactments=false'),
+             ('Maryland appellate opinions', 'Maryland Courts', 'https://www.mdcourts.gov/opinions/opinions'),
+             ],
+   law_word='Maryland statutes and constitutional provisions',
+   explain="There is no official count of Maryland laws. Maryland's statutes are collected in the Code of Maryland, published by the General Assembly on mgaleg.maryland.gov and organized into named articles, such as Tax-General, Health-General and Real Property, alongside the Maryland Constitution, which begins with the Declaration of Rights. Maryland's highest court was called the Court of Appeals of Maryland until 2022 and is now the Supreme Court of Maryland. The Maryland Courts website returned a bot-check page to automated requests, so state opinions in these records were read in the Caselaw Access Project archive. Federal cases about Maryland law go to the U.S. Court of Appeals for the Fourth Circuit.")),
+  ('Massachusetts', dict(slug='massachusetts', code='G. L.', site='malegislature.gov', kicker='Initial state investigation',
+   h1="Massachusetts Laws: What's on the Books and What Courts Struck Down",
+   official=[
+             ('Massachusetts General Laws', 'Massachusetts General Court', 'https://malegislature.gov/Laws/GeneralLaws'),
+             ('Massachusetts Session Laws', 'Massachusetts General Court', 'https://malegislature.gov/Laws/SessionLaws/Acts'),
+             ('Constitution of the Commonwealth of Massachusetts', 'Massachusetts General Court', 'https://malegislature.gov/Laws/Constitution'),
+             ],
+   law_word='Massachusetts statutes and constitutional provisions',
+   explain='There is no official count of Massachusetts laws. The Massachusetts General Laws are organized into parts, titles, chapters and sections, and chapter listings note sections that were repealed. Federal cases about Massachusetts law go to the U.S. Court of Appeals for the First Circuit.')),
+  ('Mississippi', dict(slug='mississippi', code='Miss. Code', site='legislature.ms.gov', kicker='Initial state investigation',
+   h1="Mississippi Laws: What's on the Books and What Courts Struck Down",
+   official=[
+             ('Mississippi Legislature', 'State of Mississippi', 'https://www.legislature.ms.gov/'),
+             ('Mississippi Code of 1972 (public mirror)', 'Justia', 'https://law.justia.com/codes/mississippi/'),
+             ('Constitution of the State of Mississippi', 'Mississippi Secretary of State', 'https://www.sos.ms.gov/content/documents/ed_pubs/pubs/Mississippi_Constitution.pdf'),
+             ],
+   law_word='Mississippi statutes and constitutional provisions',
+   explain="There is no official count of Mississippi laws. Mississippi's statutes are collected in the Mississippi Code of 1972, organized by title, chapter and section (for example Miss. Code 93-1-1), alongside the Mississippi Constitution of 1890, which the Secretary of State publishes as an annotated PDF. The Legislature's official code link goes to a LexisNexis portal, so the code text in these records was read on Justia's free public mirror. Federal cases about Mississippi law go to the U.S. Court of Appeals for the Fifth Circuit.")),
+  ('New Hampshire', dict(slug='new-hampshire', code='RSA', site='gc.nh.gov', kicker='Initial state investigation',
+   h1="New Hampshire Laws: What's on the Books and What Courts Struck Down",
+   official=[
+             ('New Hampshire Revised Statutes Annotated (RSA)', 'New Hampshire General Court', 'https://gc.nh.gov/rsa/html/nhtoc.htm'),
+             ('New Hampshire Constitution', 'New Hampshire General Court', 'https://gc.nh.gov/constitution/constitution.aspx'),
+             ('New Hampshire Supreme Court opinions', 'New Hampshire Judicial Branch', 'https://www.courts.nh.gov/our-courts/supreme-court/orders-and-opinions'),
+             ],
+   law_word='New Hampshire statutes and constitutional provisions',
+   explain='There is no official count of New Hampshire laws. The New Hampshire Revised Statutes Annotated are organized into titles, chapters and sections, and chapter tables of contents note repealed sections. Federal cases about New Hampshire law go to the U.S. Court of Appeals for the First Circuit.')),
+  ('New Jersey', dict(slug='new-jersey', code='N.J.S.A.', site='njleg.state.nj.us', kicker='Initial state investigation',
+   h1="New Jersey Laws: What's on the Books and What Courts Struck Down",
+   official=[
+             ('New Jersey Statutes (official)', 'New Jersey Legislature', 'https://lis.njleg.state.nj.us/nxt/gateway.dll?f=templates&fn=default.htm'),
+             ('New Jersey Revised Statutes (public mirror)', 'Justia', 'https://law.justia.com/codes/new-jersey/'),
+             ('New Jersey Constitution', 'New Jersey Legislature', 'https://www.njleg.state.nj.us/constitution'),
+             ('New Jersey Courts opinions', 'New Jersey Courts', 'https://www.njcourts.gov/courts/supreme-court'),
+             ],
+   law_word='New Jersey statutes and constitutional provisions',
+   explain="There is no official count of New Jersey laws. New Jersey's statutes are collected in the New Jersey Statutes Annotated (N.J.S.A.), organized into titles, chapters and sections (for example N.J.S.A. 30:4D-6.1), alongside the New Jersey Constitution of 1947. The official statutes portal of the New Jersey Legislature is a JavaScript application, so the statute text in these records was read on Justia's free public mirror of the 2025 New Jersey Revised Statutes, and New Jersey Supreme Court opinions were read in the Caselaw Access Project archive. Federal cases about New Jersey law go to the U.S. Court of Appeals for the Third Circuit.")),
 ])
 def official_list(st):
     return '<ul class="sources">' + "".join('<li><a href="%s">%s<small>%s</small></a></li>' % (e(u), e(t), e(s)) for t, s, u in STATE_INFO[st]["official"]) + "</ul>"
@@ -441,8 +561,8 @@ tax_g = "".join("<dt>%s</dt><dd>%s</dd>" % (e(k), e(d)) for k, _, d in GCLASSES)
 
 # ================= HOME
 phases = '''<ul class="phases">
-<li><b>Phase 1: Initial states</b><span class="tag live">In progress</span><br>Arizona (the pilot), Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma, Kansas, South Dakota, Nebraska, North Dakota, Minnesota, Iowa, Missouri, Wisconsin, Illinois, Michigan, Indiana, Kentucky and Ohio: set up the site, the research method, the outcome categories and the data structure.</li>
-<li><b>Phase 2: Southwest</b><span class="tag">Planned</span><br>New Mexico, Utah and Colorado, to test the method against different state legal systems.</li>
+<li><b>Phase 1: Initial states</b><span class="tag live">In progress</span><br>Arizona (the pilot), Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma, Kansas, South Dakota, Nebraska, North Dakota, Minnesota, Iowa, Missouri, Wisconsin, Illinois, Michigan, Indiana, Kentucky, Ohio, Alabama, Arkansas, Colorado, Connecticut, Delaware, Georgia, Louisiana, Maine, Maryland, Massachusetts, Mississippi, New Hampshire and New Jersey: set up the site, the research method, the outcome categories and the data structure.</li>
+<li><b>Phase 2: Southwest</b><span class="tag">Planned</span><br>New Mexico and Utah, to test the method against different state legal systems.</li>
 <li><b>Phase 3: National</b><span class="tag">Planned</span><br>The remaining states, using the same research framework.</li>
 <li><b>Phase 4: Continuous monitoring</b><span class="tag">Planned</span><br>Tracking amendments, repeals, court decisions and appeals that affect existing records.</li>
 </ul>
@@ -526,7 +646,7 @@ LIVE_NOTE = {"Arizona": "Live. Pilot investigation. %d records." % nA, "Nevada":
 body = f'''<div class="hero"><div class="wrap">
 <p class="kicker">State directory</p>
 <h1>States</h1>
-<p class="lede">One investigation per state, built the same way. Arizona (the pilot), Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma, Kansas, South Dakota, Nebraska, North Dakota, Minnesota, Iowa, Missouri, Wisconsin, Illinois, Michigan, Indiana, Kentucky and Ohio are live. The other {50 - n_live} states have not been started.</p>
+<p class="lede">One investigation per state, built the same way. Arizona (the pilot), Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma, Kansas, South Dakota, Nebraska, North Dakota, Minnesota, Iowa, Missouri, Wisconsin, Illinois, Michigan, Indiana, Kentucky, Ohio, Alabama, Arkansas, Colorado, Connecticut, Delaware, Georgia, Louisiana, Maine, Maryland, Massachusetts, Mississippi, New Hampshire and New Jersey are live. The other {50 - n_live} states have not been started.</p>
 </div></div>
 <section aria-labelledby="h-dir">
 <div class="wrap">
@@ -537,7 +657,7 @@ body = f'''<div class="hero"><div class="wrap">
 <p class="meta" style="margin-top:16px">Statutes are organized differently in every state, so raw totals will not be compared across states until differences in organization and research coverage can be accounted for. Proposed phase 2 states are a suggestion only.</p>
 </div></section>
 <section><div class="wrap">{NOTE}</div></section>'''
-page("states/index.html", "states", "States | ZombieLaws.org", "Directory of the 50 states. Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma, Kansas, South Dakota, Nebraska, North Dakota, Minnesota, Iowa, Missouri, Wisconsin, Illinois, Michigan, Indiana, Kentucky and Ohio are live; the other states have not been started.", body, js=True)
+page("states/index.html", "states", "States | ZombieLaws.org", "Directory of the 50 states. Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma, Kansas, South Dakota, Nebraska, North Dakota, Minnesota, Iowa, Missouri, Wisconsin, Illinois, Michigan, Indiana, Kentucky, Ohio, Alabama, Arkansas, Colorado, Connecticut, Delaware, Georgia, Louisiana, Maine, Maryland, Massachusetts, Mississippi, New Hampshire and New Jersey are live; the other states have not been started.", body, js=True)
 
 # ================= STATE PAGES
 def stat(n, label, detail):
@@ -850,7 +970,7 @@ src = f'''<div class="hero"><div class="wrap">
 <p>All records are in one file: <a href="../data/cases.csv">cases.csv</a> or <a href="../data/cases.json">cases.json</a>.</p>
 {NOTE}
 </div></section>'''
-page("sources/index.html", "sources", "Sources | ZombieLaws.org", "Official sources for Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma, Kansas, South Dakota, Nebraska, North Dakota, Minnesota, Iowa, Missouri, Wisconsin, Illinois, Michigan, Indiana, Kentucky and Ohio law and the court sources behind each ZombieLaws.org record.", src)
+page("sources/index.html", "sources", "Sources | ZombieLaws.org", "Official sources for Arizona, Nevada, Florida, California, Washington, Idaho, Montana, Wyoming, Alaska, Hawaii, Texas, Oklahoma, Kansas, South Dakota, Nebraska, North Dakota, Minnesota, Iowa, Missouri, Wisconsin, Illinois, Michigan, Indiana, Kentucky, Ohio, Alabama, Arkansas, Colorado, Connecticut, Delaware, Georgia, Louisiana, Maine, Maryland, Massachusetts, Mississippi, New Hampshire and New Jersey law and the court sources behind each ZombieLaws.org record.", src)
 
 # ================= CORRECTIONS
 corr = f'''<div class="hero"><div class="wrap">
@@ -885,7 +1005,7 @@ about = f'''<div class="hero"><div class="wrap">
 <li>Court decisions come from opinions and orders listed on the <a href="../sources/index.html">sources page</a>, each opened and checked on {UPDATED}.</li>
 <li>Statute text is checked on the official legislature sites: azleg.gov for Arizona, leg.state.nv.us for Nevada, leg.state.fl.us for Florida and leginfo.legislature.ca.gov for California, app.leg.wa.gov for Washington legislature.idaho.gov for Idaho and mca.legmt.gov for Montana, wyoleg.gov for Wyoming, akleg.gov for Alaska and lrb.hawaii.gov for the Hawaii Constitution (the Hawaii Revised Statutes site refused automated requests, so a Justia copy of the statutes was used for Hawaii and is marked as such in the records), and statutes.capitol.texas.gov for Texas (the older Revised Civil Statutes are not on that site) and oscn.net for Oklahoma (some individual section pages could not be located by the checker, so those sections were read through the OSCN section lists or a labelled Justia copy), and ksrevisor.gov and kslegislature.gov for Kansas, and sdlegislature.gov for South Dakota, and nebraskalegislature.gov for Nebraska, and ndlegis.gov for North Dakota, and revisor.mn.gov for Minnesota (the Minnesota Judicial Branch website, mncourts.gov, answered automated requests with an access-denied status, HTTP 403, so it was not used and court opinions were read on CourtListener), and legis.iowa.gov for Iowa (CourtListener answered automated requests with an HTTP 202 challenge page and Justia answered with HTTP 403, so neither was used for Iowa; Iowa Supreme Court opinions were read on the Iowa Judicial Branch site, iowacourts.gov, and in the Caselaw Access Project archive at static.case.law, and U.S. Supreme Court opinions were read on Cornell LII), and revisor.mo.gov for Missouri (CourtListener answered automated requests with an HTTP 202 challenge page and Justia answered with HTTP 403, so neither was used directly for Missouri; the Missouri Supreme Court opinion in Watts was read on the Missouri courts site, courts.mo.gov, and the Weinschenk opinion in the Caselaw Access Project archive at static.case.law; one other courts.mo.gov page returned a bot-check page, so no official-site copy of the 2020 Priorities USA opinion was found, and that opinion was read in the copy published by Justia through a general web reader; the circuit-court judgments in Barrier and State v. Florida were read in copies published by third parties and the federal order in Lawson v. Kelly on govinfo.gov, and U.S. Supreme Court opinions were read on Cornell LII. Missouri Case.net (courts.mo.gov/casenet) returned HTTP 403 to the automated browser with a notice prohibiting automated access, so it was not used.), and docs.legis.wisconsin.gov for Wisconsin (Wisconsin Supreme Court opinions were read on the court system site, wicourts.gov, the federal Wolf v. Walker decision on govinfo.gov, and the U.S. Supreme Court order list on supremecourt.gov; a Seventh Circuit opinion link returned an empty file, so the appellate affirmance is taken from the editorial note in the official Wisconsin Constitution), and ilga.gov for Illinois (Illinois Supreme Court opinions were read on the Illinois courts site, illinoiscourts.gov, except Best v. Taylor Machine Works, read in the Caselaw Access Project archive at static.case.law because no official-site copy was found, and U.S. Supreme Court opinions were read on Cornell LII; ilga.gov did not complete connections from the command-line tool, so its statute and Public Act pages were read through a general web reader), and legislature.mi.gov for Michigan (the Mothering Justice opinion was read on the Michigan courts site, courts.michigan.gov; the Blank, Boomer and Lockridge opinions were read in the Caselaw Access Project archive at static.case.law because no official-site copies were located; Obergefell was read in the U.S. Reports on govinfo.gov and Butler on Cornell LII), and iga.in.gov for Indiana (the Baskin and Doe opinions were read on the Seventh Circuit site, ca7.uscourts.gov; Communist Party of Indiana v. Whitcomb was read on Cornell LII; the 2013 enrolled acts were read in the Indiana General Assembly archives at archive.iga.in.gov), and apps.legislature.ky.gov for Kentucky (the ARKK, Bluegrass Trust and Cameron v. Johnson opinions were read on the Kentucky courts opinion site, opinions.kycourts.net; Bevin was read in the copy posted by the Kentucky Attorney General; the Foley and Musselman opinions were read in the Caselaw Access Project archive at static.case.law; Obergefell was read in the U.S. Reports on govinfo.gov), and codes.ohio.gov for Ohio (Ohio Supreme Court opinions were read on supremecourt.ohio.gov, except Morris v. Savoy and Johnson v. BP Chemicals, which were read in the Caselaw Access Project archive at static.case.law; U.S. Supreme Court opinions were read in the U.S. Reports on govinfo.gov; the Sixth Circuit opinion was read on opn.ca6.uscourts.gov) (for California, the Legislature's official bulk code data was used where the website did not respond to automated checks).</li>
 <li>Plain-English summaries were drafted with AI assistance and checked against the opinions.</li>
-<li>Records are kept in one file per state (cases.csv for Arizona, nevada-cases.csv for Nevada, florida-cases.csv for Florida, california-cases.csv for California, washington-cases.csv for Washington, idaho-cases.csv for Idaho, montana-cases.csv for Montana, wyoming-cases.csv for Wyoming, alaska-cases.csv for Alaska, hawaii-cases.csv for Hawaii, texas-cases.csv for Texas, oklahoma-cases.csv for Oklahoma, kansas-cases.csv for Kansas, south-dakota-cases.csv for South Dakota, nebraska-cases.csv for Nebraska, north-dakota-cases.csv for North Dakota, minnesota-cases.csv for Minnesota, iowa-cases.csv for Iowa, missouri-cases.csv for Missouri, wisconsin-cases.csv for Wisconsin, illinois-cases.csv for Illinois, michigan-cases.csv for Michigan, indiana-cases.csv for Indiana, kentucky-cases.csv for Kentucky, ohio-cases.csv for Ohio), and the site pages and the combined <a href="../data/cases.csv">data download</a> are generated from them.</li>
+<li>Records are kept in one file per state (cases.csv for Arizona, nevada-cases.csv for Nevada, florida-cases.csv for Florida, california-cases.csv for California, washington-cases.csv for Washington, idaho-cases.csv for Idaho, montana-cases.csv for Montana, wyoming-cases.csv for Wyoming, alaska-cases.csv for Alaska, hawaii-cases.csv for Hawaii, texas-cases.csv for Texas, oklahoma-cases.csv for Oklahoma, kansas-cases.csv for Kansas, south-dakota-cases.csv for South Dakota, nebraska-cases.csv for Nebraska, north-dakota-cases.csv for North Dakota, minnesota-cases.csv for Minnesota, iowa-cases.csv for Iowa, missouri-cases.csv for Missouri, wisconsin-cases.csv for Wisconsin, illinois-cases.csv for Illinois, michigan-cases.csv for Michigan, indiana-cases.csv for Indiana, kentucky-cases.csv for Kentucky, ohio-cases.csv for Ohio, alabama-cases.csv for Alabama, arkansas-cases.csv for Arkansas, colorado-cases.csv for Colorado, connecticut-cases.csv for Connecticut, delaware-cases.csv for Delaware, georgia-cases.csv for Georgia, louisiana-cases.csv for Louisiana, maine-cases.csv for Maine, maryland-cases.csv for Maryland, massachusetts-cases.csv for Massachusetts, mississippi-cases.csv for Mississippi, new-hampshire-cases.csv for New Hampshire, new-jersey-cases.csv for New Jersey), and the site pages and the combined <a href="../data/cases.csv">data download</a> are generated from them.</li>
 <li>Corrections are published on the <a href="../corrections/index.html">corrections page</a>.</li>
 </ul>
 <h2 style="margin-top:28px">Legal entity status</h2>

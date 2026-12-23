@@ -27,6 +27,19 @@
   <url><loc>https://zombielaws.org/states/missouri/</loc></url>
   <url><loc>https://zombielaws.org/states/iowa/</loc></url>
   <url><loc>https://zombielaws.org/states/minnesota/</loc></url>
+  <url><loc>https://zombielaws.org/states/alabama/</loc></url>
+  <url><loc>https://zombielaws.org/states/arkansas/</loc></url>
+  <url><loc>https://zombielaws.org/states/colorado/</loc></url>
+  <url><loc>https://zombielaws.org/states/connecticut/</loc></url>
+  <url><loc>https://zombielaws.org/states/delaware/</loc></url>
+  <url><loc>https://zombielaws.org/states/georgia/</loc></url>
+  <url><loc>https://zombielaws.org/states/louisiana/</loc></url>
+  <url><loc>https://zombielaws.org/states/maine/</loc></url>
+  <url><loc>https://zombielaws.org/states/maryland/</loc></url>
+  <url><loc>https://zombielaws.org/states/massachusetts/</loc></url>
+  <url><loc>https://zombielaws.org/states/mississippi/</loc></url>
+  <url><loc>https://zombielaws.org/states/new-hampshire/</loc></url>
+  <url><loc>https://zombielaws.org/states/new-jersey/</loc></url>
   <url><loc>https://zombielaws.org/graveyard/</loc></url>
   <url><loc>https://zombielaws.org/methodology/</loc></url>
   <url><loc>https://zombielaws.org/sources/</loc></url>
@@ -314,4 +327,80 @@
   <url><loc>https://zombielaws.org/records/zl-oh-010/</loc></url>
   <url><loc>https://zombielaws.org/records/zl-oh-011/</loc></url>
   <url><loc>https://zombielaws.org/records/zl-oh-012/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-al-001/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-al-002/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-al-003/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-al-004/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-al-005/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-al-006/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ar-001/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ar-002/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ar-003/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ar-004/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ar-005/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ar-006/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ar-007/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-co-001/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-co-002/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-co-003/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-co-004/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-co-005/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ct-001/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ct-002/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ct-003/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ct-004/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ct-005/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-de-001/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-de-002/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-de-003/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-de-004/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-de-005/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ga-001/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ga-002/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ga-003/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ga-004/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ga-005/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ga-006/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ga-007/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-la-001/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-la-002/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-la-003/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-la-004/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-la-005/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-la-006/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-la-007/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-la-008/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-me-001/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-me-002/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-me-003/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-me-004/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-md-001/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-md-002/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-md-003/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-md-004/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-md-005/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-md-006/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ma-001/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ma-002/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ma-003/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ma-004/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ma-005/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ma-006/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ms-001/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ms-002/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ms-003/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ms-004/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ms-005/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-ms-006/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-nh-001/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-nh-002/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-nh-003/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-nh-004/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-nh-005/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-nh-006/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-nj-001/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-nj-002/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-nj-003/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-nj-004/</loc></url>
+  <url><loc>https://zombielaws.org/records/zl-nj-005/</loc></url>
 </urlset>
