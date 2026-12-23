@@ -680,8 +680,7 @@ home = f'''<div class="hero">
 <a class="btn ghost" href="methodology/index.html">How we verify</a>
 </div>
 <ul class="counters" aria-label="Project coverage">
-<li><span class="n">50</span><span class="l">Target states</span></li>
-<li><span class="n">{n_live:02d}</span><span class="l">Initial states</span></li>
+<li><span class="n">{n_live}</span><span class="l">States live</span></li>
 <li><span class="n">{len(rows)}</span><span class="l">Court rulings</span></li>
 </ul>
 </div>
