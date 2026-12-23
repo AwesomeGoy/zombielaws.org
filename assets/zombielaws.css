@@ -48,7 +48,7 @@ h2{font-family:var(--head);font-weight:700;text-transform:uppercase;letter-spaci
 h3{font-family:var(--head);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:1.35rem;margin:0 0 6px;line-height:1.1}
 section{padding:34px 0;border-bottom:1px solid var(--line)}
 p,li{max-width:75ch}
-.counters{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 6px;padding:0;max-width:640px}
+.counters{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 6px;padding:0;max-width:440px}
 .counters li{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:3px;padding:10px 12px}
 .counters .n{display:block;font-family:var(--head);font-weight:800;font-size:clamp(2.2rem,9vw,3.6rem);line-height:1}
 .counters .l{display:block;font-family:var(--head);font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);font-size:.95rem}
