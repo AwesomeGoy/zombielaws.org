@@ -465,7 +465,7 @@ STATE_INFO = OrderedDict([
 def official_list(st):
     return '<ul class="sources">' + "".join('<li><a href="%s">%s<small>%s</small></a></li>' % (e(u), e(t), e(s)) for t, s, u in STATE_INFO[st]["official"]) + "</ul>"
 
-NAV = [("states", "states/index.html", "States"), ("graveyard", "graveyard/index.html", "Graveyard"),
+NAV = [("states", "states/index.html", "States"), ("search", "search.html", "Search"), ("graveyard", "graveyard/index.html", "Graveyard"),
        ("methodology", "methodology/index.html", "Methodology"), ("sources", "sources/index.html", "Sources"),
        ("about", "about/index.html", "About")]
 STATE_KEYS = set(i["slug"] for i in STATE_INFO.values())
@@ -1113,7 +1113,7 @@ page("about/index.html", "about", "About | ZombieLaws.org", "Methodology, data p
 print("built", N, "records;", dict(Counter(r["state"] for r in rows)), dict(cat), "graveyard:", dict(gcount), "enforcement:", dict(Counter(r["enforcement_status"] for r in rows)), "printed:", dict(Counter(printed(r) for r in rows)))
 
 # ================= ROBOTS AND SITEMAP
-PAGES = ["index.html", "states/index.html"] + ["states/%s/index.html" % i["slug"] for i in STATE_INFO.values()] + \
+PAGES = ["index.html", "search.html", "states/index.html"] + ["states/%s/index.html" % i["slug"] for i in STATE_INFO.values()] + \
         ["graveyard/index.html", "methodology/index.html", "sources/index.html", "corrections/index.html", "about/index.html"] + \
         ["records/%s/index.html" % r["record_id"].lower() for r in rows]
 for pg_ in PAGES: assert os.path.exists(os.path.join(HERE, pg_)), pg_

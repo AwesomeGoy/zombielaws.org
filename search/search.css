@@ -1,0 +1,52 @@
+/* ZombieLaws.org — Search page. Uses the site's own palette and type from assets/zombielaws.css. */
+.srch{padding-top:28px}
+.s-form{margin:0 0 1rem;max-width:860px}
+.s-label{display:block;font-family:var(--head);font-weight:700;font-size:1.35rem;letter-spacing:.04em;text-transform:uppercase;color:var(--bone);margin-bottom:.4rem}
+.s-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:stretch}
+.s-row input[type=search]{flex:1 1 16rem;min-width:0;width:auto;font-size:1.15rem;border:2px solid var(--green);background:var(--panel)}
+.s-row .btn{cursor:pointer;align-self:stretch}
+.s-help{margin:.7rem 0 0}
+
+.s-examples{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;margin:.6rem 0 1.1rem}
+.s-ex-label{font-family:var(--head);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+.s-examples ul{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0;max-width:none}
+.s-examples button{font:inherit;font-size:.98rem;color:var(--green);background:transparent;border:1px dashed var(--green);border-radius:3px;padding:.2rem .7rem;cursor:pointer;line-height:1.4;min-height:36px}
+.s-examples button:hover{color:var(--bone);border-color:var(--bone)}
+
+.s-controls{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.7rem 1.2rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.7rem 0}
+.s-pills{display:flex;flex-wrap:wrap;gap:.45rem}
+.s-pills button{font-family:var(--head);font-weight:700;font-size:1.05rem;letter-spacing:.07em;text-transform:uppercase;color:var(--green);background:transparent;border:2px solid var(--green);border-radius:3px;padding:.3rem .75rem;cursor:pointer;line-height:1.3;min-height:40px}
+.s-pills button:hover{color:var(--bone);border-color:var(--bone)}
+.s-pills button[aria-pressed=true]{background:var(--green);color:var(--grave);border-color:var(--green)}
+.s-pills button .n{letter-spacing:.02em;font-size:.95em;opacity:.9}
+.s-sort{display:flex;align-items:center;gap:.45rem}
+.s-sort label{font-family:var(--head);font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gray)}
+.s-sort select{width:auto;min-height:40px}
+
+.s-status{margin:1rem 0 .4rem;font-family:var(--head);font-weight:600;font-size:1.25rem;letter-spacing:.05em;text-transform:uppercase;color:var(--green);max-width:none}
+.s-results{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.s-card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:3px;padding:12px 16px 14px;max-width:none}
+.s-card[data-d=states]{border-left-color:var(--partly)}
+.s-card[data-d=guides]{border-left-color:var(--gray)}
+.s-badge{display:inline-block;font-family:var(--head);font-weight:700;font-size:.95rem;letter-spacing:.1em;text-transform:uppercase;color:var(--grave);background:var(--green);border-radius:2px;padding:.02rem .5rem;margin:0 0 .35rem}
+.s-badge[data-d=states]{background:var(--partly)}
+.s-badge[data-d=guides]{background:var(--gray)}
+.s-card h3{margin:.1rem 0 .25rem;font-family:var(--head);font-weight:700;font-size:1.4rem;line-height:1.15;letter-spacing:.01em;text-transform:none;color:var(--bone);overflow-wrap:anywhere}
+.s-card h3 a{color:var(--bone);text-decoration:none}
+.s-card h3 a:hover{color:var(--green);text-decoration:underline}
+.s-where{margin:.1rem 0;color:var(--gray);font-size:.95rem;max-width:none}
+.s-case{margin:.1rem 0;color:var(--bone);font-style:italic;max-width:none}
+.s-snip{margin:.35rem 0 .45rem;max-width:80ch}
+.s-links{margin:.2rem 0 0;display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;max-width:none}
+.s-more-wrap{text-align:center;margin:1.2rem 0}
+.s-more-wrap .btn{cursor:pointer}
+.s-empty{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:3px;padding:14px 16px;max-width:none}
+.s-empty p{margin:.2rem 0}
+.s-about{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1.2rem}
+.s-about li{margin:.2rem 0}
+mark{background:var(--green);color:var(--grave);padding:0 .08em;border-radius:2px}
+@media(max-width:480px){
+ .s-row .btn{flex:1 1 auto;text-align:center}
+ .s-card{padding:10px 12px 12px}
+ .s-card h3{font-size:1.25rem}
+}
